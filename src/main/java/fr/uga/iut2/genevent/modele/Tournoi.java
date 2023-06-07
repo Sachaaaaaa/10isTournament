@@ -18,8 +18,8 @@ public class Tournoi implements Serializable {
 
     private LocalDate date;
 
-    private final Map<String, Joueur> joueurs;
-    private final Map<String, Arbitre> arbitres;
+    private final Map<Integer, Joueur> joueurs;
+    private final Map<Integer, Arbitre> arbitres;
     private final Map<String, Stock> stocks;
     private final Map<Integer, Terrain> terrains;
 
@@ -37,9 +37,21 @@ public class Tournoi implements Serializable {
     }
 
 
-    public Tournoi(GenEvent genevent, String nom, LocalDate dateDebut, LocalDate dateFin) {
-
+    public Tournoi(String nom, String lieu, int idTournoi, LocalDate date) {
+        this.nom = nom;
+        this.lieu = lieu;
+        this.idTournoi = idTournoi;
+        this.date = date;
+        joueurs = new HashMap<>();
+        arbitres = new HashMap<>();
+        stocks = new HashMap<>();
+        terrains = new HashMap<>();
+        matchs = new ArrayList<>();
     }
 
+
+    public Map<Integer, Joueur> getJoueurs() {
+        return joueurs;
+    }
 
 }
