@@ -22,13 +22,12 @@ public class Arbitre {
      * @param prenom de l'arbitre
      * @param mail de l'arbitre
      */
-    Arbitre(String nom, String prenom, String mail, HashMap<Integer, Arbitre> arbitres){
+    Arbitre(String nom, String prenom, String mail){
         setNom(nom);
         setPrenom(prenom);
         setMail(mail);
         tournois = new HashMap<>();
         matches=new ArrayList<>();
-        setIdArbitre(arbitres);
     }
 
     /**
