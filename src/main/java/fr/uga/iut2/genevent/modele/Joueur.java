@@ -10,29 +10,29 @@ import java.util.Map;
  * Représente un Joueur
  */
 public class Joueur {
-    private String mail;
+    private int idJoueur;
     private String nom;
     private String prenom;
-    private int idJoueur;
     private int sexe;
+    private String mail;
 
     private final Map<Integer, Match> matches;
     private final Map<Integer, Tournoi> tournois;
 
     /**
      * Créer un objet Joueur avec les valeurs données
-     * @param mail mail
-     * @param sexe sexe
-     * @param prenom prénom
-     * @param nom nom
      * @param idJoueur id joueur
+     * @param nom nom
+     * @param prenom prénom
+     * @param sexe sexe
+     * @param mail mail
      */
-    public Joueur(String mail, int sexe, String prenom, String nom, int idJoueur) {
-        setMail(mail);
+    public Joueur(int idJoueur, String nom, String prenom, int sexe, String mail) {
+        setIdJoueur(idJoueur);
         setNom(nom);
         setPrenom(prenom);
-        setIdJoueur(idJoueur);
         setSexe(sexe);
+        setMail(mail);
 
         matches = new HashMap<>();
         tournois = new HashMap<>();

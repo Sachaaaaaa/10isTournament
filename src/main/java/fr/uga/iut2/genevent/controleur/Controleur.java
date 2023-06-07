@@ -46,10 +46,11 @@ public class Controleur {
     }
 
     public void saisirEvenement() {
-        this.ihm.saisirNouveauTournoi(this.genevent.getTournois().keySet());
+        //this.ihm.saisirNouveauTournoi(this.genevent.getTournois().keySet());
+        throw new UnsupportedOperationException("Pas encore implementé!");
     }
 
     public void creerTournoi(IHM.InfosNouveauTournoi infos) {
-
+        throw new UnsupportedOperationException("Pas encore implementé!");
     }
 }
