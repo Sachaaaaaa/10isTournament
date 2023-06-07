@@ -139,7 +139,7 @@ public class CLI extends IHM {
         CLI.afficher("Un·e nouvel·lle utilisa·teur/trice sera créé·e si nécessaire.");
         admin = this.dialogueSaisirUtilisateur();
 
-        return new InfosNouveauTournoi(nom, dateDebut, dateFin, admin);
+        return new InfosNouveauTournoi(nom, dateDebut);
     }
 
 //-----  Implémentation des méthodes abstraites  -------------------------------

@@ -11,7 +11,7 @@ public class Utils {
             return "";
         }
 
-        StringBuilder builder = new StringBuilder(texte);
+        StringBuilder builder = new StringBuilder(texte.toLowerCase());
         // Met la première lettre en MAJUSCULE
         builder.setCharAt(0, Character.toUpperCase(texte.charAt(0)));
 
