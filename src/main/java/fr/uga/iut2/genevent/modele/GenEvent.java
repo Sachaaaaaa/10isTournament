@@ -10,11 +10,11 @@ public class GenEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
     private final Map<String, Utilisateur> utilisateurs;  // association qualifiée par l'email
-    private final Map<String, Evenement> evenements;  // association qualifiée par le nom
+    private final Map<String, Tournoi> tournois;  // association qualifiée par le nom
 
     public GenEvent() {
         this.utilisateurs = new HashMap<>();
-        this.evenements = new HashMap<>();
+        this.tournois = new HashMap<>();
     }
 
     public boolean ajouteUtilisateur(String email, String nom, String prenom) {
@@ -26,16 +26,16 @@ public class GenEvent implements Serializable {
         }
     }
 
-    public Map<String, Evenement> getEvenements() {
-        return this.evenements;
+    public Map<String, Tournoi> getTournois() {
+        return this.tournois;
     }
 
-    public void nouvelEvenement(String nom, LocalDate dateDebut, LocalDate dateFin, String adminEmail) {
-        assert !this.evenements.containsKey(nom);
+    public void nouveauTournoi(String nom, LocalDate dateDebut, LocalDate dateFin, String adminEmail) {
+        assert !this.tournois.containsKey(nom);
         assert this.utilisateurs.containsKey(adminEmail);
         Utilisateur admin = this.utilisateurs.get(adminEmail);
-        Evenement evt = Evenement.initialiseEvenement(this, nom, dateDebut, dateFin, admin);
-        this.evenements.put(nom, evt);
+        Tournoi tournoi = Tournoi.initialiseTournoi(this, nom, dateDebut, dateFin, admin);
+        this.tournois.put(nom, tournoi);
     }
 
 }
