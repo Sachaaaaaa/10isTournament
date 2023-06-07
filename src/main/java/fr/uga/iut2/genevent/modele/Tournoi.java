@@ -11,6 +11,8 @@ public class Tournoi implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
 
+    private final GenEvent genEvent;
+
     private final String nom;
     private final String lieu;
 
@@ -41,7 +43,8 @@ public class Tournoi implements Serializable {
      * @param idTournoi id tournoi
      * @param date date
      */
-    public Tournoi(String nom, String lieu, int idTournoi, LocalDate date) {
+    public Tournoi(GenEvent genEvent, String nom, String lieu, int idTournoi, LocalDate date) {
+        this.genEvent = genEvent;
         this.nom = nom;
         this.lieu = lieu;
         this.idTournoi = idTournoi;
