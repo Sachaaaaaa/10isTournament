@@ -27,7 +27,7 @@ public class Match {
      */
 
     //ajout de tournoi et terrain dans le constructeur, a ajouter dans l'UML
-    Match(Joueur joueurA, Joueur joueurB, Enumnom nom, String date, Arbitre arbitre, Terrain terrain, Tournoi tournoi){
+    Match(Joueur joueurA, Joueur joueurB, Enumnom nom, String date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setNom(nom);
@@ -35,6 +35,7 @@ public class Match {
         setArbitre(arbitre);
         setTerrain(terrain);
         setTournoi(tournoi);
+        setIdMatch(idMatch);
     }
 
     // Gagnant
@@ -122,7 +123,7 @@ public class Match {
     /**
      * Setter de l'id du Match, valeur unique, généré aléatoirement
      */
-    public void setIdMatch() {
+    public void setIdMatch(int idMatch) {
         this.idMatch = idMatch;
     }
 
