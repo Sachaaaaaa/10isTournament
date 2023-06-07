@@ -6,7 +6,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-
+/**
+ * Cette classe représente un objet Tournoi.
+ */
 public class Tournoi implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation

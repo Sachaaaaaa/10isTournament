@@ -5,7 +5,7 @@ public class Match {
     private Joueur joueurA;
     private Joueur joueurB;
 
-    private Enumnom nom;
+    private EnumNom nom;
 
     private String date;
 
@@ -27,7 +27,7 @@ public class Match {
      */
 
     //ajout de tournoi et terrain dans le constructeur, a ajouter dans l'UML
-    Match(Joueur joueurA, Joueur joueurB, Enumnom nom, String date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
+    Match(Joueur joueurA, Joueur joueurB, EnumNom nom, String date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setNom(nom);
@@ -80,7 +80,7 @@ public class Match {
      * Getter du nom du Match
      * @return le nom du Match ex: final, demi-final, etc...
      */
-    public Enumnom getNom() {
+    public EnumNom getNom() {
         return nom;
     }
 
@@ -88,7 +88,7 @@ public class Match {
      * Setter du nom du Match
      * @param nom nom a définir au Match ex: final, demi-final, etc...
      */
-    public void setNom(Enumnom nom) {
+    public void setNom(EnumNom nom) {
         this.nom = nom;
     }
 
