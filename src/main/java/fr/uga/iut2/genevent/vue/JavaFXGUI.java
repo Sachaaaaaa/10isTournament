@@ -196,7 +196,7 @@ public class JavaFXGUI extends IHM {
     }
 
     @Override
-    public void saisirNouvelEvenement(Set<String> nomsExistants) {
+    public void saisirNouveauTournoi(Set<String> nomsExistants) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 }
