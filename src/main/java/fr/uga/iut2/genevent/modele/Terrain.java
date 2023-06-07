@@ -1,0 +1,111 @@
+package fr.uga.iut2.genevent.modele;
+
+import java.util.HashMap;
+
+/**
+ * Cette classe représente un objet Terrain qui contient des informations sur un terrain de jeu.
+ */
+public class Terrain {
+    private int nbSpectateur; // nombre de spectateur pouvant être accueilli sur le terrain
+    private String nom; // nom du terrain
+    private int idTerrain; // identifiant du terrain
+    private HashMap<Integer, Match> matchs; // Liste des Matchs qui se déroulent sur le terrain
+
+    /**
+     * Constructeur de la classe Terrain.
+     *
+     * @param nbSpectateur Le nombre de spectateurs que le terrain peut accueillir.
+     * @param nom          Le nom du terrain.
+     * @param idTerrain    L'identifiant unique du terrain.
+     */
+    public Terrain(int nbSpectateur, String nom, int idTerrain) {
+        setNbSpectateur(nbSpectateur);
+        setNom(nom);
+        setIdTerrain(idTerrain);
+        matchs = new HashMap<>();
+    }
+
+    /**
+     * Retourne le nombre de spectateurs que le terrain peut accueillir.
+     *
+     * @return Le nombre de spectateurs que le terrain peut accueillir.
+     */
+    public int getNbSpectateur() {
+        return nbSpectateur;
+    }
+
+    /**
+     * Retourne l'identifiant unique du terrain.
+     *
+     * @return L'identifiant unique du terrain.
+     */
+    public int getIdTerrain() {
+        return idTerrain;
+    }
+
+    /**
+     * Retourne le nom du terrain.
+     *
+     * @return Le nom du terrain.
+     */
+    public String getNom() {
+        return nom;
+    }
+
+    /**
+     * Retourne la liste des matchs qui se déroulent sur le terrain.
+     *
+     * @return La liste des matchs sur le terrain.
+     */
+    public HashMap<Integer, Match> getListeMatchs() {
+        return matchs;
+    }
+
+    /**
+     * Retourne le match correspondant à l'identifiant spécifié.
+     *
+     * @param idMatch L'identifiant du match.
+     * @return Le match correspondant à l'identifiant spécifié, ou null si aucun match n'est trouvé.
+     */
+    public Match getMatch(int idMatch) {
+        return matchs.get(idMatch);
+    }
+
+    /**
+     * Définit le nombre de spectateurs que le terrain peut accueillir.
+     *
+     * @param nbSpectateur Le nombre de spectateurs que le terrain peut accueillir.
+     */
+    public void setNbSpectateur(int nbSpectateur) {
+        this.nbSpectateur = nbSpectateur;
+    }
+
+    /**
+     * Définit le nom du terrain.
+     *
+     * @param nom Le nom du terrain.
+     */
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    /**
+     * Définit l'identifiant unique du terrain.
+     *
+     * @param idTerrain L'identifiant unique du terrain.
+     */
+    public void setIdTerrain(int idTerrain) {
+        this.idTerrain = idTerrain;
+    }
+
+    /**
+     * Ajoute un match à la liste des matchs sur le terrain.
+     *
+     * @param idMatch L'identifiant du match.
+     * @param unMatch Le match à ajouter.
+     */
+    public void addMatch(int idMatch, Match unMatch) {
+        matchs.put(idMatch, unMatch);
+
+    }
+}

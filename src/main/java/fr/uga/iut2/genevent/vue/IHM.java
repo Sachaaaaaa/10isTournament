@@ -1,5 +1,7 @@
 package fr.uga.iut2.genevent.vue;
 
+import fr.uga.iut2.genevent.modele.Tournoi;
+
 import java.time.LocalDate;
 import java.util.Set;
 
@@ -28,20 +30,20 @@ public abstract class IHM {
 
     /**
      * Classe conteneur pour les informations saisies pour un nouvel
-     * {@link fr.uga.iut2.genevent.modele.Evenement}.
+     * {@link Tournoi}.
      *
      * <ul>
      * <li>Tous les attributs sont `public` par commodité d'accès.</li>
      * <li>Tous les attributs sont `final` pour ne pas être modifiables.</li>
      * </ul>
      */
-    public static class InfosNouvelEvenement {
+    public static class InfosNouveauTournoi {
         public final String nom;
         public final LocalDate dateDebut;
         public final LocalDate dateFin;
         public final InfosUtilisateur admin;
 
-        public InfosNouvelEvenement(final String nom, final LocalDate dateDebut, final LocalDate dateFin, final InfosUtilisateur admin) {
+        public InfosNouveauTournoi(final String nom, final LocalDate dateDebut, final LocalDate dateFin, final InfosUtilisateur admin) {
             assert !dateDebut.isAfter(dateFin);
             this.nom = nom;
             this.dateDebut = dateDebut;
@@ -77,12 +79,12 @@ public abstract class IHM {
     public abstract void saisirUtilisateur();
 
     /**
-     * Récupère les informations nécessaires à la création d'un nouvel
-     * {@link fr.uga.iut2.genevent.modele.Evenement}.
+     * Récupère les informations nécessaires à la création d'un nouveau
+     * {@link Tournoi}.
      *
      * @param nomsExistants L'ensemble des noms d'évenements qui ne sont plus
      *     disponibles.
      *
      */
-    public abstract void saisirNouvelEvenement(final Set<String> nomsExistants);
+    public abstract void saisirNouveauTournoi(final Set<String> nomsExistants);
 }

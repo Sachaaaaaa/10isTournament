@@ -1,0 +1,162 @@
+package fr.uga.iut2.genevent.modele;
+
+import fr.uga.iut2.genevent.util.Utils;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Représente un Joueur
+ */
+public class Joueur {
+    private String mail;
+    private String nom;
+    private String prenom;
+    private int idJoueur;
+    private int sexe;
+
+    private final Map<Integer, Match> matches;
+    private final Map<Integer, Tournoi> tournois;
+
+    /**
+     * Créer un objet Joueur avec les valeurs données
+     * @param mail mail
+     * @param sexe sexe
+     * @param prenom prénom
+     * @param nom nom
+     * @param idJoueur id joueur
+     */
+    public Joueur(String mail, int sexe, String prenom, String nom, int idJoueur) {
+        setMail(mail);
+        setNom(nom);
+        setPrenom(prenom);
+        setIdJoueur(idJoueur);
+        setSexe(sexe);
+
+        matches = new HashMap<>();
+        tournois = new HashMap<>();
+    }
+
+    //region Getters
+
+    /**
+     * Retourn le mail
+     * @return mail
+     */
+    public String getMail() {
+        return mail;
+    }
+
+    /**
+     * Retourne le sexe
+     * @return sexe
+     */
+    public int getSexe() {
+        return sexe;
+    }
+
+    /**
+     * Retourne le prénom
+     * @return prénom
+     */
+    public String getPrenom() {
+        return prenom;
+    }
+
+    /**
+     * Retourne le nom
+     * @return nom
+     */
+    public String getNom() {
+        return nom;
+    }
+
+    /**
+     * Retourne l'id
+     * @return id
+     */
+    public int getIdJoueur() {
+        return idJoueur;
+    }
+
+    /**
+     * Retourne les matches
+     * @return matches
+     */
+    public ArrayList<Match> getMatches() {
+        return new ArrayList<>(matches.values());
+    }
+
+    /**
+     * Retourne les tournois
+     * @return tournois
+     */
+    public ArrayList<Tournoi> getTournois() {
+        return new ArrayList<>(tournois.values());
+    }
+
+    //endregion
+
+    //region Setters
+
+    /**
+     * Met à jour le mail
+     * @param mail mail
+     */
+    public void setMail(String mail) {
+        this.mail = mail;
+    }
+
+    /**
+     * Met à jour le sexe
+     * @param sexe sexe
+     */
+    public void setSexe(int sexe) {
+        this.sexe = sexe;
+    }
+
+    /**
+     * Met à jour le prénom en respectant la condition "Majuscule"
+     * @param prenom prénom
+     */
+    public void setPrenom(String prenom) {
+        this.prenom = Utils.toMajuscule(prenom);
+    }
+
+
+    /**
+     * Met à jour le nom en respectant la condition "Majuscule"
+     * @param nom nom
+     */
+    public void setNom(String nom) {
+        this.nom = Utils.toMajuscule(nom);
+    }
+
+    /**
+     * Met à jour l'id
+     * @param idJoueur id
+     */
+    public void setIdJoueur(int idJoueur) {
+        this.idJoueur = idJoueur;
+    }
+    //endregion
+
+    /**
+     * Ajoute un match.
+     * @param match match
+     */
+    public void addMatch(Match match) {
+        matches.put(match.getIdMatch(), match);
+    }
+
+    /**
+     * Ajoute un tournoi.
+     * @param tournoi tournoi
+     */
+    public void addTournoi(Tournoi tournoi) {
+        tournois.put(tournoi.getIdTournoi(), tournoi);
+    }
+
+
+}

@@ -6,13 +6,17 @@ import java.util.Map;
 import org.apache.commons.validator.routines.EmailValidator;
 
 
+/**
+ * CETTE CLASSE NE SERA PAS UTILISEE
+ * ELLE RESTE POUR L'INSTANT POUR VOIR LA STRUCTURE DU CODE DE BASE
+ */
 public class Utilisateur implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
     private final String email;
     private String nom;
     private String prenom;
-    private final Map<String, Evenement> evenementsAdministres;  // association qualifiée par le nom
+    private final Map<String, Tournoi> evenementsAdministres;  // association qualifiée par le nom
 
     public Utilisateur(String email, String nom, String prenom) {
         assert EmailValidator.getInstance(false, false).isValid(email);
@@ -42,8 +46,8 @@ public class Utilisateur implements Serializable {
         this.prenom = prenom;
     }
 
-    public void ajouteEvenementAdministre(Evenement evt) {
-        assert !this.evenementsAdministres.containsKey(evt.getNom());
-        this.evenementsAdministres.put(evt.getNom(), evt);
+    public void ajouteEvenementAdministre(Tournoi evt) {
+        //assert !this.evenementsAdministres.containsKey(evt.getNom());
+        //this.evenementsAdministres.put(evt.getNom(), evt);
     }
 }
