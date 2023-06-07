@@ -11,19 +11,19 @@ public class Tournoi implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
 
-    private final String nom;
-    private final String lieu;
+    private String nom;
+    private String lieu;
 
-    private final int idTournoi;
+    private int idTournoi;
 
     private LocalDate date;
 
-    private final Map<Integer, Joueur> joueurs;
-    private final Map<Integer, Arbitre> arbitres;
-    private final Map<String, Stock> stocks;
-    private final Map<Integer, Terrain> terrains;
+    private final Map<Integer, Joueur> joueurs = new HashMap<>();
+    private final Map<Integer, Arbitre> arbitres = new HashMap<>();
+    private final Map<String, Stock> stocks = new HashMap<>();
+    private final Map<Integer, Terrain> terrains = new HashMap<>();
 
-    private final ArrayList<Match> matchs;
+    private final ArrayList<Match> matchs = new ArrayList<>();
 
 
 
@@ -36,22 +36,97 @@ public class Tournoi implements Serializable {
         return tournoi;
     }
 
-
+    /**
+     * Créer un objet Tournoi avec les valeurs données
+     * @param nom nom
+     * @param lieu lieu
+     * @param idTournoi id tournoi
+     * @param date date
+     */
     public Tournoi(String nom, String lieu, int idTournoi, LocalDate date) {
         this.nom = nom;
         this.lieu = lieu;
         this.idTournoi = idTournoi;
         this.date = date;
-        joueurs = new HashMap<>();
-        arbitres = new HashMap<>();
-        stocks = new HashMap<>();
-        terrains = new HashMap<>();
-        matchs = new ArrayList<>();
     }
 
-
+    //region Joueur
+    /**
+     * Permet de récuperer les joueurs présent dans le tournoi
+     * @return liste des joueurs
+     */
     public Map<Integer, Joueur> getJoueurs() {
         return joueurs;
     }
+
+    /**
+     * Permet de rajouter un joueur au tournoi
+     * @param joueur joueur
+     */
+    public void addJoueur(Joueur joueur) {
+        joueurs.put(joueur.getIdJoueur(), joueur);
+    }
+
+    /**
+     * Permet de supprimer un joueur du tournoi
+     * @param joueur joueur
+     */
+    public void supprimerJoueur(Joueur joueur) {
+        joueurs.remove(joueur.getIdJoueur());
+    }
+    //endregion
+
+    //region Arbitre
+    /**
+     * Permet de récupérer les arbitres présents dans le tournoi
+     * @return liste des arbitres
+     */
+    public Map<Integer, Arbitre> getArbitres() {
+        return arbitres;
+    }
+
+    /**
+     * Permet de rajouter un joueur au tournoi
+     * @param arbitre arbitre
+     */
+    public void addArbitre(Arbitre arbitre) {
+        arbitres.put(arbitre.getIdArbitre(), arbitre);
+    }
+
+    /**
+     * Permet de supprimer un arbitre du tournoi
+     * @param arbitre arbitre
+     */
+    public void supprimerArbitre(Arbitre arbitre) {
+        arbitres.remove(arbitre.getIdArbitre());
+    }
+    //endregion
+
+    //region Stock
+    /**
+     * Permet de récuperer les différents stocks du tournoi
+     * @return liste des joueurs
+     */
+    public Map<String, Stock> getStocks() {
+        return stocks;
+    }
+
+    /**
+     * Permet de rajouter un stock au tournoi
+     * @param stock stock
+     */
+    public void addStock(Stock stock) {
+        stocks.put(stock.getNom(), stock);
+    }
+
+    /**
+     * Permet de supprimer un stock du tournoi
+     * @param stock joueur
+     */
+    public void supprimerStock(Stock stock) {
+        stocks.remove(stock.getNom());
+    }
+    //endregion
+
 
 }
