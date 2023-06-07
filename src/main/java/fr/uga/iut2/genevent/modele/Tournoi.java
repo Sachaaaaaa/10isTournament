@@ -46,7 +46,7 @@ public class Tournoi implements Serializable {
         assert !dateDebut.isAfter(this.dateFin);
         this.dateDebut = dateDebut;
     }
-    
+
     public LocalDate getDateFin() {
         return dateFin;
     }
