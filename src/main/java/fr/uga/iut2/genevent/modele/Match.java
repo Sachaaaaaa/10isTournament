@@ -14,13 +14,20 @@ public class Match {
     private Arbitre arbitre;
 
 
-
+    /**
+     * Constructeur de la classe Match
+     * @param joueurA joueur A du match
+     * @param joueurB joueur A du match
+     * @param nom nom du tournoi ex: final, demi-final, etc...
+     * @param date date du tournoi ex: 10/11/2018
+     * @param arbitre arbitre du tournoi
+     */
     Match(Joueur joueurA, Joueur joueurB, Enumnom nom, String date, Arbitre arbitre){
-        this.joueurA=joueurA;
-        this.joueurB=joueurB;
-        this.nom=nom;
-        this.date=date;
-        this.arbitre=arbitre;
+        setJoueurA(joueurA);
+        setJoueurB(joueurB);
+        setNom(nom);
+        setDate(date);
+        setArbitre(arbitre);
     }
 
     public Joueur getGagnant() {
