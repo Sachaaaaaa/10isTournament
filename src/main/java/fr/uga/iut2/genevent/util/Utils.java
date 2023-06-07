@@ -12,7 +12,18 @@ public class Utils {
         }
 
         StringBuilder builder = new StringBuilder(texte);
+        // Met la première lettre en MAJUSCULE
         builder.setCharAt(0, Character.toUpperCase(texte.charAt(0)));
+
+
+        for (int i = 1; i < texte.length() - 1; i++) {
+            // S'il y a un tiret, met la lettre après en majuscule
+            if (builder.charAt(i - 1) == '-') {
+                builder.setCharAt(i, Character.toUpperCase(builder.charAt(i)));
+            }
+        }
+
+
         return builder.toString();
     }
 }
