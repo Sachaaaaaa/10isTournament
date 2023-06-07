@@ -27,13 +27,11 @@ public class Tournoi implements Serializable {
 
 
 
-
-    // Invariant de classe : !dateDebut.isAfter(dateFin)
-    //     On utilise la négation ici pour exprimer (dateDebut <= dateFin), ce
-    //     qui est équivalent à !(dateDebut > dateFin).
     public static Tournoi initialiseTournoi(GenEvent genevent, String nom, LocalDate dateDebut, LocalDate dateFin, Utilisateur admin) {
-        Tournoi tournoi = new Tournoi(genevent, nom, dateDebut, dateFin);
-        return tournoi;
+        //Tournoi tournoi = new Tournoi(genevent, nom, dateDebut, dateFin);
+        //return tournoi;
+
+        return null;
     }
 
     /**
