@@ -28,7 +28,6 @@ public class Arbitre {
         setMail(mail);
         tournois = new HashMap<>();
         matches=new ArrayList<>();
-        setIdArbitre();
     }
 
     /**
@@ -89,10 +88,9 @@ public class Arbitre {
 
     /**
      * Permet de modifier l'id de l'arbitre
-     * @param idArbitre
+     * @param arbitres qui est la list (HashMap) des arbitres de l'application
      */
-    public void setIdArbitre() {
-        Random random = new Random();
-        this.idArbitre = random.nextInt(1000000000);
+    public void setIdArbitre(HashMap<Integer, Arbitre> arbitres) {
+        this.idArbitre=arbitres.size()+1;
     }
 }

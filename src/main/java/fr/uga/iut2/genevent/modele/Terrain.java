@@ -1,5 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
+import java.util.HashMap;
+
 /**
  * Cette classe représente un objet Terrain qui contient des informations sur un terrain de jeu.
  */
@@ -7,7 +9,7 @@ public class Terrain {
     private int nbSpectateur; // nombre de spectateur pouvant être accueilli sur le terrain
     private String nom; // nom du terrain
     private int idTerrain; // identifiant du terrain
-    private Match match; // Match qui se déroule dur le terrain
+    private HashMap<Integer, Match> matchs; // Liste des Matchs qui se déroulent sur le terrain
 
     /**
      * Constructeur de la classe Terrain.
@@ -16,10 +18,11 @@ public class Terrain {
      * @param nom          Le nom du terrain.
      * @param idTerrain    L'identifiant unique du terrain.
      */
-    public Terrain(int nbSpectateur, String nom, int idTerrain){
+    public Terrain(int nbSpectateur, String nom, int idTerrain) {
         setNbSpectateur(nbSpectateur);
         setNom(nom);
         setIdTerrain(idTerrain);
+        matchs = new HashMap<>();
     }
 
     /**
@@ -50,12 +53,22 @@ public class Terrain {
     }
 
     /**
-     * Retourne le match associé au terrain.
+     * Retourne la liste des matchs qui se déroulent sur le terrain.
      *
-     * @return Le match associé au terrain.
+     * @return La liste des matchs sur le terrain.
      */
-    public Match getMatch() {
-        return match;
+    public HashMap<Integer, Match> getListeMatchs() {
+        return matchs;
+    }
+
+    /**
+     * Retourne le match correspondant à l'identifiant spécifié.
+     *
+     * @param idMatch L'identifiant du match.
+     * @return Le match correspondant à l'identifiant spécifié, ou null si aucun match n'est trouvé.
+     */
+    public Match getMatch(int idMatch) {
+        return matchs.get(idMatch);
     }
 
     /**
@@ -86,11 +99,13 @@ public class Terrain {
     }
 
     /**
-     * Définit le match associé au terrain.
+     * Ajoute un match à la liste des matchs sur le terrain.
      *
-     * @param match Le match associé au terrain.
+     * @param idMatch L'identifiant du match.
+     * @param unMatch Le match à ajouter.
      */
-    public void setMatch(Match match) {
-        this.match = match;
+    public void addMatch(int idMatch, Match unMatch) {
+        matchs.put(idMatch, unMatch);
+
     }
 }
