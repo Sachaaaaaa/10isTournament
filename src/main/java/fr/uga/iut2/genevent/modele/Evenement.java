@@ -46,7 +46,7 @@ public class Evenement implements Serializable {
         assert !dateDebut.isAfter(this.dateFin);
         this.dateDebut = dateDebut;
     }
-
+    //test
     public LocalDate getDateFin() {
         return dateFin;
     }
