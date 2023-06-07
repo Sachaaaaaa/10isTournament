@@ -13,12 +13,12 @@ public class Tournoi implements Serializable {
 
     private final GenEvent genEvent;
 
-    private final String nom;
-    private final String lieu;
+    private String nom;
+    private String lieu;
 
-    private final int idTournoi;
+    private int idTournoi;
 
-    private final LocalDate date;
+    private LocalDate date;
 
     private final Map<Integer, Joueur> joueurs = new HashMap<>();
     private final Map<Integer, Arbitre> arbitres = new HashMap<>();
@@ -45,10 +45,10 @@ public class Tournoi implements Serializable {
      */
     public Tournoi(GenEvent genEvent, String nom, String lieu, int idTournoi, LocalDate date) {
         this.genEvent = genEvent;
-        this.nom = nom;
-        this.lieu = lieu;
-        this.idTournoi = idTournoi;
-        this.date = date;
+        setNom(nom);
+        setLieu(lieu);
+        setIdTournoi(idTournoi);
+        setDate(date);
     }
 
     //region Tournoi
@@ -62,11 +62,27 @@ public class Tournoi implements Serializable {
     }
 
     /**
+     * Permet de set le nom du tournoi
+     * @param nom nom
+     */
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    /**
      * Permet de récupérer l'id du tournoi
      * @return id du tournoi
      */
     public int getIdTournoi() {
         return idTournoi;
+    }
+
+    /**
+     * Permet de set l'id du tournoi
+     * @param idTournoi id du tournoi
+     */
+    public void setIdTournoi(int idTournoi) {
+        this.idTournoi = idTournoi;
     }
 
     /**
@@ -78,11 +94,27 @@ public class Tournoi implements Serializable {
     }
 
     /**
+     * Permet de set le lieu du tournoi
+     * @param lieu lieu
+     */
+    public void setLieu(String lieu) {
+        this.lieu = lieu;
+    }
+
+    /**
      * Permet de récupérer la date du tournoi
      * @return date
      */
     public LocalDate getDate() {
         return date;
+    }
+
+    /**
+     * Permet de set la date du tournoi
+     * @param date date
+     */
+    public void setDate(LocalDate date) {
+        this.date = date;
     }
     //endregion
 
