@@ -1,5 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.util.Utils;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
@@ -43,7 +45,7 @@ public class Arbitre {
      * @param nom de l'arbitre
      */
     public void setNom(String nom) {
-        this.nom = nom;
+        this.nom = Utils.toMajuscule(nom);
     }
 
     /**
@@ -59,7 +61,7 @@ public class Arbitre {
      * @param prenom de l'arbitre
      */
     public void setPrenom(String prenom) {
-        this.prenom = prenom;
+        this.prenom = Utils.toMajuscule(prenom);
     }
 
     /**
