@@ -122,7 +122,7 @@ public class CLI extends IHM {
         return new InfosUtilisateur(email, nom, prenom);
     }
 
-    private InfosNouvelEvenement dialogueSaisirNouvelEvenement(final Set<String> nomsExistants) {
+    private InfosNouveauTournoi dialogueSaisirNouvelEvenement(final Set<String> nomsExistants) {
         String nom;
         LocalDate dateDebut, dateFin;
         InfosUtilisateur admin;
@@ -139,7 +139,7 @@ public class CLI extends IHM {
         CLI.afficher("Un·e nouvel·lle utilisa·teur/trice sera créé·e si nécessaire.");
         admin = this.dialogueSaisirUtilisateur();
 
-        return new InfosNouvelEvenement(nom, dateDebut, dateFin, admin);
+        return new InfosNouveauTournoi(nom, dateDebut, dateFin, admin);
     }
 
 //-----  Implémentation des méthodes abstraites  -------------------------------
@@ -176,9 +176,9 @@ public class CLI extends IHM {
     }
 
     @Override
-    public void saisirNouvelEvenement(final Set<String> nomsExistants) {
-        InfosNouvelEvenement infos = dialogueSaisirNouvelEvenement(nomsExistants);
-        controleur.creerEvenement(infos);
+    public void saisirNouveauTournoi(final Set<String> nomsExistants) {
+        InfosNouveauTournoi infos = dialogueSaisirNouvelEvenement(nomsExistants);
+        controleur.creerTournoi(infos);
     }
 
 //-----  Primitives d'affichage  -----------------------------------------------

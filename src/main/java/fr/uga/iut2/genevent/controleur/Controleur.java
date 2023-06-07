@@ -2,7 +2,6 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.vue.IHM;
-import fr.uga.iut2.genevent.vue.CLI;
 import fr.uga.iut2.genevent.vue.JavaFXGUI;
 
 
@@ -47,10 +46,10 @@ public class Controleur {
     }
 
     public void saisirEvenement() {
-        this.ihm.saisirNouvelEvenement(this.genevent.getEvenements().keySet());
+        this.ihm.saisirNouveauTournoi(this.genevent.getTournois().keySet());
     }
 
-    public void creerEvenement(IHM.InfosNouvelEvenement infos) {
+    public void creerTournoi(IHM.InfosNouveauTournoi infos) {
         // création d'un Utilisateur si nécessaire
         boolean nouvelUtilisateur = this.genevent.ajouteUtilisateur(
                 infos.admin.email,
@@ -63,7 +62,7 @@ public class Controleur {
             );
         }
 
-        this.genevent.nouvelEvenement(
+        this.genevent.nouveauTournoi(
                 infos.nom,
                 infos.dateDebut,
                 infos.dateFin,
