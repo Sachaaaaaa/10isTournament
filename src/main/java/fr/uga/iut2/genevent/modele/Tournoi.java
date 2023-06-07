@@ -230,6 +230,7 @@ public class Tournoi implements Serializable {
     public ArrayList<Match> getMatchs() {
         return matchs;
     }
+    //TODO generateMatch();
     //endregion
 
 }
