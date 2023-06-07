@@ -1,15 +1,34 @@
 package fr.uga.iut2.genevent.modele;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Random;
+
+/**
+ * Cette classe représente un objet Arbitre qui possede un nom, prenom, mail.
+ */
 public class Arbitre {
     private String nom;
     private String prenom;
     private String mail;
     private int idArbitre;
+    private HashMap<Integer, Tournoi> tournois;
+    private ArrayList<Match> matches;
 
+    /**
+     * Constructeur de la class Arbitre
+     *
+     * @param nom de l'arbitre
+     * @param prenom de l'arbitre
+     * @param mail de l'arbitre
+     */
     Arbitre(String nom, String prenom, String mail){
         setNom(nom);
         setPrenom(prenom);
         setMail(mail);
+        tournois = new HashMap<>();
+        matches=new ArrayList<>();
+        setIdArbitre();
     }
 
     /**
@@ -72,7 +91,8 @@ public class Arbitre {
      * Permet de modifier l'id de l'arbitre
      * @param idArbitre
      */
-    public void setIdArbitre(int idArbitre) {
-        this.idArbitre = idArbitre;
+    public void setIdArbitre() {
+        Random random = new Random();
+        this.idArbitre = random.nextInt(1000000000);
     }
 }
