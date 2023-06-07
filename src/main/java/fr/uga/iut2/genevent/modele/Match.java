@@ -13,6 +13,9 @@ public class Match {
 
     private Arbitre arbitre;
 
+    private Terrain terrain;
+
+    private Tournoi tournoi;
 
     /**
      * Constructeur de la classe Match
@@ -22,67 +25,177 @@ public class Match {
      * @param date date du tournoi ex: 10/11/2018
      * @param arbitre arbitre du tournoi
      */
-    Match(Joueur joueurA, Joueur joueurB, Enumnom nom, String date, Arbitre arbitre){
+
+    //ajout de tournoi et terrain dans le constructeur, a ajouter dans l'UML
+    Match(Joueur joueurA, Joueur joueurB, Enumnom nom, String date, Arbitre arbitre, Terrain terrain, Tournoi tournoi){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setNom(nom);
         setDate(date);
         setArbitre(arbitre);
+        setTerrain(terrain);
+        setTournoi(tournoi);
     }
 
+    // Gagnant
+
+    /**
+     * Getter de gagnant
+     * @return le gagnant du match, initalisé a null de base
+     */
     public Joueur getGagnant() {
         return gagnant;
     }
 
+    /**
+     * Setter de gagnant
+     * @param gagnant le gagnant du Match
+     */
     public void setGagnant(Joueur gagnant) {
         this.gagnant = gagnant;
     }
 
+    // JoueurA
+
+    /**
+     * Getter de JoueurA
+     * @return le joueurA du Match
+     */
     public Joueur getJoueurA() {
         return joueurA;
     }
 
+    /**
+     * Getter de JoueurA
+     * @param joueurA le joueurA du Match
+     */
     public void setJoueurA(Joueur joueurA) {
         this.joueurA = joueurA;
     }
 
+    // nom
+
+    /**
+     * Getter du nom du Match
+     * @return le nom du Match ex: final, demi-final, etc...
+     */
     public Enumnom getNom() {
         return nom;
     }
 
+    /**
+     * Setter du nom du Match
+     * @param nom nom a définir au Match ex: final, demi-final, etc...
+     */
     public void setNom(Enumnom nom) {
         this.nom = nom;
     }
 
+    // JoueurB
+
+    /**
+     * Getter de JoueurB
+     * @return le joueurB du Match
+     */
     public Joueur getJoueurB() {
         return joueurB;
     }
 
+    /**
+     * Setter de JoueurB
+     * @param joueurB joueur a définir comme joueurB du Match
+     */
     public void setJoueurB(Joueur joueurB) {
         this.joueurB = joueurB;
     }
 
+    // idMatch
+
+    /**
+     * Getter de l'id du match
+     * @return l'id du Match, valeur unique, généré aléatoirement
+     */
     public int getIdMatch() {
         return idMatch;
     }
 
-    public void setIdMatch(int idMatch) {
+    /**
+     * Setter de l'id du Match, valeur unique, généré aléatoirement
+     */
+    public void setIdMatch() {
         this.idMatch = idMatch;
     }
 
+    // arbitre
+
+    /**
+     * Getter de arbitre
+     * @return l'arbitre du Match
+     */
     public Arbitre getArbitre() {
         return arbitre;
     }
 
+    /**
+     * Setter de arbitre
+     * @param arbitre arbitre du Match
+     */
     public void setArbitre(Arbitre arbitre) {
         this.arbitre = arbitre;
     }
 
+    // date
+
+
+    /**
+     * Getter de date
+     * @return la date du Match
+     */
     public String getDate() {
         return date;
     }
 
+    /**
+     * Setter de date
+     * @param date date du Match
+     */
     public void setDate(String date) {
         this.date = date;
+    }
+
+    // terrain
+
+    /**
+     * Getter du terrain
+     * @return le terrain du Match
+     */
+    public Terrain getTerrain() {
+        return terrain;
+    }
+
+    /**
+     * Setter du Terrain
+     * @param terrain terrain du Match
+     */
+    public void setTerrain(Terrain terrain) {
+        this.terrain = terrain;
+    }
+
+    // tournoi
+
+    /**
+     * Getter du tournoi
+     * @return le tournoi dans lequel a lieu le Match
+     */
+    public Tournoi getTournoi() {
+        return tournoi;
+    }
+
+    /**
+     * Setter du tournoi
+     * @param tournoi tournoi dans lequel a lieu le tournoi
+     */
+    public void setTournoi(Tournoi tournoi) {
+        this.tournoi = tournoi;
     }
 }
