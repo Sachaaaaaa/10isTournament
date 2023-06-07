@@ -9,12 +9,17 @@ import java.util.Map;
 public class GenEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
-    private final Map<String, Joueur> joueurs;
-    private final Map<String, Tournoi> tournois;
-    private final Map<String, Match> matchs;
+    private final Map<String, Joueurs> utilisateurs;  // association qualifiée par l'email
+    private final Map<String, Tournoi> tournois;  // association qualifiée par le nom
+    private final Map<Integer, Terrain> terrains;
+    private final Map<Integer, Joueur> joueurs;
+    private final Map<Integer, Arbitre> arbitres;
 
     public GenEvent() {
+        this.terrains = new HashMap<>();
         this.joueurs = new HashMap<>();
+        this.arbitres = new HashMap<>();
+        this.utilisateurs = new HashMap<>();
         this.tournois = new HashMap<>();
         this.matchs = new HashMap<>();
     }
