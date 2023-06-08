@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import javafx.application.Platform;
 import javafx.scene.control.TreeTablePosition;
@@ -247,7 +248,7 @@ public class Tournoi implements Serializable {
         return match;
     }
 
-    public ArrayList<Match> generateMatchs() throws NombreJoueursException {
+    public ArrayList<Match> generateMatchs() throws NombreJoueursException, MatchPasFiniException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
         }
@@ -259,9 +260,17 @@ public class Tournoi implements Serializable {
         // Prends tout les joueurs.
         ArrayList<Joueur> possible = getJoueurs();
 
-        // Retire ceux qui ont perdu un match.
+        // Retire ceux qui ont perdu un match et en même temps, vérifie si un match n'a pas été joué.
         for (Match match : getMatchs()) {
+            if (match.getGagnant() == null) {
+                throw new MatchPasFiniException("Impossible de générer une nouvelle étape si celle d'avant n'est pas finie!");
+            }
+
             possible.remove(match.getPerdant());
+        }
+
+        if (possible.size() <= 1) {
+            throw new NombreJoueursException("Le tournoi est fini, il n'est pas possible de générer des matchs.");
         }
 
         int numMatchs = (int)(possible.size() / 2);
