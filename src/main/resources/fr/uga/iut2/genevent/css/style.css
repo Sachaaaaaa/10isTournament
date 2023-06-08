@@ -1,0 +1,48 @@
+.main{
+    -fx-background-color: white;
+}
+.btn-menu{
+    -fx-background-color: white;
+}
+.menu{
+    -fx-border-color:  black;
+    -fx-border-width: 0px 2px 0px 0px;
+    -fx-padding: 0;
+}
+.logo{
+    -fx-image: url(../img/logo-test.jpg);
+}
+.btn_menu_active{
+    -fx-background-color: #FAE6D8;
+}
+
+.en_tete_list{
+    -fx-text-fill: grey;
+}
+.btn-voir{
+    -fx-background-color: #FAE6D8;
+}
+.item_list_tournoi{
+    -fx-border-color: #AAA;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
+.btn_valider{
+    -fx-background-color: #1AAE9F;
+    -fx-text-fill: white
+}
+.btn_annuler{
+    -fx-background-color: #D3455B;
+    -fx-text-fill: white;
+}
+.btn_etape{
+    -fx-background-color: #6558F5;
+    -fx-text-fill: white;
+}
+.btn_fonctionnel{
+    -fx-background-color: #D1EFEC;
+    -fx-text-fill: black;
+}
+.tf_a_remplir{
+    -fx-text-fill: #AAA;
+}

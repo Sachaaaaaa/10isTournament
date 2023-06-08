@@ -13,61 +13,61 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox alignment="TOP_CENTER" minWidth="-Infinity" prefHeight="0.0" prefWidth="150.0">
+      <VBox alignment="TOP_CENTER" minWidth="-Infinity" prefHeight="0.0" prefWidth="150.0" styleClass="menu" stylesheets="@../css/style.css">
          <children>
-            <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" styleClass="logo">
                <VBox.margin>
                   <Insets bottom="10.0" top="10.0" />
                </VBox.margin></ImageView>
-            <VBox prefHeight="200.0" prefWidth="100.0">
+            <VBox prefHeight="200.0" prefWidth="100.0" stylesheets="@../css/style.css">
                <children>
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Accueil" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Planning" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Tournois" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Joueurs" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Arbitres" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Terrains" />
+                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Accueil" />
+                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Planning" />
+                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn_menu_active" stylesheets="@../css/style.css" text="Tournois" />
+                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Joueurs" />
+                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Arbitres" />
+                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Terrains" />
                </children>
             </VBox>
          </children>
       </VBox>
-      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0" stylesheets="@../css/style.css">
          <children>
-            <Label text="fil d'ariane" />
-            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
+            <Label stylesheets="@../css/style.css" text="fil d'ariane" />
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
                <children>
-                  <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" text="Créer un tournoi">
+                  <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Créer un tournoi">
                      <font>
                         <Font size="40.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <VBox maxWidth="1.7976931348623157E308" prefHeight="500.0" spacing="15.0" style="-fx-border-color: black;">
+            <VBox maxWidth="1.7976931348623157E308" prefHeight="500.0" spacing="15.0" style="-fx-border-color: black;" stylesheets="@../css/style.css">
                <children>
-                  <HBox maxWidth="1.7976931348623157E308" prefHeight="20.0" spacing="10.0">
+                  <HBox maxWidth="1.7976931348623157E308" prefHeight="20.0" spacing="10.0" stylesheets="@../css/style.css">
                      <children>
-                        <Label text="Etape 5/5 : Récapitulatif" />
+                        <Label stylesheets="@../css/style.css" text="Etape 5/5 : Récapitulatif" />
                      </children>
                      <VBox.margin>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="200.0" prefWidth="100.0" stylesheets="@../css/style.css">
                      <children>
-                        <ScrollPane minHeight="-Infinity" prefHeight="250.0" prefWidth="200.0">
+                        <ScrollPane minHeight="-Infinity" prefHeight="250.0" prefWidth="200.0" stylesheets="@../css/style.css">
                            <padding>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </padding>
                            <content>
-                              <TextArea maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="510.0" prefHeight="250.0" />
+                              <TextArea maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="510.0" prefHeight="250.0" stylesheets="@../css/style.css" />
                            </content>
                         </ScrollPane>
                      </children>
                   </VBox>
-                  <GridPane>
+                  <GridPane stylesheets="@../css/style.css">
                      <columnConstraints>
                         <ColumnConstraints hgrow="SOMETIMES" maxWidth="280.59999084472656" minWidth="10.0" prefWidth="280.59999084472656" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="60.0" />
@@ -76,12 +76,12 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button mnemonicParsing="false" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+                        <Button mnemonicParsing="false" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" text="précédent">
+                        <Button mnemonicParsing="false" styleClass="btn_etape" stylesheets="@../css/style.css" text="précédent">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>
