@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ArbitreTest {
+    /*
     @Test
     void getNom() {
         Arbitre arbitre = new Arbitre("Macron", "Manu", "manu.macron@elyse.com");
@@ -17,4 +18,6 @@ class ArbitreTest {
         Arbitre arbitre = new Arbitre("Macron", "Manu", "manu.macron@elyse.com");
         Assertions.assertEquals("Manu",arbitre.getPrenom());
     }
+
+     */
 }

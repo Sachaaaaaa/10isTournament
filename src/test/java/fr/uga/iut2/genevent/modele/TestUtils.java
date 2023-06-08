@@ -1,0 +1,44 @@
+package fr.uga.iut2.genevent.modele;
+
+import java.time.LocalDate;
+import java.util.Random;
+
+public class TestUtils {
+    public static Joueur generateRandomJoueur(GenEvent genEvent) {
+        return genEvent.creerJoueur("Nom", "Prenom", 0, "mail@mail.com"); // Pas très aléatoire pour l'instant
+    }
+    public static Arbitre generateRandomArbitre(GenEvent genEvent) {
+        return genEvent.creerArbitre("Nom", "Prenom", "mail@mail.com"); // Pas très aléatoire pour l'instant
+    }
+    public static Terrain generateRandomTerrain(GenEvent genEvent) {
+        return genEvent.creerTerrain("Nom", 1500);
+    }
+    public static Tournoi generateRandomTournoi(GenEvent genEvent) {
+        return genEvent.creerTournoi("Tournoi", "Lieu", LocalDate.now());
+    }
+    public static void populateTournoi(GenEvent genEvent, Tournoi tournoi, int nbJoueurs) {
+        for (int i = 0; i < nbJoueurs; i++) {
+            Joueur joueur = generateRandomJoueur(genEvent);
+
+            tournoi.addJoueur(joueur);
+        }
+    }
+
+    public static void fillEmptyMatchs(Tournoi tournoi) {
+        Random random = new Random();
+        for (Match match : tournoi.getMatchs()) {
+            if (match.getGagnant() != null) {
+                continue;
+            }
+
+
+            int scoreA = random.nextInt(10);
+            int scoreB = random.nextInt(10);
+            if (scoreA == scoreB) { // Pas d'égalité.
+                scoreA++;
+            }
+
+            match.setScore(scoreA, scoreB);
+        }
+    }
+}

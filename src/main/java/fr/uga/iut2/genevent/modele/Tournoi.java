@@ -1,8 +1,13 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
+import javafx.application.Platform;
+import javafx.scene.control.TreeTablePosition;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -12,6 +17,7 @@ import java.util.Map;
 public class Tournoi implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
+    public static final long MIN_JOUEUR_TOURNOI = 8;
 
     private final GenEvent genEvent;
 
@@ -125,8 +131,8 @@ public class Tournoi implements Serializable {
      * Permet de récuperer les joueurs présent dans le tournoi
      * @return liste des joueurs
      */
-    public Map<Integer, Joueur> getJoueurs() {
-        return joueurs;
+    public ArrayList<Joueur> getJoueurs() {
+        return new ArrayList<>(joueurs.values());
     }
 
     /**
@@ -151,8 +157,8 @@ public class Tournoi implements Serializable {
      * Permet de récupérer les arbitres présents dans le tournoi
      * @return liste des arbitres
      */
-    public Map<Integer, Arbitre> getArbitres() {
-        return arbitres;
+    public ArrayList<Arbitre> getArbitres() {
+        return new ArrayList<>(arbitres.values());
     }
 
     /**
@@ -177,8 +183,8 @@ public class Tournoi implements Serializable {
      * Permet de récuperer les différents stocks du tournoi
      * @return liste des stocks
      */
-    public Map<String, Stock> getStocks() {
-        return stocks;
+    public ArrayList<Stock> getStocks() {
+        return new ArrayList<>(stocks.values());
     }
 
     /**
@@ -203,8 +209,8 @@ public class Tournoi implements Serializable {
      * Permet de récupérer les terrains du tournoi
      * @return liste des terrains
      */
-    public Map<Integer, Terrain> getTerrains() {
-        return terrains;
+    public ArrayList<Terrain> getTerrains() {
+        return new ArrayList<>(terrains.values());
     }
 
     /**
@@ -232,7 +238,42 @@ public class Tournoi implements Serializable {
     public ArrayList<Match> getMatchs() {
         return matchs;
     }
-    //TODO generateMatch();
     //endregion
+
+    private Match creerMatch(Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+        int id = matchs.size();
+        Match match = new Match(joueurA, joueurB, etape, date, arbitre, terrain, this, id);
+        matchs.add(match);
+        return match;
+    }
+
+    public ArrayList<Match> generateMatchs() throws NombreJoueursException {
+        if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
+            throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
+        }
+
+        // Match qui seront générés
+        ArrayList<Match> matchsGenere = new ArrayList<>();
+
+
+        // Prends tout les joueurs.
+        ArrayList<Joueur> possible = getJoueurs();
+
+        // Retire ceux qui ont perdu un match.
+        for (Match match : getMatchs()) {
+            possible.remove(match.getPerdant());
+        }
+
+        int numMatchs = (int)(possible.size() / 2);
+
+        EnumNom etape = EnumNom.getNom(possible.size() % 2 == 0 ? numMatchs : numMatchs + 1);
+
+        for (int i = 0; i < numMatchs; i++) {
+            Match match = creerMatch(possible.get(i * 2), possible.get(i * 2 + 1), etape, null, null, null);
+            matchsGenere.add(match);
+        }
+
+        return matchsGenere;
+    }
 
 }
