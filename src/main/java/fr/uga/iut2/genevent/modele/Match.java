@@ -8,7 +8,7 @@ public class Match {
 
     private int[] score;
 
-    private EnumNom nom;
+    private EnumNom etape;
 
     private LocalDate date;
 
@@ -33,7 +33,7 @@ public class Match {
     Match(Joueur joueurA, Joueur joueurB, EnumNom nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
-        setNom(nom);
+        setEtape(nom);
         setDate(date);
         setArbitre(arbitre);
         setTerrain(terrain);
@@ -92,16 +92,16 @@ public class Match {
      * Getter du nom du Match
      * @return le nom du Match ex: final, demi-final, etc...
      */
-    public EnumNom getNom() {
-        return nom;
+    public EnumNom getEtape() {
+        return etape;
     }
 
     /**
      * Setter du nom du Match
-     * @param nom nom a définir au Match ex: final, demi-final, etc...
+     * @param etape nom a définir au Match ex: final, demi-final, etc...
      */
-    public void setNom(EnumNom nom) {
-        this.nom = nom;
+    public void setEtape(EnumNom etape) {
+        this.etape = etape;
     }
 
     // JoueurB
@@ -220,4 +220,5 @@ public class Match {
     public int[] getScore() {
         return score;
     }
+
 }
