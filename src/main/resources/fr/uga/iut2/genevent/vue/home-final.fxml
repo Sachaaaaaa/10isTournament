@@ -18,8 +18,8 @@
                <children>
                   <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Accueil" />
                   <Button fx:id="Btn_planning" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Planning" />
-                  <Button fx:id="Btn_tournois" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#goTournois" prefHeight="50.0" text="Tournois" />
-                  <Button fx:id="Btn_joueur" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Joueurs" />
+                  <Button fx:id="Btn_tournois" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Tournois" />
+                  <Button fx:id="Btn_joueur" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#BtnJoueur" prefHeight="50.0" text="Joueurs" />
                   <Button fx:id="Btn_arbitre" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Arbitres" />
                   <Button fx:id="Btn_terrain" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Terrains" />
                </children>
