@@ -14,14 +14,14 @@ public class Terrain {
     /**
      * Constructeur de la classe Terrain.
      *
-     * @param nbSpectateur Le nombre de spectateurs que le terrain peut accueillir.
-     * @param nom          Le nom du terrain.
      * @param idTerrain    L'identifiant unique du terrain.
+     * @param nom          Le nom du terrain.
+     * @param nbSpectateur Le nombre de spectateurs que le terrain peut accueillir.
      */
-    public Terrain(int nbSpectateur, String nom, int idTerrain) {
-        setNbSpectateur(nbSpectateur);
-        setNom(nom);
+    public Terrain(int idTerrain, String nom, int nbSpectateur) {
         setIdTerrain(idTerrain);
+        setNom(nom);
+        setNbSpectateur(nbSpectateur);
         matchs = new HashMap<>();
     }
 

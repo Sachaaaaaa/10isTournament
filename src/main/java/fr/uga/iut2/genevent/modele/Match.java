@@ -1,13 +1,16 @@
 package fr.uga.iut2.genevent.modele;
 
+import java.time.LocalDate;
+
 public class Match {
-    private Joueur gagnant= null;
     private Joueur joueurA;
     private Joueur joueurB;
 
+    private int[] score;
+
     private EnumNom nom;
 
-    private String date;
+    private LocalDate date;
 
     private int idMatch;
 
@@ -27,7 +30,7 @@ public class Match {
      */
 
     //ajout de tournoi et terrain dans le constructeur, a ajouter dans l'UML
-    Match(Joueur joueurA, Joueur joueurB, EnumNom nom, String date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
+    Match(Joueur joueurA, Joueur joueurB, EnumNom nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setNom(nom);
@@ -36,6 +39,10 @@ public class Match {
         setTerrain(terrain);
         setTournoi(tournoi);
         setIdMatch(idMatch);
+
+        score = new int[2];
+        score[0] = -1;
+        score[1] = -1;
     }
 
     // Gagnant
@@ -45,15 +52,20 @@ public class Match {
      * @return le gagnant du match, initalisé a null de base
      */
     public Joueur getGagnant() {
-        return gagnant;
+        if (score[0] == -1) {
+            return null;
+        }
+
+        return score[0] > score[1] ? joueurA : joueurB;
     }
 
-    /**
-     * Setter de gagnant
-     * @param gagnant le gagnant du Match
-     */
-    public void setGagnant(Joueur gagnant) {
-        this.gagnant = gagnant;
+    public Joueur getPerdant() {
+        if (score[0] == -1) {
+            return null;
+        }
+
+        return score[0] > score[1] ? joueurB : joueurA;
+
     }
 
     // JoueurA
@@ -152,7 +164,7 @@ public class Match {
      * Getter de date
      * @return la date du Match
      */
-    public String getDate() {
+    public LocalDate getDate() {
         return date;
     }
 
@@ -160,7 +172,7 @@ public class Match {
      * Setter de date
      * @param date date du Match
      */
-    public void setDate(String date) {
+    public void setDate(LocalDate date) {
         this.date = date;
     }
 
@@ -198,5 +210,14 @@ public class Match {
      */
     public void setTournoi(Tournoi tournoi) {
         this.tournoi = tournoi;
+    }
+
+    public void setScore(int scoreJoueurA, int scoreJoueurB) {
+        score[0] = scoreJoueurA;
+        score[1] = scoreJoueurB;
+    }
+
+    public int[] getScore() {
+        return score;
     }
 }

@@ -14,17 +14,19 @@ public class Arbitre {
     private String prenom;
     private String mail;
     private int idArbitre;
-    private HashMap<Integer, Tournoi> tournois;
-    private ArrayList<Match> matches;
+    private final HashMap<Integer, Tournoi> tournois;
+    private final ArrayList<Match> matches;
 
     /**
      * Constructeur de la class Arbitre
      *
+     * @param idArbitre de l'arbitre
      * @param nom de l'arbitre
      * @param prenom de l'arbitre
      * @param mail de l'arbitre
      */
-    Arbitre(String nom, String prenom, String mail){
+    public Arbitre(int idArbitre, String nom, String prenom, String mail){
+        setIdArbitre(idArbitre);
         setNom(nom);
         setPrenom(prenom);
         setMail(mail);
@@ -90,9 +92,9 @@ public class Arbitre {
 
     /**
      * Permet de modifier l'id de l'arbitre
-     * @param arbitres qui est la list (HashMap) des arbitres de l'application
+     * @param idArbitre id
      */
-    public void setIdArbitre(HashMap<Integer, Arbitre> arbitres) {
-        this.idArbitre=arbitres.size()+1;
+    public void setIdArbitre(int idArbitre) {
+        this.idArbitre=idArbitre;
     }
 }

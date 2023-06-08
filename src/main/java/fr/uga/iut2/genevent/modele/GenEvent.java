@@ -26,7 +26,6 @@ public class GenEvent implements Serializable {
         throw new UnsupportedOperationException("Pas implementé!");
     }
 
-
     //region Getters
     public ArrayList<Terrain> getTerrains() {
         return new ArrayList<>(terrains.values());
@@ -41,35 +40,44 @@ public class GenEvent implements Serializable {
     }
 
 
+    //endregion
 
-
+    //region Add
     public Tournoi creerTournoi(String nom, String lieu, LocalDate date) {
         int id = tournois.size(); // Pas super mais fonctionne pour l'instant.
 
         Tournoi tournoi = new Tournoi(this, nom, lieu, id, date);
-
+        tournois.put(id, tournoi);
         return tournoi;
     }
 
-    //region Add
-    public void addTerrain(Terrain terrain) {
-        terrains.put(terrain.getIdTerrain(), terrain);
+    public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
+        int id = joueurs.size();
+        Joueur joueur = new Joueur(id, nom, prenom, sexe, mail);
+        joueurs.put(id, joueur);
+        return joueur;
     }
 
-    /**
-     * Permet d'ajouter un arbitre à la liste des abitres
-     * @param arbitre
-     */
-    public void addArbitres(Arbitre arbitre) {
-        this.arbitres.put(arbitre.getIdArbitre(), arbitre);
+    public Terrain creerTerrain(String nom, int nbSpectateurs) {
+        int id = terrains.size();
+        Terrain terrain = new Terrain(id, nom, nbSpectateurs);
+        terrains.put(terrain.getIdTerrain(), terrain);
+        return terrain;
+    }
+
+    public Arbitre creerArbitre(String nom, String prenom, String mail) {
+        int id = arbitres.size();
+        Arbitre arbitre = new Arbitre(id, nom, prenom, mail);
+        arbitres.put(id, arbitre);
+        return arbitre;
     }
 
     //endregion
 
     //region Supp
     /**
-     * Permet de supprimer un arbitre de la liste des arbitres
-     * @param idArbitre
+     * Supprime un arbitre de la liste des arbitres
+     * @param idArbitre id
      */
     public void supprimerArbitre(int idArbitre){
         this.arbitres.remove(idArbitre);
@@ -77,13 +85,17 @@ public class GenEvent implements Serializable {
 
 
     /**
-     * Permet de supprimer un joueur de la liste des joueurs
-     * @param idJoueur
+     * Supprime un joueur de la liste des joueurs
+     * @param idJoueur id
      */
     public void supprimerJoueur(int idJoueur){
         this.joueurs.remove(idJoueur);
     }
 
+    /**
+     * Supprime un tournoi de la liste des tournois
+     * @param idTournoi id
+     */
     public void supprimerTournoi(Integer idTournoi){
         tournois.remove(idTournoi);
     }
