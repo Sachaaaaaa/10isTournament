@@ -40,15 +40,10 @@ public abstract class IHM {
     public static class InfosNouveauTournoi {
         public final String nom;
         public final LocalDate dateDebut;
-        public final LocalDate dateFin;
-        public final InfosUtilisateur admin;
 
-        public InfosNouveauTournoi(final String nom, final LocalDate dateDebut, final LocalDate dateFin, final InfosUtilisateur admin) {
-            assert !dateDebut.isAfter(dateFin);
+        public InfosNouveauTournoi(final String nom, final LocalDate dateDebut) {
             this.nom = nom;
             this.dateDebut = dateDebut;
-            this.dateFin = dateFin;
-            this.admin = admin;
         }
     }
 

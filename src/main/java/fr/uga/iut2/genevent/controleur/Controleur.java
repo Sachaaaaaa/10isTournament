@@ -46,31 +46,11 @@ public class Controleur {
     }
 
     public void saisirEvenement() {
-        this.ihm.saisirNouveauTournoi(this.genevent.getTournois().keySet());
+        //this.ihm.saisirNouveauTournoi(this.genevent.getTournois().keySet());
+        throw new UnsupportedOperationException("Pas encore implementé!");
     }
 
     public void creerTournoi(IHM.InfosNouveauTournoi infos) {
-        // création d'un Utilisateur si nécessaire
-        boolean nouvelUtilisateur = this.genevent.ajouteUtilisateur(
-                infos.admin.email,
-                infos.admin.nom,
-                infos.admin.prenom
-        );
-        if (nouvelUtilisateur) {
-            this.ihm.informerUtilisateur("Nouvel·le utilisa·teur/trice : " + infos.admin.prenom + " " + infos.admin.nom + " <" + infos.admin.email + ">",
-                    true
-            );
-        }
-
-        this.genevent.nouveauTournoi(
-                infos.nom,
-                infos.dateDebut,
-                infos.dateFin,
-                infos.admin.email
-        );
-        this.ihm.informerUtilisateur(
-                "Nouvel évènement : " + infos.nom + ", administré par " + infos.admin.email,
-                true
-        );
+        throw new UnsupportedOperationException("Pas encore implementé!");
     }
 }

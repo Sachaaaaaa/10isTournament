@@ -32,7 +32,7 @@ import org.apache.commons.validator.routines.EmailValidator;
  */
 public class JavaFXGUI extends IHM {
 
-    private final Controleur controleur;
+//    private final Controleur controleur;
     private final CountDownLatch eolBarrier;  // /!\ ne pas supprimer /!\ : suivi de la durée de vie de l'interface
 
     // éléments vue nouvel·le utilisa·teur/trice
@@ -43,7 +43,7 @@ public class JavaFXGUI extends IHM {
     @FXML private Button newUserCancelButton;
 
     public JavaFXGUI(Controleur controleur) {
-        this.controleur = controleur;
+//        this.controleur = controleur;
 
         this.eolBarrier = new CountDownLatch(1);  // /!\ ne pas supprimer /!\
     }
@@ -59,8 +59,8 @@ public class JavaFXGUI extends IHM {
      * @see javafx.application.Application#start(Stage)
      */
     private void start(Stage primaryStage) throws IOException {
-        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("main-view.fxml"));
-        mainViewLoader.setController(this);
+        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
+//        mainViewLoader.setController(this);
         Scene mainScene = new Scene(mainViewLoader.load());
 
         primaryStage.setTitle("GenEvent");
@@ -77,10 +77,10 @@ public class JavaFXGUI extends IHM {
 
     // menu principal  -----
 
-    @FXML
-    private void newUserMenuItemAction() {
-        this.controleur.saisirUtilisateur();
-    }
+//    @FXML
+//    private void newUserMenuItemAction() {
+//        this.controleur.saisirUtilisateur();
+//    }
 
     @FXML
     private void exitMenuItemAction() {
@@ -90,16 +90,16 @@ public class JavaFXGUI extends IHM {
 
     // vue nouvel·le utilisa·teur/trice  -----
 
-    @FXML
-    private void createNewUserAction() {
-        IHM.InfosUtilisateur data = new IHM.InfosUtilisateur(
-                this.newUserEmailTextField.getText().strip().toLowerCase(),
-                this.newUserSurnameTextField.getText().strip(),
-                this.newUserForenameTextField.getText().strip()
-        );
-        this.controleur.creerUtilisateur(data);
-        this.newUserOkButton.getScene().getWindow().hide();
-    }
+//    @FXML
+//    private void createNewUserAction() {
+//        IHM.InfosUtilisateur data = new IHM.InfosUtilisateur(
+//                this.newUserEmailTextField.getText().strip().toLowerCase(),
+//                this.newUserSurnameTextField.getText().strip(),
+//                this.newUserForenameTextField.getText().strip()
+//        );
+//        this.controleur.creerUtilisateur(data);
+//        this.newUserOkButton.getScene().getWindow().hide();
+//    }
 
     @FXML
     private void cancelNewUserAction() {
