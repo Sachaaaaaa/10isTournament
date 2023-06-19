@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.GenEvent;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,6 +18,11 @@ public class HomeFinalControleur {
     @FXML private Button btnJoueur;
     @FXML private Button btnArbitre;
     @FXML private Button btnTerrain;
+    private GenEvent genEvent;
+    public void init(GenEvent genEvent){
+        this.genEvent=genEvent;
+        System.out.println(genEvent);
+    }
 
     @FXML
     private void BtnJoueur(ActionEvent event) throws IOException {
@@ -32,6 +38,10 @@ public class HomeFinalControleur {
     private void BtnTournois(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
 
+        ControleurCréationTournoi ctrl = new ControleurCréationTournoi();
+        fxmlLoader.setController(ctrl);
+        ctrl.init(this.genEvent);
+
         Stage stage = (Stage) btnTournois.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
@@ -40,7 +50,7 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnArbitre(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml"));
 
         Stage stage = (Stage) btnArbitre.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -50,7 +60,7 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnTerrain(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-terrains"));
 
         Stage stage = (Stage) btnTerrain.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
