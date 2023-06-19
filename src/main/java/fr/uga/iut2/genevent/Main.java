@@ -5,7 +5,6 @@ import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.util.Persisteur;
 import java.io.IOException;
 
-// test loïc
 public class Main {
 
     public static final int EXIT_ERR_LOAD = 2;
