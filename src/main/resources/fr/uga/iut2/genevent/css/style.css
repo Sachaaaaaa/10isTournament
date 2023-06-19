@@ -10,7 +10,7 @@
     -fx-padding: 0;
 }
 .logo{
-    -fx-image: url(../img/logo-test.jpg);
+    -fx-image: url(../img/logo-test.png);
 }
 .btn_menu_active{
     -fx-background-color: #FAE6D8;
