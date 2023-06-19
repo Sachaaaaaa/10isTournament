@@ -82,10 +82,10 @@
                               <RowConstraints maxHeight="-Infinity" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                            </rowConstraints>
                            <children>
-                              <TextField layoutX="235.0" layoutY="12.0" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="luc" GridPane.columnIndex="1" />
+                              <TextField layoutX="235.0" layoutY="12.0" promptText="luc" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
                               <Label contentDisplay="TOP" stylesheets="@../css/style.css" text="Prénom" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                               <Label layoutX="60.0" layoutY="16.0" stylesheets="@../css/style.css" text="Nom" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                              <TextField layoutX="110.0" layoutY="12.0" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="bridou" GridPane.columnIndex="3" />
+                              <TextField layoutX="110.0" layoutY="12.0" promptText="bridou" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
                               <Button mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Rechercher" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                            </children>
                         </GridPane>
@@ -142,9 +142,9 @@
             </VBox>
             <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" spacing="5.0" stylesheets="@../css/style.css">
                <children>
-                  <TextField maxWidth="120.0" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="Prénom " />
-                  <TextField layoutX="180.0" layoutY="39.0" prefWidth="120.0" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="nom " />
-                  <TextField layoutX="169.0" layoutY="39.0" prefWidth="150.0" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="mail " />
+                  <TextField maxWidth="120.0" promptText="Prénom " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <TextField layoutX="180.0" layoutY="39.0" prefWidth="120.0" promptText="nom " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <TextField layoutX="169.0" layoutY="39.0" prefWidth="150.0" promptText="mail " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
                   <Button mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter joueur à l'app" />
                </children>
             </HBox>

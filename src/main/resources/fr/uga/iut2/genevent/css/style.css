@@ -43,9 +43,7 @@
     -fx-background-color: #D1EFEC;
     -fx-text-fill: black;
 }
-.tf_a_remplir{
-    -fx-text-fill: #AAA;
-}
+
 .btn_voirJAT{
     -fx-text-fill: #e28743;
     -fx-border-color: #e28743;
@@ -79,4 +77,6 @@
     -fx-font-size: 14px;
 }
 
-#nbPlaces
+#nbPlaces{
+
+}
