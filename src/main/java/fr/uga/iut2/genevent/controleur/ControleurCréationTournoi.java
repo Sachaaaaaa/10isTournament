@@ -14,6 +14,7 @@ import java.time.LocalDate;
 
 public class ControleurCréationTournoi {
 
+    private Tournoi tournoi;
     @FXML private TextField dateTournoi;
 
     @FXML private TextField lieuTournoi;
@@ -22,6 +23,8 @@ public class ControleurCréationTournoi {
 
     private GenEvent genevent;
 
+    @FXML private TextField recherchePrenom;
+
 
     public void init(GenEvent genevent){
         this.genevent=genevent;
@@ -29,6 +32,30 @@ public class ControleurCréationTournoi {
 
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
-        this.genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText()));
+        this.tournoi=this.genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText()));
+
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
+        fxmlLoader.setController(this);
+
+        Stage stage = (Stage) nomTournoi.getScene().getWindow();
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setScene(scene);
+        stage.show();
     }
+
+    @FXML
+    private void pageSuivanteEtape2(ActionEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
+
+        ControleurCréationTournoiEtape3 ctrl = new ControleurCréationTournoiEtape3();
+        fxmlLoader.setController(ctrl);
+        ctrl.init(this.genevent);
+
+        Stage stage = (Stage) recherchePrenom.getScene().getWindow();
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setScene(scene);
+        stage.show();
+    }
+
+
 }
