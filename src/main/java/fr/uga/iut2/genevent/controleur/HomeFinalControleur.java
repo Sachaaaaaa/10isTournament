@@ -36,7 +36,11 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnTournois(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-tournoi.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
+
+        ControleurCréationTournoi ctrl = new ControleurCréationTournoi();
+        fxmlLoader.setController(ctrl);
+        ctrl.init(this.genEvent);
 
         Stage stage = (Stage) btnTournois.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
