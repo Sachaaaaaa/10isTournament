@@ -158,5 +158,12 @@ public class Joueur {
         tournois.put(tournoi.getIdTournoi(), tournoi);
     }
 
+    /**
+     * Supprime un tournoi
+     * @param tournoi tournoi
+     */
+    public void removeTournoi(Tournoi tournoi) {
+        tournois.remove(tournoi.getIdTournoi());
+    }
 
 }

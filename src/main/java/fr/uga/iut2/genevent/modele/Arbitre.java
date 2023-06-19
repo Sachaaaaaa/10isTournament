@@ -15,7 +15,6 @@ public class Arbitre {
     private String mail;
     private int idArbitre;
     private final HashMap<Integer, Tournoi> tournois;
-    private final ArrayList<Match> matches;
 
     /**
      * Constructeur de la class Arbitre
@@ -31,7 +30,6 @@ public class Arbitre {
         setPrenom(prenom);
         setMail(mail);
         tournois = new HashMap<>();
-        matches=new ArrayList<>();
     }
 
     /**
@@ -96,5 +94,13 @@ public class Arbitre {
      */
     public void setIdArbitre(int idArbitre) {
         this.idArbitre=idArbitre;
+    }
+
+    public void ajouterTournoi(Tournoi tournoi) {
+        tournois.put(tournoi.getIdTournoi(), tournoi);
+    }
+
+    public void removeTournoi(Tournoi tournoi) {
+        tournois.remove(tournoi.getIdTournoi());
     }
 }
