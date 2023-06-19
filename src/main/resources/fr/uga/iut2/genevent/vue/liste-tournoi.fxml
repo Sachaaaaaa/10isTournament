@@ -94,6 +94,7 @@
                   </GridPane>
                </children>
             </GridPane>
+            <Button mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Créer tournoi" />
          </children>
       </VBox>
    </children>
