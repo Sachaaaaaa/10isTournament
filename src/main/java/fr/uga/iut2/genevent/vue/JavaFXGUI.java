@@ -78,7 +78,7 @@ public class JavaFXGUI extends IHM {
 //-----  Éléments du dialogue  -------------------------------------------------
 
     private void exitAction() {
-        // fermeture de l'interface JavaFX : on notifie sa fin de vie
+        // fermeture de l'interface JavaFX: on notifie sa fin de vie
         this.eolBarrier.countDown();
     }
 
