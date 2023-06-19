@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.GenEvent;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,6 +18,11 @@ public class HomeFinalControleur {
     @FXML private Button btnJoueur;
     @FXML private Button btnArbitre;
     @FXML private Button btnTerrain;
+    private GenEvent genEvent;
+    public void init(GenEvent genEvent){
+        this.genEvent=genEvent;
+        System.out.println(genEvent);
+    }
 
     @FXML
     private void BtnJoueur(ActionEvent event) throws IOException {

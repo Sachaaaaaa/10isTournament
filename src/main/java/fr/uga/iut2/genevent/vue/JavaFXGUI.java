@@ -4,6 +4,8 @@ import fr.uga.iut2.genevent.controleur.Controleur;
 import java.io.IOException;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
+
+import fr.uga.iut2.genevent.controleur.HomeFinalControleur;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.ComboBoxTreeCell;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
@@ -32,7 +35,7 @@ import org.apache.commons.validator.routines.EmailValidator;
  */
 public class JavaFXGUI extends IHM {
 
-//    private final Controleur controleur;
+    private final Controleur controleur;
     private final CountDownLatch eolBarrier;  // /!\ ne pas supprimer /!\ : suivi de la durée de vie de l'interface
 
     // éléments vue nouvel·le utilisa·teur/trice
@@ -43,7 +46,7 @@ public class JavaFXGUI extends IHM {
     @FXML private Button newUserCancelButton;
 
     public JavaFXGUI(Controleur controleur) {
-//        this.controleur = controleur;
+        this.controleur = controleur;
 
         this.eolBarrier = new CountDownLatch(1);  // /!\ ne pas supprimer /!\
     }
@@ -61,8 +64,12 @@ public class JavaFXGUI extends IHM {
     private void start(Stage primaryStage) throws IOException {
         FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
 //        mainViewLoader.setController(this);
-        Scene mainScene = new Scene(mainViewLoader.load());
 
+        HomeFinalControleur ctrl = new HomeFinalControleur();
+        mainViewLoader.setController(ctrl);
+        ctrl.init(this.controleur.getGenevent());
+
+        Scene mainScene = new Scene(mainViewLoader.load());
         primaryStage.setTitle("GenEvent");
         primaryStage.setScene(mainScene);
         primaryStage.show();

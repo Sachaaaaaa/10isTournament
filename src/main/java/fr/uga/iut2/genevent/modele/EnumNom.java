@@ -8,10 +8,7 @@ public enum EnumNom {
     DEMI(2),
     QUART(3),
     HUITIEME(4),
-    TOUR4(5),
-    TOUR3(6),
-    TOUR2(7),
-    TOUR1(8);
+    TOUR(5);
 
     private final int nomIndex;
 
@@ -21,6 +18,9 @@ public enum EnumNom {
         for (EnumNom nom : EnumNom.values()) {
             if (nom.nomIndex == nomIndex) return nom;
         }
-        throw new IllegalArgumentException("Nom pas trouvé (" + nomIndex + ")");
+
+        // Si le tour n'a pas été trouvé, prends la dernière valeur.
+        var list = EnumNom.values();
+        return list[list.length - 1];
     }
 }
