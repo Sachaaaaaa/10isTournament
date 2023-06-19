@@ -8,47 +8,47 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.HomeFinalControleur">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox alignment="TOP_CENTER" minWidth="-Infinity" prefHeight="0.0" prefWidth="150.0" stylesheets="@../css/style.css">
+      <VBox alignment="TOP_CENTER" minWidth="-Infinity" prefHeight="0.0" prefWidth="150.0">
          <children>
             <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
                <VBox.margin>
                   <Insets bottom="10.0" top="10.0" />
                </VBox.margin></ImageView>
-            <VBox prefHeight="200.0" prefWidth="100.0" stylesheets="@../css/style.css">
+            <VBox prefHeight="200.0" prefWidth="100.0">
                <children>
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn_menu_active" text="Accueil" />
-                  <Button fx:id="btnPlanning" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" text="Planning" />
-                  <Button fx:id="btnTournois" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#BtnTournois" prefHeight="50.0" styleClass="btn-menu" text="Tournois" />
-                  <Button fx:id="btnJoueur" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#BtnJoueur" prefHeight="50.0" styleClass="btn-menu" text="Joueurs" />
-                  <Button fx:id="btnArbitre" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" text="Arbitres" />
-                  <Button fx:id="btnTerrain" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" styleClass="btn-menu" text="Terrains" />
+                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Accueil" />
+                  <Button fx:id="btnPlanning" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Planning" />
+                  <Button fx:id="btnTournois" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#BtnTournois" prefHeight="50.0" text="Tournois" />
+                  <Button fx:id="btnJoueur" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#BtnJoueur" prefHeight="50.0" text="Joueurs" />
+                  <Button fx:id="btnArbitre" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Arbitres" />
+                  <Button fx:id="btnTerrain" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="50.0" text="Terrains" />
                </children>
             </VBox>
          </children>
       </VBox>
-      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0" stylesheets="@../css/style.css">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0">
          <children>
-            <Label stylesheets="@../css/style.css" text="fil d'ariane" />
-            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
+            <Label text="fil d'ariane" />
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
                <children>
-                  <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Infos">
+                  <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="60.0" text="Infos">
                      <font>
                         <Font size="40.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <VBox maxHeight="1.7976931348623157E308" prefHeight="500.0" spacing="10.0" stylesheets="@../css/style.css">
+            <VBox maxHeight="1.7976931348623157E308" prefHeight="500.0" spacing="10.0">
                <children>
-                  <HBox alignment="CENTER_LEFT" minHeight="-Infinity" prefHeight="15.0" spacing="10.0" stylesheets="@../css/style.css">
+                  <HBox alignment="CENTER_LEFT" minHeight="-Infinity" prefHeight="15.0" spacing="10.0">
                      <children>
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="nom" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="date" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="nombre de joueurs" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="nombre d'arbitres" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="nombre de terrains" />
+                        <Label prefWidth="120.0" text="nom" />
+                        <Label prefWidth="120.0" text="date" />
+                        <Label prefWidth="120.0" text="nombre de joueurs" />
+                        <Label prefWidth="120.0" text="nombre d'arbitres" />
+                        <Label prefWidth="120.0" text="nombre de terrains" />
                      </children>
                      <VBox.margin>
                         <Insets left="10.0" right="10.0" />
@@ -57,8 +57,8 @@
                         <Insets left="5.0" right="5.0" />
                      </padding>
                   </HBox>
-                  <Label stylesheets="@../css/style.css" text="passés" />
-                  <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="38.0" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="200.0" spacing="10.0" style="-fx-border-color: black;" stylesheets="@../css/style.css">
+                  <Label text="passés" />
+                  <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="38.0" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="200.0" spacing="10.0" style="-fx-border-color: black;">
                      <VBox.margin>
                         <Insets left="10.0" right="10.0" />
                      </VBox.margin>
@@ -66,19 +66,19 @@
                         <Insets left="5.0" right="5.0" />
                      </padding>
                      <children>
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="Roland-Garros" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="05/06/2023" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="50" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="8" />
-                        <Label prefWidth="120.0" stylesheets="@../css/style.css" text="4" />
+                        <Label prefWidth="120.0" text="Roland-Garros" />
+                        <Label prefWidth="120.0" text="05/06/2023" />
+                        <Label prefWidth="120.0" text="50" />
+                        <Label prefWidth="120.0" text="8" />
+                        <Label prefWidth="120.0" text="4" />
                      </children>
                   </HBox>
-                  <Label layoutX="10.0" layoutY="36.0" stylesheets="@../css/style.css" text="à venir" />
+                  <Label layoutX="10.0" layoutY="36.0" text="à venir" />
                </children>
             </VBox>
-            <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" prefWidth="686.0" spacing="10.0" stylesheets="@../css/style.css">
+            <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" prefWidth="686.0" spacing="10.0">
                <children>
-                  <Button mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Créer trounoi" />
+                  <Button mnemonicParsing="false" text="Voir tournois" />
                </children>
                <VBox.margin>
                   <Insets />

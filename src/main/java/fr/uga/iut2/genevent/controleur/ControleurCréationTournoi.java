@@ -10,6 +10,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class ControleurCréationTournoi {
 
@@ -28,6 +29,6 @@ public class ControleurCréationTournoi {
 
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
-        //Tournoi tournoi = new Tournoi(genevent, nomTournoi.getText(), lieuTournoi.getText(), dateTournoi.getText());
+        this.genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText()));
     }
 }

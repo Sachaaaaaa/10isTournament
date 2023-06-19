@@ -73,7 +73,7 @@
                         <Label stylesheets="@../css/style.css" text="Date:" GridPane.rowIndex="2" />
                         <TextField fx:id="nomTournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="Nom du tournoi" GridPane.columnIndex="1" />
                         <TextField fx:id="lieuTournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="Grenoble" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <TextField styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="jj/mm/aaaa" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="dateTournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="jj/mm/aaaa" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                      </children>
                   </GridPane>
                   <GridPane stylesheets="@../css/style.css">
