@@ -1,14 +1,13 @@
 package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
+import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-import javafx.application.Platform;
-import javafx.scene.control.TreeTablePosition;
+import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -242,15 +241,21 @@ public class Tournoi implements Serializable {
     //endregion
 
     private Match creerMatch(Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
-        int id = matchs.size();
-        Match match = new Match(joueurA, joueurB, etape, date, arbitre, terrain, this, id);
+        Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
         matchs.add(match);
         return match;
     }
 
-    public ArrayList<Match> generateMatchs() throws NombreJoueursException, MatchPasFiniException {
+    public ArrayList<Match> generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
+        }
+
+        if (arbitres.isEmpty()) {
+            throw new NombreArbitresException("Il n'y a pas d'arbitres, le tournoi ne peut pas se lancer.");
+        }
+        if (terrains.isEmpty()) {
+            throw new NombreTerrainsException("Il n'y a pas de terrains, le tournoi ne peut pas se lancer.");
         }
 
         // Match qui seront générés
@@ -277,9 +282,14 @@ public class Tournoi implements Serializable {
 
         EnumNom etape = EnumNom.getNom(possible.size() % 2 == 0 ? numMatchs : numMatchs + 1);
 
+
+        int terrainIter = 0;
         for (int i = 0; i < numMatchs; i++) {
+            
             Match match = creerMatch(possible.get(i * 2), possible.get(i * 2 + 1), etape, null, null, null);
             matchsGenere.add(match);
+
+            terrainIter++;
         }
 
         return matchsGenere;
