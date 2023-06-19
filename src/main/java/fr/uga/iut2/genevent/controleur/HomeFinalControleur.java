@@ -28,6 +28,10 @@ public class HomeFinalControleur {
     private void BtnJoueur(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/joueurs.fxml"));
 
+        ControleurListeJoueurs ctrl = new ControleurListeJoueurs();
+        fxmlLoader.setController(ctrl);
+        ctrl.init(this.genEvent);
+
         Stage stage = (Stage) btnJoueur.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
