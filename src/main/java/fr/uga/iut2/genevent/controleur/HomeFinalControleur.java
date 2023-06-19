@@ -26,7 +26,7 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnJoueur(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/joueurs.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-joueurs.fxml"));
 
         ControleurListeJoueurs ctrl = new ControleurListeJoueurs();
         fxmlLoader.setController(ctrl);

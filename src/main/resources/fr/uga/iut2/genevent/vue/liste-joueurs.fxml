@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.ControleurListeJoueurs">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="150.0">
          <children>
@@ -82,7 +82,7 @@
                   <RadioButton fx:id="rbFemme" layoutX="360.0" layoutY="43.0" mnemonicParsing="false" text="femme" />
                   <RadioButton fx:id="rbAutre" layoutX="404.0" layoutY="43.0" mnemonicParsing="false" text="autre" />
                   <TextField fx:id="tfMail" layoutX="169.0" layoutY="39.0" prefWidth="150.0" text="mail" />
-                  <Button fx:id="btnAddJoueur" mnemonicParsing="false" text="ajouter joueur" />
+                  <Button fx:id="btnAddJoueur" mnemonicParsing="false" onAction="#BtnAddJoueur" text="ajouter joueur" />
                </children>
                <VBox.margin>
                   <Insets />

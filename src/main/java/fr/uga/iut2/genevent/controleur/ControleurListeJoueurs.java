@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.GenEvent;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,10 +11,10 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.Stack;
 
 public class ControleurListeJoueurs {
 
+    private GenEvent genEvent;
     //region Nav Composants
     @FXML Button btnAccueil;
     @FXML Button btnTournois;
@@ -35,6 +36,10 @@ public class ControleurListeJoueurs {
     //endregion
 
 
+    public void init(GenEvent genEvent) {
+        this.genEvent = genEvent;
+    }
+
     @FXML
     private void BtnAccueil(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
@@ -43,6 +48,10 @@ public class ControleurListeJoueurs {
         Scene scene = new Scene(fxmlLoader.load());
         stage.setScene(scene);
         stage.show();
+    }
+    @FXML
+    private void BtnAddJoueur(ActionEvent event) {
+        System.out.println("test");
     }
 
 }
