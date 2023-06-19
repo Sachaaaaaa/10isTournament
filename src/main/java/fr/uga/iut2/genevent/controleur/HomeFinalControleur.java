@@ -64,7 +64,7 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnTerrain(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-terrains"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-terrains.fxml"));
 
         Stage stage = (Stage) btnTerrain.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
