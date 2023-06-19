@@ -30,7 +30,7 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnTournois(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-tournoi.fxml"));
 
         Stage stage = (Stage) btnTournois.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -40,7 +40,7 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnArbitre(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml"));
 
         Stage stage = (Stage) btnArbitre.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -50,7 +50,7 @@ public class HomeFinalControleur {
 
     @FXML
     private void BtnTerrain(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-terrains"));
 
         Stage stage = (Stage) btnTerrain.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
