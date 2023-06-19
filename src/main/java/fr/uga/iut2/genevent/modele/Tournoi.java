@@ -7,9 +7,7 @@ import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Cette classe représente un objet Tournoi.
@@ -141,14 +139,16 @@ public class Tournoi implements Serializable {
      */
     public void addJoueur(Joueur joueur) {
         joueurs.put(joueur.getIdJoueur(), joueur);
+        joueur.addTournoi(this);
     }
 
     /**
      * Permet de supprimer un joueur du tournoi
      * @param joueur joueur
      */
-    public void supprimerJoueur(Joueur joueur) {
+    public void removeJoueur(Joueur joueur) {
         joueurs.remove(joueur.getIdJoueur());
+        joueur.removeTournoi(this);
     }
     //endregion
 
@@ -167,16 +167,19 @@ public class Tournoi implements Serializable {
      */
     public void addArbitre(Arbitre arbitre) {
         arbitres.put(arbitre.getIdArbitre(), arbitre);
+        arbitre.ajouterTournoi(this);
     }
 
     /**
      * Permet de supprimer un arbitre du tournoi
      * @param arbitre arbitre
      */
-    public void supprimerArbitre(Arbitre arbitre) {
+    public void removeArbitre(Arbitre arbitre) {
         arbitres.remove(arbitre.getIdArbitre());
+        arbitre.removeTournoi(this);
     }
-    //endregion
+
+
 
     //region Stock
     /**
@@ -283,13 +286,15 @@ public class Tournoi implements Serializable {
         EnumNom etape = EnumNom.getNom(possible.size() % 2 == 0 ? numMatchs : numMatchs + 1);
 
 
-        int terrainIter = 0;
-        for (int i = 0; i < numMatchs; i++) {
-            
-            Match match = creerMatch(possible.get(i * 2), possible.get(i * 2 + 1), etape, null, null, null);
-            matchsGenere.add(match);
+        ArrayList<Terrain> listTerrains = getTerrains();
+        ArrayList<Arbitre> listArbitre = getArbitres();
 
-            terrainIter++;
+        for (int i = 0; i < numMatchs; i++) {
+            Terrain terrain = listTerrains.get(i % listTerrains.size());
+            Arbitre arbitre = listArbitre.get(i % listArbitre.size());
+
+            Match match = creerMatch(possible.get(i * 2), possible.get(i * 2 + 1), etape, LocalDate.now().plusDays(i / listTerrains.size()), arbitre, terrain);
+            matchsGenere.add(match);
         }
 
         return matchsGenere;

@@ -101,11 +101,9 @@ public class Terrain {
     /**
      * Ajoute un match à la liste des matchs sur le terrain.
      *
-     * @param idMatch L'identifiant du match.
-     * @param unMatch Le match à ajouter.
+     * @param match Le match à ajouter.
      */
-    public void addMatch(int idMatch, Match unMatch) {
-        matchs.put(idMatch, unMatch);
-
+    public void addMatch(Match match) {
+        matchs.put(match.getIdMatch(), match);
     }
 }

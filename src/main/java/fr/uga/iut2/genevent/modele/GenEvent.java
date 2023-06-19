@@ -45,15 +45,20 @@ public class GenEvent implements Serializable {
     //region Add
     public Tournoi creerTournoi(String nom, String lieu, LocalDate date) {
         int id = tournois.size(); // Pas super mais fonctionne pour l'instant.
-
         Tournoi tournoi = new Tournoi(this, nom, lieu, id, date);
         tournois.put(id, tournoi);
         return tournoi;
     }
 
     public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
-        int id = tournoi.getIdTournoi() * 100000 + tournoi.getMatchs().size();
+        int id = tournoi.getIdTournoi() * 10000 + tournoi.getMatchs().size();
         Match match = new Match(joueurA, joueurB, etape, date, arbitre, terrain, tournoi, id);
+
+        joueurA.addMatch(match);
+        joueurB.addMatch(match);
+        terrain.addMatch(match);
+        // tournoi ajoute le match lui même.
+
         return match;
     }
 

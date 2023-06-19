@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -38,6 +39,8 @@ public class ListeArbitresControleur {
     @FXML
     private void BtnAccueil(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
+
+
 
         Stage stage = (Stage) btnAccueil.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
