@@ -1,17 +1,22 @@
 package fr.uga.iut2.genevent.modele;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 
 public class TestUtils {
+    static ArrayList<String> noms = new ArrayList<>(Arrays.asList("Lucas", "Emma", "Liam", "Olivia", "Noah", "Ava", "Benjamin", "Sophia", "Ethan", "Isabella", "Jackson", "Mia", "Aiden", "Charlotte", "Mason", "Amelia", "Caden", "Harper", "Logan", "Evelyn", "Elijah", "Abigail", "Oliver", "Emily", "Jacob", "Elizabeth", "William", "Sofia", "Michael", "Avery", "Alexander", "Ella", "James", "Scarlett", "Benjamin", "Grace", "Victoria", "Jack", "Chloe", "Daniel", "Madison", "Henry", "Aria", "Joseph", "Lily", "Samuel", "Zoe", "David", "Penelope"));
+
+
     public static Joueur generateRandomJoueur(GenEvent genEvent) {
-        return genEvent.creerJoueur("Nom", "Prenom", 0, "mail@mail.com"); // Pas très aléatoire pour l'instant
+        return genEvent.creerJoueur(noms.get((int)(Math.random() * noms.size())), "Prenom", 0, "mail@mail.com"); // Pas très aléatoire pour l'instant
     }
     public static Arbitre generateRandomArbitre(GenEvent genEvent) {
-        return genEvent.creerArbitre("Nom", "Prenom", "mail@mail.com"); // Pas très aléatoire pour l'instant
+        return genEvent.creerArbitre(noms.get((int)(Math.random() * noms.size())), "Prenom", "mail@mail.com"); // Pas très aléatoire pour l'instant
     }
     public static Terrain generateRandomTerrain(GenEvent genEvent) {
-        return genEvent.creerTerrain("Nom", 1500);
+        return genEvent.creerTerrain(noms.get((int)(Math.random() * noms.size())), 1500);
     }
     public static Tournoi generateRandomTournoi(GenEvent genEvent) {
         return genEvent.creerTournoi("Tournoi", "Lieu", LocalDate.now());

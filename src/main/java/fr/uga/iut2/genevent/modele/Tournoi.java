@@ -6,10 +6,9 @@ import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 
 import java.io.Serializable;
+import java.nio.channels.spi.AbstractInterruptibleChannel;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Cette classe représente un objet Tournoi.
@@ -283,13 +282,15 @@ public class Tournoi implements Serializable {
         EnumNom etape = EnumNom.getNom(possible.size() % 2 == 0 ? numMatchs : numMatchs + 1);
 
 
-        int terrainIter = 0;
-        for (int i = 0; i < numMatchs; i++) {
-            
-            Match match = creerMatch(possible.get(i * 2), possible.get(i * 2 + 1), etape, null, null, null);
-            matchsGenere.add(match);
+        ArrayList<Terrain> listTerrains = getTerrains();
+        ArrayList<Arbitre> listArbitre = getArbitres();
 
-            terrainIter++;
+        for (int i = 0; i < numMatchs; i++) {
+            Terrain terrain = listTerrains.get(i % listTerrains.size());
+            Arbitre arbitre = listArbitre.get(i % listArbitre.size());
+
+            Match match = creerMatch(possible.get(i * 2), possible.get(i * 2 + 1), etape, LocalDate.now().plusDays(i / listTerrains.size()), arbitre, terrain);
+            matchsGenere.add(match);
         }
 
         return matchsGenere;

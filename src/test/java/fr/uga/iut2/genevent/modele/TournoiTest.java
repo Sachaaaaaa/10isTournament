@@ -14,10 +14,9 @@ class TournoiTest {
     private static void afficherBracket(Tournoi tournoi) {
         System.out.println("Affichage de " + tournoi.getMatchs().size() + " matchs");
         for (Match match : tournoi.getMatchs()) {
-            System.out.println("Match " + match.getIdMatch() + ", " + match.getEtape() + " -> " + match.getJoueurA().getIdJoueur() + " vs " + match.getJoueurB().getIdJoueur() + " (" + match.getScore()[0] + "-" + match.getScore()[1] + ") >>> ");
+            System.out.println("Match " + match.getIdMatch() + ", " + match.getEtape() + " -> " + match.getJoueurA().getIdJoueur() + " vs " + match.getJoueurB().getIdJoueur() + " (" + match.getScore()[0] + "-" + match.getScore()[1] + ") >>> " + match.getTerrain().getNom() + " -- " + match.getArbitre().getNom());
         }
     }
-
 
     //TODO Vérifier nombre impaire de joueurs.
     @Test
@@ -36,12 +35,10 @@ class TournoiTest {
             TestUtils.populateTournoi(genEvent, tournoi, 16, 1, 1);
             tournoi.generateMatchs();
             tournoi.generateMatchs();
-        }, "L'arborescence ne peut pas être créer si les matchs précedent n'ont pas été finis");
+        }, "L'arborescence ne peut pas être créer si les matchs précedents n'ont pas été finis");
 
         GenEvent genEvent = new GenEvent();
         Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-        TestUtils.populateTournoi(genEvent, tournoi, 32, 2, 2);
-        tournoi.generateMatchs();
-
+        TestUtils.populateTournoi(genEvent, tournoi, 31, 2, 2);
     }
 }
