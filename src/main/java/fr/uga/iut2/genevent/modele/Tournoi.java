@@ -6,7 +6,6 @@ import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 
 import java.io.Serializable;
-import java.nio.channels.spi.AbstractInterruptibleChannel;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -140,14 +139,16 @@ public class Tournoi implements Serializable {
      */
     public void addJoueur(Joueur joueur) {
         joueurs.put(joueur.getIdJoueur(), joueur);
+        joueur.addTournoi(this);
     }
 
     /**
      * Permet de supprimer un joueur du tournoi
      * @param joueur joueur
      */
-    public void supprimerJoueur(Joueur joueur) {
+    public void removeJoueur(Joueur joueur) {
         joueurs.remove(joueur.getIdJoueur());
+        joueur.removeTournoi(this);
     }
     //endregion
 
@@ -166,16 +167,19 @@ public class Tournoi implements Serializable {
      */
     public void addArbitre(Arbitre arbitre) {
         arbitres.put(arbitre.getIdArbitre(), arbitre);
+        arbitre.ajouterTournoi(this);
     }
 
     /**
      * Permet de supprimer un arbitre du tournoi
      * @param arbitre arbitre
      */
-    public void supprimerArbitre(Arbitre arbitre) {
+    public void removeArbitre(Arbitre arbitre) {
         arbitres.remove(arbitre.getIdArbitre());
+        arbitre.removeTournoi(this);
     }
-    //endregion
+
+
 
     //region Stock
     /**
