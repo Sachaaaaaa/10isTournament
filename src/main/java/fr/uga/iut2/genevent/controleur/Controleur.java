@@ -22,6 +22,10 @@ public class Controleur {
         this.ihm.demarrerInteraction();
     }
 
+    public GenEvent getGenevent(){
+        return this.genevent;
+    }
+
     public void saisirUtilisateur() {
         this.ihm.saisirUtilisateur();
     }

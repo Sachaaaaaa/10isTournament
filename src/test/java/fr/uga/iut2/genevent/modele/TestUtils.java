@@ -16,11 +16,20 @@ public class TestUtils {
     public static Tournoi generateRandomTournoi(GenEvent genEvent) {
         return genEvent.creerTournoi("Tournoi", "Lieu", LocalDate.now());
     }
-    public static void populateTournoi(GenEvent genEvent, Tournoi tournoi, int nbJoueurs) {
+    public static void populateTournoi(GenEvent genEvent, Tournoi tournoi, int nbJoueurs, int nbArbitres, int nbTerrains) {
         for (int i = 0; i < nbJoueurs; i++) {
             Joueur joueur = generateRandomJoueur(genEvent);
-
             tournoi.addJoueur(joueur);
+        }
+
+        for (int i = 0; i < nbArbitres; i++) {
+            Arbitre arbitre = generateRandomArbitre(genEvent);
+            tournoi.addArbitre(arbitre);
+        }
+
+        for (int i = 0; i < nbTerrains; i++) {
+            Terrain terrain = generateRandomTerrain(genEvent);
+            tournoi.addTerrain(terrain);
         }
     }
 

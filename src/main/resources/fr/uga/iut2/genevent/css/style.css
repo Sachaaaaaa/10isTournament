@@ -46,3 +46,22 @@
 .tf_a_remplir{
     -fx-text-fill: #AAA;
 }
+.btn_voirJAT{
+    -fx-text-fill: #e28743;
+    -fx-border-color: #e28743;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-color: #FFFFFF;
+}
+.img_edit{
+    -fx-image: url(../img/btn-edit.png);
+}
+.img_delete{
+    -fx-image: url(../img/btn-delete.png);
+}
+.btn_edit{
+    -fx-background-color: #F48A3A;
+}
+.btn_delete{
+    -fx-background-color: #F82F2F;
+}
