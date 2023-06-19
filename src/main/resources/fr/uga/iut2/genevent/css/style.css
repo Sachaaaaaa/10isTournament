@@ -65,3 +65,8 @@
 .btn_delete{
     -fx-background-color: #F82F2F;
 }
+.gridPn_tournoi{
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+}
