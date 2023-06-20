@@ -34,17 +34,17 @@ public class ControleurCréationTournoiEtape3 {
         System.out.println("etape3");
     }
 
-    public void init(GenEvent genevent, ControleurCréationTournoiEtape1et2 controlleurPrecedent, Tournoi tournoi){
+    public void init(GenEvent genevent, ControleurCréationTournoiEtape2 controlleurPrecedent, Tournoi tournoi){
         this.genevent=genevent;
         this.controlleurPrecedent=controlleurPrecedent;
         this.tournoi=tournoi;
     }
 
 
-    private ControleurCréationTournoiEtape1et2 controlleurPrecedent;
+    private ControleurCréationTournoiEtape2 controlleurPrecedent;
 
 
-    public ControleurCréationTournoiEtape1et2 getControlleurPrecedent(){
+    public ControleurCréationTournoiEtape2 getControlleurPrecedent(){
         return this.controlleurPrecedent;
     }
 

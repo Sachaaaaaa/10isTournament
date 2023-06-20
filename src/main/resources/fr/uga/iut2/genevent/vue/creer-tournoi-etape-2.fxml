@@ -83,7 +83,7 @@
                         </GridPane>
                         <ScrollPane prefHeight="150.0" prefWidth="200.0" stylesheets="@../css/style.css">
                            <content>
-                              <VBox prefHeight="200.0" prefWidth="200.0" spacing="5.0" stylesheets="@../css/style.css">
+                              <VBox fx:id="conteneurJoueurEtape2" prefHeight="200.0" prefWidth="200.0" spacing="5.0" stylesheets="@../css/style.css">
                                  <children>
                                     <CheckBox mnemonicParsing="false" stylesheets="@../css/style.css" text="luc bridou" />
                                     <CheckBox mnemonicParsing="false" stylesheets="@../css/style.css" text="lucas bridoudin" />

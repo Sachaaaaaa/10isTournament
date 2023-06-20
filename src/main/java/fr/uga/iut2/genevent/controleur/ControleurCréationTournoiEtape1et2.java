@@ -24,13 +24,7 @@ public class ControleurCréationTournoiEtape1et2 {
 
     private GenEvent genevent;
 
-    @FXML private Button recherchePrenomEtape2;
 
-    boolean validerEtape2 = false;
-
-    public boolean getValiderEtape2(){
-        return validerEtape2;
-    }
 
     public void init(GenEvent genevent){
         this.genevent=genevent;
@@ -44,8 +38,10 @@ public class ControleurCréationTournoiEtape1et2 {
 
         this.tournoi = genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
+        ControleurCréationTournoiEtape2 ctrl = new ControleurCréationTournoiEtape2();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
-        fxmlLoader.setController(this);
+        ctrl.init(genevent, tournoi);
+        fxmlLoader.setController(ctrl);
 
         Stage stage = (Stage) nomTournoi.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -53,24 +49,5 @@ public class ControleurCréationTournoiEtape1et2 {
         stage.show();
     }
 
-    @FXML
-    private void pageSuivanteEtape2(ActionEvent event) throws IOException {
-        System.out.println("ddd");
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
 
-        ControleurCréationTournoiEtape3 ctrl = new ControleurCréationTournoiEtape3();
-        fxmlLoader.setController(ctrl);
-        ctrl.init(this.genevent, this,tournoi);
-
-        Stage stage = (Stage) recherchePrenomEtape2.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    private void validerEtape2(ActionEvent event) throws IOException {
-        System.out.println("etape2");
-        this.validerEtape2=true;
-    }
 }
