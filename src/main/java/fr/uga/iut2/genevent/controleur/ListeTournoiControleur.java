@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
@@ -57,13 +58,8 @@ public class ListeTournoiControleur {
         Button btnVoirArbitres = new Button("Voir Arbitres");
         Button btnVoirTerrains = new Button("Voir Terrains");
         Button btnArborescence = new Button("Arborescence");
-        Button btnE = new Button();
-        Button btnS = new Button();
-        ImageView edit = new ImageView();
-        ImageView supprimer = new ImageView();
-
-        btnE.setGraphic(edit);
-        btnS.setGraphic(supprimer);
+        Button btnE = PropsUtils.createEditButton();
+        Button btnS = PropsUtils.createSupprimerButton();
 
         root.add(nom, 0, 0);
         root.add(nbJoueurs, 1, 0);
@@ -84,16 +80,6 @@ public class ListeTournoiControleur {
         btnVoirTerrains.getStyleClass().add("btn_voirJAT");
         btnArborescence.getStyleClass().add("btn_voirJAT");
 
-        btnS.getStyleClass().add("btn_delete");
-        btnE.getStyleClass().add("btn_edit");
-
-        edit.getStyleClass().add("img_edit");
-        supprimer.getStyleClass().add("img_delete");
-
-        edit.fitWidthProperty().set(20);
-        edit.fitHeightProperty().set(20);
-        supprimer.fitWidthProperty().set(20);
-        supprimer.fitHeightProperty().set(20);
 
         // TODO Mettre des bordures plus lisses sur les bords
         root.setBorder(new Border(new BorderStroke(javafx.scene.paint.Color.BLACK,
