@@ -21,9 +21,9 @@ public class Main {
     public static void main(String[] args) {
         GenEvent genevent = new GenEvent();
 
-/*
+
         try {
-            //genevent = Persisteur.lireEtat();
+            genevent = Persisteur.lireEtat();
             genevent = new GenEvent();
         }
         catch (Exception ignored){//ClassNotFoundException | IOException ignored) {
