@@ -2,7 +2,9 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.utils.PropsUtils;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -10,16 +12,14 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 
+import java.io.IOException;
 
-public class ListeTournoiControleur {
-    private Controleur controleur;
+
+public class ListeTournoiControleur extends AbstractControleur {
 
     @FXML
     private VBox listeTournoi;
 
-    public void init(Controleur controleur) {
-        this.controleur = controleur;
-    }
 
     @FXML
     private void initialize() {
@@ -91,9 +91,16 @@ public class ListeTournoiControleur {
     }
 
     private void updateView() {
-        for (Tournoi tournoi : controleur.getGenevent().getTournois()) {
+        for (Tournoi tournoi : getGenEvent().getTournois()) {
             GridPane pane = createTournoiElement(tournoi);
             listeTournoi.getChildren().add(pane);
         }
+    }
+
+    @FXML
+    private void onButtonCreate(ActionEvent event) throws IOException {
+        getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml", new ControleurCréationTournoiEtape1et2());
+
+
     }
 }

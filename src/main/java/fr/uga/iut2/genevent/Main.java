@@ -5,7 +5,9 @@ import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
 import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
+import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Persisteur;
 import java.io.IOException;
@@ -19,11 +21,12 @@ public class Main {
     public static void main(String[] args) {
         GenEvent genevent = new GenEvent();
 
-
+/*
         try {
-            genevent = Persisteur.lireEtat();
+            //genevent = Persisteur.lireEtat();
+            genevent = new GenEvent();
         }
-        catch (ClassNotFoundException | IOException ignored) {
+        catch (Exception ignored){//ClassNotFoundException | IOException ignored) {
             System.err.println("Erreur irrécupérable pendant le chargement de l'état : fin d'exécution !");
             System.err.flush();
             System.exit(Main.EXIT_ERR_LOAD);

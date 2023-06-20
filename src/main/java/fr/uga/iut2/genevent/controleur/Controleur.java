@@ -6,7 +6,6 @@ import fr.uga.iut2.genevent.vue.JavaFXGUI;
 
 
 public class Controleur {
-
     private final GenEvent genevent;
     private final IHM ihm;
 

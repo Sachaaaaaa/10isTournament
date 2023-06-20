@@ -11,20 +11,14 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class ListeTerrainsControleur {
+public class ListeTerrainsControleur extends AbstractControleur {
     @FXML
     private Button btnTournois;
     @FXML private Button btnPlanning;
     @FXML private Button btnJoueur;
     @FXML private Button btnArbitre;
     @FXML private Button btnAcceuil;
-
-    private GenEvent genEvent;
-
-    public void init(GenEvent genEvent){
-        this.genEvent=genEvent;
-    }
-
+    
     @FXML
     private void BtnJoueur(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/joueurs.fxml"));

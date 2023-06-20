@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Date;
 
-public class ControleurPlanning {
+public class ControleurPlanning extends AbstractControleur {
 
     @FXML
     private VBox boxPlanning;
@@ -32,19 +32,16 @@ public class ControleurPlanning {
     @FXML
     private StackPane conteneurPlanning;
 
-    public void init(GenEvent genevent){
-        this.genevent=genevent;
-    }
 
     @FXML
     public void initialize(){
-        Border border = new Border(new BorderStroke(Color.BLACK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT));
+        Border border = new Border(new BorderStroke(Color.web("#e3e8ed"), BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT));
         int i=0;
 
 
         for (Terrain t:this.genevent.getTerrains()) {
             boxPlanning.getChildren().add(new HBox());
-            for (Match m :t.getListeMatchs().values()) {
+            for (Match m :t.getMatchsOrdonnes()) {
                 HBox currentBox = (HBox) boxPlanning.getChildren().get(i);
                 currentBox.setBorder(border);
 
@@ -53,11 +50,14 @@ public class ControleurPlanning {
                 //currentBox.getChildren().add(new Text(String.valueOf(m.getIdMatch())));
                 Rectangle r = new Rectangle(100, 40, Color.RED);
                 if(m.getDate().isAfter(LocalDate.now())){
-                    r.setFill(Color.RED);
+                    r.setFill(Color.web("#fae6d8"));
+                    r.setStroke(Color.web("#f1b589"));
                 } else if(m.getDate().isBefore(LocalDate.now())){
-                    r.setFill(Color.GRAY);
+                    r.setFill(Color.web("#ced8e0"));
+                    r.setStroke(Color.web("#788896"));
                 } else {
-                    r.setFill(Color.GREEN);
+                    r.setFill(Color.web("#d1efec"));
+                    r.setStroke(Color.web("#76cfc5"));
                 }
                 //r.setStroke(Color.BLUE);
                 r.setStrokeWidth(1.0);

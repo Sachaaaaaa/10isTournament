@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Objects;
 
-public class ListeArbitresControleur {
+public class ListeArbitresControleur extends AbstractControleur {
 
     //region Nav Composants
     @FXML Button btnAccueil;
@@ -33,19 +33,13 @@ public class ListeArbitresControleur {
     @FXML Button btnModifierArbitre;
     //endregion
 
-    private GenEvent genevent;
-
-    public void init(GenEvent genevent){
-        this.genevent=genevent;
-    }
-
     @FXML
     private void BtnAccueil(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
 
         HomeFinalControleur ctrl = new HomeFinalControleur();
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genevent);
+        ctrl.init(getControleurMenuBar());
 
         Stage stage = (Stage) btnAccueil.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -56,7 +50,7 @@ public class ListeArbitresControleur {
     @FXML
     private void addArbitre(){
         if (!Objects.equals(tfNomArbitre.getText(), "") && !Objects.equals(tfPrenomArbitre.getText(), "") && !Objects.equals(tfMail.getText(), "")){
-            genevent.creerArbitre(tfNomArbitre.getText(), tfPrenomArbitre.getText(), tfMail.getText());
+            getGenEvent().creerArbitre(tfNomArbitre.getText(), tfPrenomArbitre.getText(), tfMail.getText());
         }
     }
 
@@ -66,7 +60,7 @@ public class ListeArbitresControleur {
         System.out.println("la");
         PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genevent);
+        ctrl.init(getControleurMenuBar());
 
         Stage stage = new Stage();
         Scene scene = new Scene(fxmlLoader.load());

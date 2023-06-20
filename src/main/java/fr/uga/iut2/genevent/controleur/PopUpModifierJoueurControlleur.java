@@ -12,7 +12,7 @@ import org.apache.commons.validator.routines.EmailValidator;
 import java.io.IOException;
 import java.util.EventListener;
 
-public class PopUpModifierJoueurControlleur {
+public class PopUpModifierJoueurControlleur extends AbstractControleur {
 
     @FXML private TextField tfPrenom;
     @FXML private TextField tfNom;

@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.time.LocalDate;
 
-public class ControleurCréationTournoiEtape1et2 {
+public class ControleurCréationTournoiEtape1et2 extends AbstractControleur {
 
     private Tournoi tournoi;
     @FXML private TextField dateTournoi;
@@ -22,19 +22,9 @@ public class ControleurCréationTournoiEtape1et2 {
 
     @FXML private TextField nomTournoi;
 
-    private GenEvent genevent;
 
-    @FXML private Button recherchePrenomEtape2;
 
-    boolean validerEtape2 = false;
 
-    public boolean getValiderEtape2(){
-        return validerEtape2;
-    }
-
-    public void init(GenEvent genevent){
-        this.genevent=genevent;
-    }
 
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
@@ -42,36 +32,15 @@ public class ControleurCréationTournoiEtape1et2 {
 
         //this.tournoi=this.genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText(), dateTimeFormatter));
 
+        this.tournoi = getGenEvent().creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
-        this.tournoi=this.genevent.creerTournoi("test", "test", LocalDate.parse("2001-01-01"));
-        System.out.println("ookeok");
+        ControleurCréationTournoiEtape2 ctrl = new ControleurCréationTournoiEtape2();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
-        fxmlLoader.setController(this);
-
-        Stage stage = (Stage) nomTournoi.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    private void pageSuivanteEtape2(ActionEvent event) throws IOException {
-        System.out.println("ddd");
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
-
-        ControleurCréationTournoiEtape3 ctrl = new ControleurCréationTournoiEtape3();
+        ctrl.init(getControleurMenuBar(), this);
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genevent, this);
 
-        Stage stage = (Stage) recherchePrenomEtape2.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
+        getControleurMenuBar().setContent(fxmlLoader.load());
     }
 
-    @FXML
-    private void validerEtape2(ActionEvent event) throws IOException {
-        System.out.println("etape2");
-        this.validerEtape2=true;
-    }
+
 }

@@ -1,21 +1,29 @@
 package fr.uga.iut2.genevent.vue;
 
+import fr.uga.iut2.genevent.Main;
 import fr.uga.iut2.genevent.controleur.Controleur;
 import java.io.IOException;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 
-import fr.uga.iut2.genevent.controleur.ControleurListeJoueurs;
+import fr.uga.iut2.genevent.controleur.ControleurMenuBar;
 import fr.uga.iut2.genevent.controleur.HomeFinalControleur;
-import fr.uga.iut2.genevent.controleur.ListeTournoiControleur;
+import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.MenuBar;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.ComboBoxTreeCell;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
@@ -61,21 +69,43 @@ public class JavaFXGUI extends IHM {
      *
      * @throws IOException si le chargement de la vue FXML échoue.
      *
-     * @see javafx.application.Application#start(Stage)
+     * @see Application#start(Stage)
      */
     private void start(Stage primaryStage) throws IOException {
-        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
+        /**
+        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("menubar.fxml"));
+        //mainViewLoader.setController(this);
 
-        HomeFinalControleur ctrl = new HomeFinalControleur();
+        ControleurMenuBar ctrl = new ControleurMenuBar();
         mainViewLoader.setController(ctrl);
         ctrl.init(this.controleur.getGenevent());
 
         Scene mainScene = new Scene(mainViewLoader.load());
-        primaryStage.setWidth(800);
         primaryStage.setTitle("GenEvent");
         primaryStage.setScene(mainScene);
         primaryStage.show();
+        */
+        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/menubar.fxml"));
+        ControleurMenuBar ctrl = new ControleurMenuBar();
+        mainViewLoader.setController(ctrl);
 
+
+        // Charger le fichier FXML inclus avec son contrôleur
+        FXMLLoader homeFinalLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/home-final.fxml"));
+        HomeFinalControleur ctrlHomeFinal = new HomeFinalControleur();
+        homeFinalLoader.setController(ctrlHomeFinal);
+
+        Pane contenuPane = homeFinalLoader.load();
+        ctrl.init(this.controleur.getGenevent(), contenuPane);
+
+
+        HBox root = new HBox();
+        root.getChildren().addAll(mainViewLoader.load(), contenuPane);
+
+        Scene mainScene = new Scene(root);
+        primaryStage.setTitle("GenEvent");
+        primaryStage.setScene(mainScene);
+        primaryStage.show();
     }
 
 //-----  Éléments du dialogue  -------------------------------------------------
