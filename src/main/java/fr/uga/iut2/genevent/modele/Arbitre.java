@@ -2,9 +2,8 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.util.Utils;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
 import java.util.HashMap;
-import java.util.Random;
 
 /**
  * Cette classe représente un objet Arbitre qui possede un nom, prenom, mail.
@@ -15,6 +14,7 @@ public class Arbitre {
     private String mail;
     private int idArbitre;
     private final HashMap<Integer, Tournoi> tournois;
+    private final HashMap<Integer, Match> matches;
 
     /**
      * Constructeur de la class Arbitre
@@ -30,6 +30,7 @@ public class Arbitre {
         setPrenom(prenom);
         setMail(mail);
         tournois = new HashMap<>();
+        matches = new HashMap<>();
     }
 
     /**
@@ -102,5 +103,21 @@ public class Arbitre {
 
     public void removeTournoi(Tournoi tournoi) {
         tournois.remove(tournoi.getIdTournoi());
+    }
+
+    public void addMatch(Match match) {
+        matches.put(match.getIdMatch(), match);
+    }
+    public void removeMatch(Match match) {
+        matches.remove(match.getIdMatch());
+    }
+
+    public boolean isDisponible(LocalDate date) {
+        for (Match match : matches.values()) {
+            if (match.getDate().equals(date)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

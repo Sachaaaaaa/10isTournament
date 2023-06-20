@@ -2,7 +2,7 @@ package fr.uga.iut2.genevent.modele;
 
 import java.time.LocalDate;
 
-public class Match {
+public class Match implements Comparable<Match> {
     private Joueur joueurA;
     private Joueur joueurB;
 
@@ -221,4 +221,8 @@ public class Match {
         return score;
     }
 
+    @Override
+    public int compareTo(Match o) {
+        return this.date.compareTo(o.date);
+    }
 }

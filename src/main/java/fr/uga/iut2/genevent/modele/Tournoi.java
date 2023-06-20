@@ -31,16 +31,8 @@ public class Tournoi implements Serializable {
     private final Map<String, Stock> stocks = new HashMap<>();
     private final Map<Integer, Terrain> terrains = new HashMap<>();
 
-    private final ArrayList<Match> matchs = new ArrayList<>();
+    private final TreeSet<Match> matchs = new TreeSet<>();
 
-
-
-    public static Tournoi initialiseTournoi(GenEvent genevent, String nom, LocalDate dateDebut, LocalDate dateFin, Utilisateur admin) {
-        //Tournoi tournoi = new Tournoi(genevent, nom, dateDebut, dateFin);
-        //return tournoi;
-
-        return null;
-    }
 
     /**
      * Créer un objet Tournoi avec les valeurs données
@@ -179,7 +171,7 @@ public class Tournoi implements Serializable {
         arbitre.removeTournoi(this);
     }
 
-
+//endregion
 
     //region Stock
     /**
@@ -238,7 +230,7 @@ public class Tournoi implements Serializable {
      * Permet de récuperer les matchs du tournoi
      * @return liste des matchs
      */
-    public ArrayList<Match> getMatchs() {
+    public TreeSet<Match> getMatchs() {
         return matchs;
     }
     //endregion
@@ -249,7 +241,38 @@ public class Tournoi implements Serializable {
         return match;
     }
 
-    public ArrayList<Match> generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
+
+    // region getDispo
+    private Terrain getTerrainDispo(LocalDate date, ArrayList<Terrain> terrains) {
+        for (Terrain terrain : terrains) {
+            if (terrain.isDisponible(date)) {
+                return terrain;
+            }
+        }
+        return null;
+    }
+
+    private Arbitre getArbitreDispo(LocalDate date, ArrayList<Arbitre> arbitres) {
+        for (Arbitre arbitre : arbitres) {
+            if (arbitre.isDisponible(date)) {
+                return arbitre;
+            }
+        }
+        return null;
+    }
+
+    private Joueur getJoueurDispo(LocalDate date, ArrayList<Joueur> joueurs, Joueur except) {
+        for (Joueur joueur : joueurs) {
+            if (joueur.isDisponible(date) && joueur != except) {
+                return joueur;
+            }
+        }
+        return null;
+    }
+
+    //endregion
+
+    public void generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
         }
@@ -290,14 +313,26 @@ public class Tournoi implements Serializable {
         ArrayList<Arbitre> listArbitre = getArbitres();
 
         for (int i = 0; i < numMatchs; i++) {
-            Terrain terrain = listTerrains.get(i % listTerrains.size());
-            Arbitre arbitre = listArbitre.get(i % listArbitre.size());
+            LocalDate date = getDate().minusDays(1);
 
-            Match match = creerMatch(possible.get(i * 2), possible.get(i * 2 + 1), etape, LocalDate.now().plusDays(i / listTerrains.size()), arbitre, terrain);
-            matchsGenere.add(match);
+            Terrain terrain = null;
+            Arbitre arbitre = null;
+            Joueur joueurA = null;
+            Joueur joueurB = null;
+
+
+            while (terrain == null || arbitre == null || joueurA == null || joueurB == null || !joueurA.isDisponible(date) || !joueurB.isDisponible(date)) {
+                date = date.plusDays(1);
+                terrain = getTerrainDispo(date, listTerrains);
+                arbitre = getArbitreDispo(date, listArbitre);
+                joueurA = getJoueurDispo(date, possible, null);
+                joueurB = getJoueurDispo(date, possible, joueurA);
+            }
+            possible.remove(joueurA);
+            possible.remove(joueurB);
+
+            creerMatch(joueurA, joueurB, etape, date, arbitre, terrain);
         }
-
-        return matchsGenere;
     }
 
 }

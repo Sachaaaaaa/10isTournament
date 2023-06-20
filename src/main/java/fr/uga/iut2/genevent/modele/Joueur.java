@@ -2,20 +2,23 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.util.Utils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.io.Serializable;
+import java.text.DateFormat;
+import java.time.LocalDate;
+import java.util.*;
 
 /**
  * Représente un Joueur
  */
-public class Joueur {
+public class Joueur implements Serializable {
+
+    private static final long serialVersionUID = 1L;
     private int idJoueur;
     private String nom;
     private String prenom;
     private int sexe;
     private String mail;
-
+    private String dateInscription;
     private final Map<Integer, Match> matches;
     private final Map<Integer, Tournoi> tournois;
 
@@ -33,6 +36,7 @@ public class Joueur {
         setPrenom(prenom);
         setSexe(sexe);
         setMail(mail);
+        setDateInscription();
 
         matches = new HashMap<>();
         tournois = new HashMap<>();
@@ -78,6 +82,14 @@ public class Joueur {
      */
     public int getIdJoueur() {
         return idJoueur;
+    }
+
+    /**
+     * Retourne la date d'inscription
+     * @return date
+     */
+    public String getDateInscription() {
+        return dateInscription;
     }
 
     /**
@@ -140,6 +152,15 @@ public class Joueur {
     public void setIdJoueur(int idJoueur) {
         this.idJoueur = idJoueur;
     }
+
+    /**
+     * Met à jour la date d'inscription
+     */
+    public void setDateInscription() {
+        Locale locale = new Locale("fr", "FR");
+        DateFormat dateFormat = DateFormat.getTimeInstance(DateFormat.DEFAULT, locale);
+        dateInscription = dateFormat.format(new Date());
+    }
     //endregion
 
     /**
@@ -166,4 +187,23 @@ public class Joueur {
         tournois.remove(tournoi.getIdTournoi());
     }
 
+    @Override
+    public String toString() {
+        return "Joueur{" +
+                "idJoueur=" + idJoueur +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", sexe=" + sexe +
+                ", mail='" + mail + '\'' +
+                '}';
+    }
+
+    public boolean isDisponible(LocalDate date) {
+        for (Match match : matches.values()) {
+            if (match.getDate().equals(date)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

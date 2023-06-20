@@ -40,5 +40,6 @@ class TournoiTest {
         GenEvent genEvent = new GenEvent();
         Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
         TestUtils.populateTournoi(genEvent, tournoi, 31, 2, 2);
+        tournoi.generateMatchs();
     }
 }

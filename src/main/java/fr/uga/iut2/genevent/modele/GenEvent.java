@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class GenEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
-    private final Map<Integer, Tournoi> tournois;  // association qualifiée par le nom
+    private final Map<Integer, Tournoi> tournois = new HashMap<>();  // association qualifiée par le nom
     private final Map<Integer, Terrain> terrains;
     private final Map<Integer, Joueur> joueurs;
     private final Map<Integer, Arbitre> arbitres;
@@ -19,7 +19,11 @@ public class GenEvent implements Serializable {
         this.terrains = new HashMap<>();
         this.joueurs = new HashMap<>();
         this.arbitres = new HashMap<>();
-        this.tournois = new HashMap<>();
+
+        // Ajoute un tournoi.
+        creerTournoi("Tournoi de tennis", "Grenoble", LocalDate.of(2021, 1, 1));
+
+        creerTournoi("RG", "Grenoble", LocalDate.of(2021, 1, 1));
     }
 
     public boolean ajouteUtilisateur(String email, String nom, String prenom) {
@@ -39,6 +43,63 @@ public class GenEvent implements Serializable {
         return new ArrayList<>(arbitres.values());
     }
 
+    public ArrayList<Tournoi> getTournois() {
+        return new ArrayList<>(tournois.values());
+    }
+
+
+    //endregion
+
+    //region Getters avec filtres
+
+    /**
+     * Retourne une liste de joueurs dont le nom contient nomContient et le prénom contient prenomContient
+     * @param nomContient nom contient
+     * @param prenomContient prenom contient
+     * @return liste de joueurs
+     */
+    public ArrayList<Joueur> getJoueurs(String nomContient, String prenomContient) {
+        ArrayList<Joueur> joueurs = new ArrayList<>();
+        for (Joueur joueur : getJoueurs()) {
+            if (joueur.getNom().contains(nomContient) && joueur.getPrenom().contains(prenomContient)) {
+                joueurs.add(joueur);
+            }
+        }
+        return joueurs;
+    }
+
+    /**
+     * Retourne une liste d'arbitres dont le nom contient nomContient et le prénom contient prenomContient
+     * @param nomContient nom contient
+     * @param prenomContient prenom contient
+     * @return liste d'arbitres
+     */
+    public ArrayList<Arbitre> getArbitres(String nomContient, String prenomContient) {
+        ArrayList<Arbitre> arbitres = new ArrayList<>();
+        for (Arbitre arbitre : getArbitres()) {
+            if (arbitre.getNom().contains(nomContient) && arbitre.getPrenom().contains(prenomContient)) {
+                arbitres.add(arbitre);
+            }
+        }
+        return arbitres;
+    }
+
+
+
+    /**
+     * Retourne une liste de terrains dont le nom contient nomContient
+     * @param nomContient nom contient
+     * @return liste de terrains
+     */
+    public ArrayList<Terrain> getTerrains(String nomContient) {
+        ArrayList<Terrain> terrains = new ArrayList<>();
+        for (Terrain terrain : getTerrains()) {
+            if (terrain.getNom().contains(nomContient)) {
+                terrains.add(terrain);
+            }
+        }
+        return terrains;
+    }
 
     //endregion
 
@@ -57,11 +118,20 @@ public class GenEvent implements Serializable {
         joueurA.addMatch(match);
         joueurB.addMatch(match);
         terrain.addMatch(match);
+        arbitre.addMatch(match);
         // tournoi ajoute le match lui même.
 
         return match;
     }
 
+    /**
+     * Permet de creer un joueur et de l'ajouter à la liste de joueurs
+     * @param nom
+     * @param prenom
+     * @param sexe
+     * @param mail
+     * @return le joueur en question
+     */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
         int id = joueurs.size();
         Joueur joueur = new Joueur(id, nom, prenom, sexe, mail);
@@ -76,6 +146,13 @@ public class GenEvent implements Serializable {
         return terrain;
     }
 
+    /**
+     * Création d'un arbitre et ajout de celui-ci à la liste des arbitres
+     * @param nom
+     * @param prenom
+     * @param mail
+     * @return l'arbitre en question
+     */
     public Arbitre creerArbitre(String nom, String prenom, String mail) {
         int id = arbitres.size();
         Arbitre arbitre = new Arbitre(id, nom, prenom, mail);
