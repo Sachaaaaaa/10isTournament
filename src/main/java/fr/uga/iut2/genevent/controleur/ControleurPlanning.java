@@ -27,7 +27,7 @@ public class ControleurPlanning extends AbstractControleur {
 
     @FXML
     private VBox boxPlanning;
-    private GenEvent genevent;
+
 
     @FXML
     private StackPane conteneurPlanning;
@@ -39,7 +39,7 @@ public class ControleurPlanning extends AbstractControleur {
         int i=0;
 
 
-        for (Terrain t:this.genevent.getTerrains()) {
+        for (Terrain t:getGenEvent().getTerrains()) {
             boxPlanning.getChildren().add(new HBox());
             for (Match m :t.getMatchsOrdonnes()) {
                 HBox currentBox = (HBox) boxPlanning.getChildren().get(i);

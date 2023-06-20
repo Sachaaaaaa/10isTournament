@@ -23,7 +23,7 @@ public class Main {
 
 
         try {
-            genevent = Persisteur.lireEtat();
+            //genevent = Persisteur.lireEtat();
             genevent = new GenEvent();
         }
         catch (Exception ignored){//ClassNotFoundException | IOException ignored) {
