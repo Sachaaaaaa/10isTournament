@@ -13,7 +13,7 @@ public class Main {
     public static void main(String[] args) {
         GenEvent genevent = new GenEvent();
 
-        /*
+
         try {
             genevent = Persisteur.lireEtat();
         }
@@ -23,7 +23,7 @@ public class Main {
             System.exit(Main.EXIT_ERR_LOAD);
         }
 
-         */
+
 
         Controleur controleur = new Controleur(genevent);
         // `Controleur.demarrer` garde le contrôle de l'exécution tant que
