@@ -11,8 +11,9 @@ public class Main {
     public static final int EXIT_ERR_SAVE = 3;
 
     public static void main(String[] args) {
-        GenEvent genevent = null;
+        GenEvent genevent = new GenEvent();
 
+        /*
         try {
             genevent = Persisteur.lireEtat();
         }
@@ -21,6 +22,8 @@ public class Main {
             System.err.flush();
             System.exit(Main.EXIT_ERR_LOAD);
         }
+
+         */
 
         Controleur controleur = new Controleur(genevent);
         // `Controleur.demarrer` garde le contrôle de l'exécution tant que

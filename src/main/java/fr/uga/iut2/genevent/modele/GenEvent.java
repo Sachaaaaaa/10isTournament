@@ -12,7 +12,7 @@ import java.util.ArrayList;
 public class GenEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
-    private final Map<Integer, Tournoi> tournois;  // association qualifiée par le nom
+    private final Map<Integer, Tournoi> tournois = new HashMap<>();  // association qualifiée par le nom
     private final Map<Integer, Terrain> terrains;
     private final Map<Integer, Joueur> joueurs;
     private final Map<Integer, Arbitre> arbitres;
@@ -21,7 +21,11 @@ public class GenEvent implements Serializable {
         this.terrains = new HashMap<>();
         this.joueurs = new HashMap<>();
         this.arbitres = new HashMap<>();
-        this.tournois = new HashMap<>();
+
+        // Ajoute un tournoi.
+        creerTournoi("Tournoi de tennis", "Grenoble", LocalDate.of(2021, 1, 1));
+
+        creerTournoi("RG", "Grenoble", LocalDate.of(2021, 1, 1));
     }
 
     public boolean ajouteUtilisateur(String email, String nom, String prenom) {
@@ -39,6 +43,10 @@ public class GenEvent implements Serializable {
 
     public ArrayList<Arbitre> getArbitres() {
         return new ArrayList<>(arbitres.values());
+    }
+
+    public ArrayList<Tournoi> getTournois() {
+        return new ArrayList<>(tournois.values());
     }
 
 
@@ -77,6 +85,8 @@ public class GenEvent implements Serializable {
         }
         return arbitres;
     }
+
+
 
     /**
      * Retourne une liste de terrains dont le nom contient nomContient

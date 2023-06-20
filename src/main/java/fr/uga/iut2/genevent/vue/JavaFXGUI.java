@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 
+import fr.uga.iut2.genevent.controleur.ControleurListeJoueurs;
 import fr.uga.iut2.genevent.controleur.HomeFinalControleur;
+import fr.uga.iut2.genevent.controleur.ListeTournoiControleur;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -62,17 +64,21 @@ public class JavaFXGUI extends IHM {
      * @see javafx.application.Application#start(Stage)
      */
     private void start(Stage primaryStage) throws IOException {
-        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
+        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("liste-tournoi.fxml"));
 //        mainViewLoader.setController(this);
 
-        HomeFinalControleur ctrl = new HomeFinalControleur();
+        //HomeFinalControleur ctrl = new HomeFinalControleur();
+        //mainViewLoader.setController(ctrl);
+        ListeTournoiControleur ctrl = new ListeTournoiControleur();
         mainViewLoader.setController(ctrl);
-        ctrl.init(this.controleur.getGenevent());
+        ctrl.init(this.controleur);
 
         Scene mainScene = new Scene(mainViewLoader.load());
+        primaryStage.setWidth(1000);
         primaryStage.setTitle("GenEvent");
         primaryStage.setScene(mainScene);
         primaryStage.show();
+
     }
 
 //-----  Éléments du dialogue  -------------------------------------------------

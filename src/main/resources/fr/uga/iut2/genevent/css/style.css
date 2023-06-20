@@ -51,6 +51,13 @@
     -fx-border-radius: 5px;
     -fx-background-color: #FFFFFF;
 }
+
+.btn_voirJAT:hover {
+    -fx-text-fill: #da9158;
+    -fx-border-color: #db8646;
+    -fx-background-color: #e2884314;
+}
+
 .img_edit{
     -fx-image: url(../img/btn-edit.png);
 }
