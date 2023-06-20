@@ -31,16 +31,8 @@ public class Tournoi implements Serializable {
     private final Map<String, Stock> stocks = new HashMap<>();
     private final Map<Integer, Terrain> terrains = new HashMap<>();
 
-    private final ArrayList<Match> matchs = new ArrayList<>();
+    private final TreeSet<Match> matchs = new TreeSet<>();
 
-
-
-    public static Tournoi initialiseTournoi(GenEvent genevent, String nom, LocalDate dateDebut, LocalDate dateFin, Utilisateur admin) {
-        //Tournoi tournoi = new Tournoi(genevent, nom, dateDebut, dateFin);
-        //return tournoi;
-
-        return null;
-    }
 
     /**
      * Créer un objet Tournoi avec les valeurs données
@@ -179,7 +171,7 @@ public class Tournoi implements Serializable {
         arbitre.removeTournoi(this);
     }
 
-
+//endregion
 
     //region Stock
     /**
@@ -238,7 +230,7 @@ public class Tournoi implements Serializable {
      * Permet de récuperer les matchs du tournoi
      * @return liste des matchs
      */
-    public ArrayList<Match> getMatchs() {
+    public TreeSet<Match> getMatchs() {
         return matchs;
     }
     //endregion
@@ -248,6 +240,7 @@ public class Tournoi implements Serializable {
         matchs.add(match);
         return match;
     }
+
 
     // region getDispo
     private Terrain getTerrainDispo(LocalDate date, ArrayList<Terrain> terrains) {
