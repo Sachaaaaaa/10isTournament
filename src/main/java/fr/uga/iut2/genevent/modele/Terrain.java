@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.TreeSet;
@@ -7,7 +8,8 @@ import java.util.TreeSet;
 /**
  * Cette classe représente un objet Terrain qui contient des informations sur un terrain de jeu.
  */
-public class Terrain {
+public class Terrain implements Serializable {
+    private static final long serialVersionUID = 1L;
     private int nbSpectateur; // nombre de spectateur pouvant être accueilli sur le terrain
     private String nom; // nom du terrain
     private int idTerrain; // identifiant du terrain
