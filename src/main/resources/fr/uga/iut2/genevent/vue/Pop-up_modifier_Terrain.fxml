@@ -31,7 +31,7 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <Button id="btnAnnuler" mnemonicParsing="false" prefHeight="24.0" prefWidth="81.0" styleClass="btn_popup_annuler" text="Annuler" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
-            <Button id="btnValidation" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="24.0" prefWidth="96.0" styleClass="btn_popup_validation" text="Validation" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
+            <Button id="btnValidation" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="24.0" prefWidth="96.0" styleClass="btn_popup_valider" text="Validation" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
         </GridPane>
     </VBox>
 </AnchorPane>
