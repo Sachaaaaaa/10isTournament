@@ -34,9 +34,10 @@ public class ControleurCréationTournoiEtape3 {
         System.out.println("etape3");
     }
 
-    public void init(GenEvent genevent, ControleurCréationTournoiEtape1et2 controlleurPrecedent){
+    public void init(GenEvent genevent, ControleurCréationTournoiEtape1et2 controlleurPrecedent, Tournoi tournoi){
         this.genevent=genevent;
         this.controlleurPrecedent=controlleurPrecedent;
+        this.tournoi=tournoi;
     }
 
 
@@ -54,7 +55,7 @@ public class ControleurCréationTournoiEtape3 {
 
         ControleurCréationTournoiEtape4 ctrl = new ControleurCréationTournoiEtape4();
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genevent, this);
+        ctrl.init(this.genevent, this,tournoi);
 
         Stage stage = (Stage) recherchePrenomEtape3.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
