@@ -87,6 +87,7 @@
     -fx-border-color: black;
     -fx-opacity: 0.4;
     -fx-padding:20px;
+    -fx-border-radius:5px;
 }
 
 .btn_popup_annuler{
