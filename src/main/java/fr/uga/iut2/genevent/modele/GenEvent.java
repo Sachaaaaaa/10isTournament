@@ -115,6 +115,14 @@ public class GenEvent implements Serializable {
         return match;
     }
 
+    /**
+     * Permet de creer un joueur et de l'ajouter à la liste de joueurs
+     * @param nom
+     * @param prenom
+     * @param sexe
+     * @param mail
+     * @return le joueur en question
+     */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
         int id = joueurs.size();
         Joueur joueur = new Joueur(id, nom, prenom, sexe, mail);

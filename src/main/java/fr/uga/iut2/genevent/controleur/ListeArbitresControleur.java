@@ -56,5 +56,14 @@ public class ListeArbitresControleur {
         stage.show();
     }
 
+    @FXML
+    private void addArbitre(){
+        if (tfNomJoueur.getText()!="" && tfPrenomJoueur.getText() !="" && tfMail.getText() !=""){
+            genevent.creerArbitre(tfNomJoueur.getText(), tfPrenomJoueur.getText(), tfMail.getText());
+        }
+    }
+
+
+
 
 }
