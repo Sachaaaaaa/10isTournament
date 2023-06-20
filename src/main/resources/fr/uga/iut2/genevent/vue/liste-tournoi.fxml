@@ -125,6 +125,9 @@
                      </children>
                   </AnchorPane>
               </content>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
             </ScrollPane>
             <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" styleClass="bandeau_bottom" stylesheets="@../css/style.css">
                <children>
