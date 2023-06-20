@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.modele.Joueur;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -47,10 +48,19 @@ public class ControleurListeJoueurs {
         rbFemme.setToggleGroup(toggleGroup);
         rbAutre.setToggleGroup(toggleGroup);
     }
+
+    /**
+     * Permet de récuperer le genevent
+     * @param genEvent
+     */
     public void init(GenEvent genEvent) {
         this.genEvent = genEvent;
     }
 
+    /**
+     * Gère le clic sur le bouton btnAccueil
+     * @param event
+     */
     @FXML
     private void BtnAccueil(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
@@ -60,6 +70,11 @@ public class ControleurListeJoueurs {
         stage.setScene(scene);
         stage.show();
     }
+
+    /**
+     * Gère le clic sur le bouton addJoueur
+     * @param event
+     */
     @FXML
     private void BtnAddJoueur(ActionEvent event) {
         if (CorrectInput()) {
@@ -67,6 +82,12 @@ public class ControleurListeJoueurs {
             System.out.println("added");
         }
     }
+
+    /**
+     * Vérifie si les champs pour ajouter un joueur sont correctement remplis
+     *
+     * @return bool
+     */
     private boolean CorrectInput() {
         boolean correct = true;
         if (tfPrenomJoueur.getText().isEmpty()) {
