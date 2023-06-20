@@ -165,7 +165,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Joueur.fxml"));
                 PopUpModifierJoueurControlleur ctrl = new PopUpModifierJoueurControlleur();
                 fxmlLoader.setController(ctrl);
-                ctrl.init(getGenEvent(), j.getIdJoueur());
+                ctrl.init(getControleurMenuBar(), j.getIdJoueur());
 
                 Stage stage = new Stage();
                 Scene scene = null;

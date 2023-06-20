@@ -12,13 +12,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ListeTerrainsControleur extends AbstractControleur {
-    @FXML
-    private Button btnTournois;
-    @FXML private Button btnPlanning;
-    @FXML private Button btnJoueur;
-    @FXML private Button btnArbitre;
-    @FXML private Button btnAcceuil;
-    
 
+    @FXML
+    private void BtnAddJoueur(ActionEvent e) {}
 
 }
