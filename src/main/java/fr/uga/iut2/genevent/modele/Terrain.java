@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.modele;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.TreeSet;
 
 /**
  * Cette classe représente un objet Terrain qui contient des informations sur un terrain de jeu.
@@ -62,6 +63,10 @@ public class Terrain {
         return matchs;
     }
 
+    public TreeSet<Match> getMatchsOrdonnes() {
+        return new TreeSet<>(matchs.values());
+    }
+
     /**
      * Retourne le match correspondant à l'identifiant spécifié.
      *
@@ -71,6 +76,7 @@ public class Terrain {
     public Match getMatch(int idMatch) {
         return matchs.get(idMatch);
     }
+
 
     /**
      * Définit le nombre de spectateurs que le terrain peut accueillir.
