@@ -7,7 +7,6 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -56,25 +55,6 @@
                   <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <ScrollPane prefHeight="318.0" prefWidth="784.0" GridPane.rowIndex="1">
-                     <content>
-                        <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="316.0" prefWidth="634.0">
-                           <children>
-                              <VBox fx:id="vbListeJoueur" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="318.0" prefWidth="627.0" spacing="5.0" stylesheets="@../css/liste-joueur.css" />
-                              <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" styleClass="btn_delete" stylesheets="@../css/style.css">
-                                 <graphic>
-                                    <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_delete" />
-                                 </graphic>
-                              </Button>
-                              <Button layoutX="596.0" layoutY="21.0" mnemonicParsing="false" styleClass="btn_edit" stylesheets="@../css/style.css">
-                                 <graphic>
-                                    <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_edit" />
-                                 </graphic>
-                              </Button>
-                           </children>
-                        </AnchorPane>
-                     </content>
-                  </ScrollPane>
                   <GridPane stylesheets="@../css/style.css">
                      <columnConstraints>
                         <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
@@ -98,6 +78,11 @@
                         <Insets bottom="5.0" left="5.0" right="5.0" />
                      </padding>
                   </GridPane>
+                  <ScrollPane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
+                     <content>
+                        <VBox fx:id="vbListeJoueur" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="0.0" prefWidth="620.0" spacing="5.0" stylesheets="@../css/liste-joueur.css" />
+                     </content>
+                  </ScrollPane>
                </children>
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />

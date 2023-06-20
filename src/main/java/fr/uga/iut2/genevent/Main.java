@@ -19,7 +19,7 @@ public class Main {
     public static void main(String[] args) {
         GenEvent genevent = new GenEvent();
 
-        /*
+
         try {
             genevent = Persisteur.lireEtat();
         }
@@ -29,7 +29,7 @@ public class Main {
             System.exit(Main.EXIT_ERR_LOAD);
         }
 
-         */
+
 
 
         // Ajout données pour test
