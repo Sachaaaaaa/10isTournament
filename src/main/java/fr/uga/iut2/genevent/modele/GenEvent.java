@@ -129,6 +129,13 @@ public class GenEvent implements Serializable {
         return terrain;
     }
 
+    /**
+     * Création d'un arbitre et ajout de celui-ci à la liste des arbitres
+     * @param nom
+     * @param prenom
+     * @param mail
+     * @return l'arbitre en question
+     */
     public Arbitre creerArbitre(String nom, String prenom, String mail) {
         int id = arbitres.size();
         Arbitre arbitre = new Arbitre(id, nom, prenom, mail);

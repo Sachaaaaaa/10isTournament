@@ -18,10 +18,26 @@ public class HomeFinalControleur {
     @FXML private Button btnJoueur;
     @FXML private Button btnArbitre;
     @FXML private Button btnTerrain;
+
+    @FXML private Button voirTournois;
     private GenEvent genEvent;
     public void init(GenEvent genEvent){
         this.genEvent=genEvent;
         System.out.println(genEvent);
+    }
+
+    @FXML
+    private void BtnVoirTournois() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-tournoi.fxml"));
+
+        ListeTournoiControleur ctrl = new ListeTournoiControleur();
+        fxmlLoader.setController(ctrl);
+        ctrl.init(this.genEvent);
+
+        Stage stage = (Stage) voirTournois.getScene().getWindow();
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setScene(scene);
+        stage.show();
     }
 
     @FXML
@@ -55,6 +71,10 @@ public class HomeFinalControleur {
     @FXML
     private void BtnArbitre(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml"));
+
+        ListeArbitresControleur ctrl = new ListeArbitresControleur();
+        fxmlLoader.setController(ctrl);
+        ctrl.init(this.genEvent);
 
         Stage stage = (Stage) btnArbitre.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
