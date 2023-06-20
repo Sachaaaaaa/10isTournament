@@ -32,8 +32,7 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
 
     @FXML private TextField nomTournoi;
 
-    private GenEvent genevent;
-
+    private ControleurCréationTournoiEtape1et2 controlleurPrecedent;
     private Map<Node, Boolean> checkBoxStates = new HashMap<>();
 
     private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
@@ -51,13 +50,17 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
     @FXML
     private VBox conteneurJoueurEtape2;
 
-
-
+    public void init(ControleurMenuBar controleur, ControleurCréationTournoiEtape1et2 ctrl) {
+        super.init(controleur);
+        this.controlleurPrecedent=ctrl;
+        this.tournoi=ctrl.getTournoi();
+    }
 
     @FXML
     private void initialize(){
 
         if(checkBoxes.isEmpty()) {
+            GenEvent e = getGenEvent();
             for (Joueur j : getGenEvent().getJoueurs()) {
                 CheckBox checkBox = new CheckBox(j.getNom());
                 checkBoxes.add(checkBox);
