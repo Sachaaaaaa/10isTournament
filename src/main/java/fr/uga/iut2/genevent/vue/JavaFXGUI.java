@@ -64,14 +64,11 @@ public class JavaFXGUI extends IHM {
      * @see javafx.application.Application#start(Stage)
      */
     private void start(Stage primaryStage) throws IOException {
-        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("liste-tournoi.fxml"));
-//        mainViewLoader.setController(this);
+        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
 
-        //HomeFinalControleur ctrl = new HomeFinalControleur();
-        //mainViewLoader.setController(ctrl);
-        ListeTournoiControleur ctrl = new ListeTournoiControleur();
+        HomeFinalControleur ctrl = new HomeFinalControleur();
         mainViewLoader.setController(ctrl);
-        ctrl.init(this.controleur);
+        ctrl.init(this.controleur.getGenevent());
 
         Scene mainScene = new Scene(mainViewLoader.load());
         primaryStage.setWidth(800);
