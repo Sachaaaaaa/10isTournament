@@ -125,6 +125,14 @@ public class GenEvent implements Serializable {
         return match;
     }
 
+    /**
+     * Permet de creer un joueur et de l'ajouter à la liste de joueurs
+     * @param nom
+     * @param prenom
+     * @param sexe
+     * @param mail
+     * @return le joueur en question
+     */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
         int id = joueurs.size();
         Joueur joueur = new Joueur(id, nom, prenom, sexe, mail);
@@ -139,6 +147,13 @@ public class GenEvent implements Serializable {
         return terrain;
     }
 
+    /**
+     * Création d'un arbitre et ajout de celui-ci à la liste des arbitres
+     * @param nom
+     * @param prenom
+     * @param mail
+     * @return l'arbitre en question
+     */
     public Arbitre creerArbitre(String nom, String prenom, String mail) {
         int id = arbitres.size();
         Arbitre arbitre = new Arbitre(id, nom, prenom, mail);

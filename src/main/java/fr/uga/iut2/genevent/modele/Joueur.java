@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.util.Utils;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -9,7 +10,9 @@ import java.util.Map;
 /**
  * Représente un Joueur
  */
-public class Joueur {
+public class Joueur implements Serializable {
+
+    private static final long serialVersionUID = 1L;
     private int idJoueur;
     private String nom;
     private String prenom;
@@ -166,4 +169,14 @@ public class Joueur {
         tournois.remove(tournoi.getIdTournoi());
     }
 
+    @Override
+    public String toString() {
+        return "Joueur{" +
+                "idJoueur=" + idJoueur +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", sexe=" + sexe +
+                ", mail='" + mail + '\'' +
+                '}';
+    }
 }
