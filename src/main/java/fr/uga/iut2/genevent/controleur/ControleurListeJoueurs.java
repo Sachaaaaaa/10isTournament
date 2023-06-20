@@ -5,11 +5,12 @@ import fr.uga.iut2.genevent.modele.Joueur;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.apache.commons.validator.routines.EmailValidator;
 
@@ -40,6 +41,8 @@ public class ControleurListeJoueurs {
     @FXML TextField tfPrenomJoueur;
     //endregion
 
+    @FXML
+    VBox vbListeJoueur;
 
     @FXML
     private void initialize() {
@@ -47,6 +50,7 @@ public class ControleurListeJoueurs {
         rbHomme.setToggleGroup(toggleGroup);
         rbFemme.setToggleGroup(toggleGroup);
         rbAutre.setToggleGroup(toggleGroup);
+        afficherJoueurs();
     }
 
     /**
@@ -123,9 +127,46 @@ public class ControleurListeJoueurs {
             rbAutre.setStyle("-fx-color: white");
         }
 
-
-
         return correct;
+    }
+
+    private void afficherJoueurs() {
+        for (Joueur j :
+                genEvent.getJoueurs()) {
+            GridPane ligne = new GridPane();
+
+            Label prenom = new Label(j.getPrenom());
+            Label nom = new Label(j.getNom());
+            Label dateInscrption = new Label(j.getDateInscription());
+            Label mail = new Label(j.getMail());
+            Label sexe = new Label();
+            if (j.getSexe() == 0) {
+                sexe.setText("Homme");
+            } else if (j.getSexe() == 1) {
+                sexe.setText("Femme");
+            } else {
+                sexe.setText("Autre");
+            }
+            ligne.addColumn(0, prenom);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.addColumn(1, nom);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.addColumn(2, dateInscrption);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.addColumn(3, sexe);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.addColumn(4, mail);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+
+
+
+
+
+            ligne.setId("ligne");
+
+            vbListeJoueur.getChildren().add(ligne);
+            System.out.println("oui");
+        }
     }
 
 }

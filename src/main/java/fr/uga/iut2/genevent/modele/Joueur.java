@@ -3,9 +3,8 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.util.Utils;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.text.DateFormat;
+import java.util.*;
 
 /**
  * Représente un Joueur
@@ -18,7 +17,7 @@ public class Joueur implements Serializable {
     private String prenom;
     private int sexe;
     private String mail;
-
+    private String dateInscription;
     private final Map<Integer, Match> matches;
     private final Map<Integer, Tournoi> tournois;
 
@@ -36,6 +35,7 @@ public class Joueur implements Serializable {
         setPrenom(prenom);
         setSexe(sexe);
         setMail(mail);
+        setDateInscription();
 
         matches = new HashMap<>();
         tournois = new HashMap<>();
@@ -81,6 +81,14 @@ public class Joueur implements Serializable {
      */
     public int getIdJoueur() {
         return idJoueur;
+    }
+
+    /**
+     * Retourne la date d'inscription
+     * @return date
+     */
+    public String getDateInscription() {
+        return dateInscription;
     }
 
     /**
@@ -142,6 +150,15 @@ public class Joueur implements Serializable {
      */
     public void setIdJoueur(int idJoueur) {
         this.idJoueur = idJoueur;
+    }
+
+    /**
+     * Met à jour la date d'inscription
+     */
+    public void setDateInscription() {
+        Locale locale = new Locale("fr", "FR");
+        DateFormat dateFormat = DateFormat.getTimeInstance(DateFormat.DEFAULT, locale);
+        dateInscription = dateFormat.format(new Date());
     }
     //endregion
 
