@@ -31,6 +31,7 @@ public class ControleurCréationTournoiEtape3 {
     @FXML
     private void validerEtape3(ActionEvent event) throws IOException {
         this.validerEtape3=true;
+        System.out.println("etape3");
     }
 
     public void init(GenEvent genevent, ControleurCréationTournoiEtape1et2 controlleurPrecedent){

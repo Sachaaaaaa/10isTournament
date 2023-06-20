@@ -28,10 +28,7 @@ public class ControleurCréationTournoiEtape4 {
         return this.validerEtape4;
     }
 
-    @FXML
-    private void validerEtape4(ActionEvent event) throws IOException {
-        this.validerEtape4=true;
-    }
+
 
     public void init(GenEvent genevent, ControleurCréationTournoiEtape3 controlleurPrecedent){
         this.genevent=genevent;
@@ -49,6 +46,8 @@ public class ControleurCréationTournoiEtape4 {
 
     @FXML
     private void validerEtape4EtpageSuivanteEtape4(ActionEvent event) throws IOException {
+        this.validerEtape4=true;
+        System.out.println("etape4");
        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-5.fxml"));
 
         ControleurCréationTournoiEtape5 ctrl = new ControleurCréationTournoiEtape5();
@@ -63,6 +62,7 @@ public class ControleurCréationTournoiEtape4 {
 
     @FXML
     private void pagePrecedenteEtape4(ActionEvent event) throws IOException {
+
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
 
         fxmlLoader.setController(this.controlleurPrecedent);
