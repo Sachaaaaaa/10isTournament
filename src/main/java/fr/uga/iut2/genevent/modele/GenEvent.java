@@ -14,6 +14,7 @@ public class GenEvent implements Serializable {
     private final Map<Integer, Terrain> terrains;
     private final Map<Integer, Joueur> joueurs;
     private final Map<Integer, Arbitre> arbitres;
+    private int id = 0;
 
     public GenEvent() {
         this.terrains = new HashMap<>();
@@ -37,6 +38,9 @@ public class GenEvent implements Serializable {
 
     public ArrayList<Joueur> getJoueurs() {
         return new ArrayList<>(joueurs.values());
+    }
+    public Joueur getJoueur(int idJoueur) {
+        return joueurs.get(idJoueur);
     }
 
     public ArrayList<Arbitre> getArbitres() {
@@ -133,9 +137,9 @@ public class GenEvent implements Serializable {
      * @return le joueur en question
      */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
-        int id = joueurs.size();
         Joueur joueur = new Joueur(id, nom, prenom, sexe, mail);
         joueurs.put(id, joueur);
+        id++;
         return joueur;
     }
 
