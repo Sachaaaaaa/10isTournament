@@ -1,7 +1,5 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -120,6 +118,7 @@ public class GenEvent implements Serializable {
         joueurA.addMatch(match);
         joueurB.addMatch(match);
         terrain.addMatch(match);
+        arbitre.addMatch(match);
         // tournoi ajoute le match lui même.
 
         return match;
