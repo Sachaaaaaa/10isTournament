@@ -1,8 +1,10 @@
 package fr.uga.iut2.genevent.modele;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Match implements Comparable<Match> {
+public class Match implements Comparable<Match>, Serializable {
+    private static final long serialVersionUID = 1L;
     private Joueur joueurA;
     private Joueur joueurB;
 

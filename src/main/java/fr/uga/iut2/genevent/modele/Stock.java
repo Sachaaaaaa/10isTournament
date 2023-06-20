@@ -1,9 +1,12 @@
 package fr.uga.iut2.genevent.modele;
 
+import java.io.Serializable;
+
 /**
  * Cette classe représente un objet Stock qui contient des informations sur un produit stocké.
  */
-public class Stock {
+public class Stock implements Serializable {
+    private static final long serialVersionUID = 1L;
     private float prix;
     private String nom;
     private int quantite;

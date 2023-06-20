@@ -2,13 +2,15 @@ package fr.uga.iut2.genevent.modele;
 
 import fr.uga.iut2.genevent.util.Utils;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.HashMap;
 
 /**
  * Cette classe représente un objet Arbitre qui possede un nom, prenom, mail.
  */
-public class Arbitre {
+public class Arbitre implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String nom;
     private String prenom;
     private String mail;
