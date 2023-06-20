@@ -313,7 +313,7 @@ public class Tournoi implements Serializable {
         ArrayList<Arbitre> listArbitre = getArbitres();
 
         for (int i = 0; i < numMatchs; i++) {
-            LocalDate date = LocalDate.now().minusDays(1);
+            LocalDate date = getDate().minusDays(1);
 
             Terrain terrain = null;
             Arbitre arbitre = null;
