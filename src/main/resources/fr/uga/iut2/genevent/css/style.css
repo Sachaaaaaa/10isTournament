@@ -10,6 +10,10 @@
 .btn-menu{
     -fx-background-color: white;
 }
+
+.btn-menu:hover{
+    -fx-background-color: #e9e9e9;
+}
 .menu{
     -fx-border-color:  black;
     -fx-border-width: 0px 2px 0px 0px;

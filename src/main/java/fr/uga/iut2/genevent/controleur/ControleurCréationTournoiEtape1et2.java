@@ -70,6 +70,7 @@ public class ControleurCréationTournoiEtape1et2 {
 
     @FXML
     private void validerEtape2(ActionEvent event) throws IOException {
+        System.out.println("etape2");
         this.validerEtape2=true;
     }
 }
