@@ -12,6 +12,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class ListeArbitresControleur {
 
@@ -25,15 +26,11 @@ public class ListeArbitresControleur {
     //region Ajout Arbitres Composants
     @FXML Button btnAddArbitre;
 
-    @FXML
-    RadioButton rbHomme;
-    @FXML RadioButton rbFemme;
-    @FXML RadioButton rbAutre;
-
-    @FXML
-    TextField tfMail;
-    @FXML TextField tfNomJoueur;
-    @FXML TextField tfPrenomJoueur;
+    //region contenu
+    @FXML TextField tfMail;
+    @FXML TextField tfNomArbitre;
+    @FXML TextField tfPrenomArbitre;
+    @FXML Button btnModifierArbitre;
     //endregion
 
     private GenEvent genevent;
@@ -58,9 +55,23 @@ public class ListeArbitresControleur {
 
     @FXML
     private void addArbitre(){
-        if (tfNomJoueur.getText()!="" && tfPrenomJoueur.getText() !="" && tfMail.getText() !=""){
-            genevent.creerArbitre(tfNomJoueur.getText(), tfPrenomJoueur.getText(), tfMail.getText());
+        if (!Objects.equals(tfNomArbitre.getText(), "") && !Objects.equals(tfPrenomArbitre.getText(), "") && !Objects.equals(tfMail.getText(), "")){
+            genevent.creerArbitre(tfNomArbitre.getText(), tfPrenomArbitre.getText(), tfMail.getText());
         }
+    }
+
+    @FXML
+    private void modifierArbitre() throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Pop-up_modifier_Arbitre.fxml"));
+
+        PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
+        fxmlLoader.setController(ctrl);
+        ctrl.init(this.genevent);
+
+        Stage stage = (Stage) btnModifierArbitre.getScene().getWindow();
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setScene(scene);
+        stage.show();
     }
 
 
