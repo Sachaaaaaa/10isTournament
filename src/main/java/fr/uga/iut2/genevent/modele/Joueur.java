@@ -4,6 +4,7 @@ import fr.uga.iut2.genevent.util.Utils;
 
 import java.io.Serializable;
 import java.text.DateFormat;
+import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -195,5 +196,14 @@ public class Joueur implements Serializable {
                 ", sexe=" + sexe +
                 ", mail='" + mail + '\'' +
                 '}';
+    }
+
+    public boolean isDisponible(LocalDate date) {
+        for (Match match : matches.values()) {
+            if (match.getDate().equals(date)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

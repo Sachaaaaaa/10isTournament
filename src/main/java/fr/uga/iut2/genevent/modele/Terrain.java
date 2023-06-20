@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 
 /**
@@ -105,5 +106,14 @@ public class Terrain {
      */
     public void addMatch(Match match) {
         matchs.put(match.getIdMatch(), match);
+    }
+
+    public boolean isDisponible(LocalDate date) {
+        for (Match match : matchs.values()) {
+            if (match.getDate().equals(date)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

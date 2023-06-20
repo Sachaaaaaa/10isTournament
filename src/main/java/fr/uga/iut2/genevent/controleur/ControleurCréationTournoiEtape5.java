@@ -30,6 +30,7 @@ public class ControleurCréationTournoiEtape5 {
         if (this.controlleurPrecedent.getValiderEtape4() && this.controlleurPrecedent.getControlleurPrecedent().getValiderEtape3() && this.controlleurPrecedent.getControlleurPrecedent().getControlleurPrecedent().getValiderEtape2()){
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/home-final.fxml"));
             HomeFinalControleur ctrl = new HomeFinalControleur();
+            ctrl.init(this.genevent);
             fxmlLoader.setController(ctrl);
 
             Stage stage = (Stage) boutonValiderEtape5.getScene().getWindow();
