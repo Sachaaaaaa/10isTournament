@@ -21,7 +21,7 @@ public class Main {
 
 
         try {
-            genevent = Persisteur.lireEtat();
+            //genevent = Persisteur.lireEtat();
         }
         catch (ClassNotFoundException | IOException ignored) {
             System.err.println("Erreur irrécupérable pendant le chargement de l'état : fin d'exécution !");
