@@ -21,6 +21,36 @@ public class Main {
     public static void main(String[] args) {
         GenEvent genevent = new GenEvent();
 
+        // Ajout données pour test
+
+        Tournoi t = genevent.creerTournoi("1","gap", LocalDate.parse("2008-01-01"));
+
+        t.addTerrain(genevent.creerTerrain("1", 22));
+        t.addTerrain(genevent.creerTerrain("2", 22));
+        t.addTerrain(genevent.creerTerrain("3", 22));
+
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+        t.addJoueur(genevent.creerJoueur("1","2",1, "2"));
+
+        t.addArbitre(genevent.creerArbitre("1","2", "2"));
+
+        try {
+            t.generateMatchs();
+        } catch (NombreJoueursException e) {
+            throw new RuntimeException(e);
+        } catch (MatchPasFiniException e) {
+            throw new RuntimeException(e);
+        } catch (NombreTerrainsException e) {
+            throw new RuntimeException(e);
+        } catch (NombreArbitresException e) {
+            throw new RuntimeException(e);
+        }
 
         try {
             //genevent = Persisteur.lireEtat();
