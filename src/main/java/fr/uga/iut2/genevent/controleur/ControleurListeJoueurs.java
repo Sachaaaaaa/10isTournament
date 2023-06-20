@@ -87,6 +87,9 @@ public class ControleurListeJoueurs {
         if (CorrectInput()) {
             genEvent.creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
             afficherJoueurs();
+            tfNomJoueur.setText("");
+            tfPrenomJoueur.setText("");
+            tfMail.setText("");
         }
     }
 
@@ -168,16 +171,20 @@ public class ControleurListeJoueurs {
 
             Button edit = PropsUtils.createEditButton();
             edit.setOnAction(event -> {
-                System.out.println(getClass());
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/srcressourcePop-up_modifier_Joueur.fxml"));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Joueur.fxml"));
+                PopUpModifierJoueurControlleur ctrl = new PopUpModifierJoueurControlleur();
+                fxmlLoader.setController(ctrl);
+                ctrl.init(this.genEvent, j.getIdJoueur());
+
                 Stage stage = new Stage();
+                Scene scene = null;
                 try {
-                    Scene scene = new Scene(fxmlLoader.load());
-                    stage.setScene(scene);
-                    stage.show();
+                    scene = new Scene(fxmlLoader.load());
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
+                stage.setScene(scene);
+                stage.show();
             });
 
             Button remove = PropsUtils.createSupprimerButton();
