@@ -6,13 +6,12 @@ import fr.uga.iut2.genevent.vue.JavaFXGUI;
 
 
 public class Controleur {
-
     private final GenEvent genevent;
     private final IHM ihm;
 
     public Controleur(GenEvent genevent) {
         this.genevent = genevent;
-
+ 
         // choisir la classe CLI ou JavaFXGUI
 //        this.ihm = new CLI(this);
         this.ihm = new JavaFXGUI(this);

@@ -12,7 +12,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HomeFinalControleur {
+public class HomeFinalControleur extends AbstractControleur {
 
 
     @FXML private Button btnTournois;
@@ -22,11 +22,7 @@ public class HomeFinalControleur {
     @FXML private Button btnTerrain;
 
     @FXML private Button creerTournois;
-    private GenEvent genEvent;
-    public void init(GenEvent genEvent){
-        this.genEvent=genEvent;
-        System.out.println(genEvent);
-    }
+
     @FXML
     private VBox contenuPane;
 
@@ -40,7 +36,7 @@ public class HomeFinalControleur {
 
         ControleurCréationTournoiEtape1et2 ctrl = new ControleurCréationTournoiEtape1et2();
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genEvent);
+        ctrl.init(getControleurMenuBar());
 
         Stage stage = (Stage) btnTournois.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -54,7 +50,7 @@ public class HomeFinalControleur {
 
         ControleurListeJoueurs ctrl = new ControleurListeJoueurs();
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genEvent);
+        ctrl.init(getControleurMenuBar());
 
         Stage stage = (Stage) btnJoueur.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -68,7 +64,7 @@ public class HomeFinalControleur {
 
         ControleurCréationTournoiEtape1et2 ctrl = new ControleurCréationTournoiEtape1et2();
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genEvent);
+        ctrl.init(getControleurMenuBar());
 
         Stage stage = (Stage) btnTournois.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -82,7 +78,7 @@ public class HomeFinalControleur {
 
         ListeArbitresControleur ctrl = new ListeArbitresControleur();
         fxmlLoader.setController(ctrl);
-        ctrl.init(this.genEvent);
+        ctrl.init(getControleurMenuBar());
 
         Stage stage = (Stage) btnArbitre.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());
@@ -104,7 +100,7 @@ public class HomeFinalControleur {
     private void btnPlanning(ActionEvent event) throws IOException {
         ControleurPlanning ctrl = new ControleurPlanning();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/planning.fxml"));
-        ctrl.init(this.genEvent);
+        ctrl.init(getControleurMenuBar());
         fxmlLoader.setController(ctrl);
         Stage stage = (Stage) btnPlanning.getScene().getWindow();
         Scene scene = new Scene(fxmlLoader.load());

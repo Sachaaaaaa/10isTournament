@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class PopUpModifierArbitreControlleur {
+public class PopUpModifierArbitreControlleur extends AbstractControleur {
 
     @FXML private TextField tfPrenom;
     @FXML private TextField tfNom;
@@ -19,11 +19,7 @@ public class PopUpModifierArbitreControlleur {
     @FXML private Button btnAnnuler;
     @FXML private Button btnValider;
 
-    private GenEvent genEvent;
-    public void init(GenEvent genEvent){
-        this.genEvent=genEvent;
-        System.out.println(genEvent);
-    }
+
     @FXML
     private void BtnAnnuler() throws IOException {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();

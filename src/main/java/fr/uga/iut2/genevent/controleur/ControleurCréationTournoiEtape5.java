@@ -12,11 +12,10 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class ControleurCréationTournoiEtape5 {
+public class ControleurCréationTournoiEtape5 extends AbstractControleur {
 
     private Tournoi tournoi;
 
-    private GenEvent genevent;
 
     @FXML private Button boutonValiderEtape5;
     @FXML private TextArea recap;
@@ -29,7 +28,7 @@ public class ControleurCréationTournoiEtape5 {
         if (this.controlleurPrecedent.getValiderEtape4() && this.controlleurPrecedent.getControlleurPrecedent().getValiderEtape3() && this.controlleurPrecedent.getControlleurPrecedent().getControlleurPrecedent().getValiderEtape2()){
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/home-final.fxml"));
             HomeFinalControleur ctrl = new HomeFinalControleur();
-            ctrl.init(this.genevent);
+            ctrl.init(getControleurMenuBar());
             fxmlLoader.setController(ctrl);
 
             Stage stage = (Stage) boutonValiderEtape5.getScene().getWindow();
@@ -41,23 +40,19 @@ public class ControleurCréationTournoiEtape5 {
         }
     }
 
-    public void init(GenEvent genevent, ControleurCréationTournoiEtape4 controlleurPrecedent, Tournoi tournoi){
-        this.genevent=genevent;
+    public void init(ControleurMenuBar controleurMenuBar, ControleurCréationTournoiEtape4 controlleurPrecedent){
+        super.init(controleurMenuBar);
         this.controlleurPrecedent=controlleurPrecedent;
-        this.tournoi=tournoi;
 
     }
 
     @FXML
     private void pagePrecedenteEtape5(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-4.fxml"));
+        FXMLLoader etape4 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-4.fxml"));
 
-        fxmlLoader.setController(this.controlleurPrecedent);
+        etape4.setController(this.controlleurPrecedent);
 
-        Stage stage = (Stage) boutonValiderEtape5.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
+        getControleurMenuBar().setContent(etape4.load());
     }
 
     public void makeRecap(){

@@ -19,9 +19,7 @@ import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
 
-public class ControleurListeJoueurs {
-
-    private GenEvent genEvent;
+public class ControleurListeJoueurs extends AbstractControleur {
     //region Nav Composants
     @FXML Button btnAccueil;
     @FXML Button btnTournois;
@@ -56,13 +54,6 @@ public class ControleurListeJoueurs {
         afficherJoueurs();
     }
 
-    /**
-     * Permet de récuperer le genevent
-     * @param genEvent
-     */
-    public void init(GenEvent genEvent) {
-        this.genEvent = genEvent;
-    }
 
     /**
      * Gère le clic sur le bouton btnAccueil
@@ -85,7 +76,7 @@ public class ControleurListeJoueurs {
     @FXML
     private void BtnAddJoueur(ActionEvent event) {
         if (CorrectInput()) {
-            genEvent.creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
+            getGenEvent().creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
             afficherJoueurs();
         }
     }
@@ -139,7 +130,7 @@ public class ControleurListeJoueurs {
     private void afficherJoueurs() {
         vbListeJoueur.getChildren().clear();
         for (Joueur j :
-                genEvent.getJoueurs()) {
+                getGenEvent().getJoueurs()) {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(j.getIdJoueur()));
 
@@ -183,7 +174,7 @@ public class ControleurListeJoueurs {
             Button remove = PropsUtils.createSupprimerButton();
             remove.setOnAction(event -> {
 
-                genEvent.supprimerJoueur(j.getIdJoueur());
+                getGenEvent().supprimerJoueur(j.getIdJoueur());
                 afficherJoueurs();
             });
 

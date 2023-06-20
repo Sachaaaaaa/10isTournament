@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Date;
 
-public class ControleurPlanning {
+public class ControleurPlanning extends AbstractControleur {
 
     @FXML
     private VBox boxPlanning;
@@ -32,9 +32,6 @@ public class ControleurPlanning {
     @FXML
     private StackPane conteneurPlanning;
 
-    public void init(GenEvent genevent){
-        this.genevent=genevent;
-    }
 
     @FXML
     public void initialize(){

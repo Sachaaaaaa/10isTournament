@@ -1,11 +1,19 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
+import javafx.scene.control.MenuBar;
 
 public abstract class AbstractControleur {
-    protected GenEvent genEvent;
+    private ControleurMenuBar controleurMenuBar;
+    public ControleurMenuBar getControleurMenuBar() {
+        return controleurMenuBar;
+    }
 
-    public void init(GenEvent genEvent) {
-        this.genEvent = genEvent;
+    public GenEvent getGenEvent() {
+        return controleurMenuBar.getGenEvent();
+    }
+
+    public void init(ControleurMenuBar controleur) {
+        this.controleurMenuBar = controleur;
     }
 }

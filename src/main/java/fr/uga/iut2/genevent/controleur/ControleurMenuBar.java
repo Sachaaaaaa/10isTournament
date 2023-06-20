@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -18,11 +19,15 @@ import java.io.IOException;
 public class ControleurMenuBar {
     @FXML private Button btnTournoi;
     private GenEvent genEvent;
-    private VBox contenuPane;
+    private Pane contenuPane;
 
-    public void init(GenEvent genEvent, VBox contenuPane){
+    public void init(GenEvent genEvent, Pane contenuPane){
         this.genEvent=genEvent;
         this.contenuPane = contenuPane;
+    }
+
+    public GenEvent getGenEvent() {
+        return genEvent;
     }
 
     @FXML
@@ -46,10 +51,16 @@ public class ControleurMenuBar {
     }
     public void loadContent(String chemin, AbstractControleur controleur) throws IOException {
         // Charger le fichier FXML inclus avec son contrôleur
-        contenuPane.getChildren().clear();
         FXMLLoader content = new FXMLLoader(getClass().getResource(chemin));
         content.setController(controleur);
-        contenuPane.getChildren().add(content.load());
+        controleur.init(this);
+
+        setContent(content.load());
+    }
+
+    public void setContent(Pane pane) {
+        contenuPane.getChildren().clear();
+        contenuPane.getChildren().add(pane);
     }
 
 }
