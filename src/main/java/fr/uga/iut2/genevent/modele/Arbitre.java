@@ -3,9 +3,7 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.util.Utils;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Random;
 
 /**
  * Cette classe représente un objet Arbitre qui possede un nom, prenom, mail.
@@ -107,7 +105,7 @@ public class Arbitre {
         tournois.remove(tournoi.getIdTournoi());
     }
 
-    public void ajouterMatch(Match match) {
+    public void addMatch(Match match) {
         matches.put(match.getIdMatch(), match);
     }
     public void removeMatch(Match match) {

@@ -2,12 +2,15 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -83,7 +86,7 @@ public class ControleurListeJoueurs {
     private void BtnAddJoueur(ActionEvent event) {
         if (CorrectInput()) {
             genEvent.creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
-            System.out.println("added");
+            afficherJoueurs();
         }
     }
 
@@ -130,10 +133,15 @@ public class ControleurListeJoueurs {
         return correct;
     }
 
+    /**
+     * Permet dd'afficher les joueurs dans la liste
+     */
     private void afficherJoueurs() {
+        vbListeJoueur.getChildren().clear();
         for (Joueur j :
                 genEvent.getJoueurs()) {
             GridPane ligne = new GridPane();
+            ligne.setId(String.valueOf(j.getIdJoueur()));
 
             Label prenom = new Label(j.getPrenom());
             Label nom = new Label(j.getNom());
@@ -158,14 +166,35 @@ public class ControleurListeJoueurs {
             ligne.addColumn(4, mail);
             ligne.getColumnConstraints().add(new ColumnConstraints(100));
 
+            Button edit = PropsUtils.createEditButton();
+            edit.setOnAction(event -> {
+                System.out.println(getClass());
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/srcressourcePop-up_modifier_Joueur.fxml"));
+                Stage stage = new Stage();
+                try {
+                    Scene scene = new Scene(fxmlLoader.load());
+                    stage.setScene(scene);
+                    stage.show();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+            Button remove = PropsUtils.createSupprimerButton();
+            remove.setOnAction(event -> {
+
+                genEvent.supprimerJoueur(j.getIdJoueur());
+                afficherJoueurs();
+            });
+
+            ligne.addColumn(5, edit);
+            ligne.addColumn(6, remove);
 
 
 
-
-            ligne.setId("ligne");
+            ligne.getStyleClass().add("ligne");
 
             vbListeJoueur.getChildren().add(ligne);
-            System.out.println("oui");
         }
     }
 

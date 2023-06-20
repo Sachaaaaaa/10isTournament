@@ -272,7 +272,7 @@ public class Tournoi implements Serializable {
 
     //endregion
 
-    public ArrayList<Match> generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
+    public void generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
         }
@@ -331,11 +331,8 @@ public class Tournoi implements Serializable {
             possible.remove(joueurA);
             possible.remove(joueurB);
 
-            Match match = creerMatch(joueurA, joueurB, etape, date, arbitre, terrain);
-            matchsGenere.add(match);
+            creerMatch(joueurA, joueurB, etape, date, arbitre, terrain);
         }
-
-        return matchsGenere;
     }
 
 }
