@@ -22,10 +22,6 @@ public class ControleurCréationTournoiEtape1et2 extends AbstractControleur {
 
     @FXML private TextField nomTournoi;
 
-
-
-
-
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
         //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
@@ -36,7 +32,7 @@ public class ControleurCréationTournoiEtape1et2 extends AbstractControleur {
 
         ControleurCréationTournoiEtape2 ctrl = new ControleurCréationTournoiEtape2();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
-        ctrl.init(getControleurMenuBar(), this);
+        ctrl.init(getControleurMenuBar());
         fxmlLoader.setController(ctrl);
 
         getControleurMenuBar().setContent(fxmlLoader.load());

@@ -100,7 +100,5 @@ public class ListeTournoiControleur extends AbstractControleur {
     @FXML
     private void onButtonCreate(ActionEvent event) throws IOException {
         getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml", new ControleurCréationTournoiEtape1et2());
-
-
     }
 }
