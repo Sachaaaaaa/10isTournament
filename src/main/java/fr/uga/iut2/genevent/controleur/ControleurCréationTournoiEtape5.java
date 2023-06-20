@@ -1,7 +1,6 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
-import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.modele.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -62,7 +61,25 @@ public class ControleurCréationTournoiEtape5 {
     }
 
     public void makeRecap(){
-        recap.setText(tournoi.getNom()+" "+ tournoi.getLieu()+" "+ tournoi.getDate());
+        recap.setText("Recapitulatif du Tournois : \n \n"+"Nom : "+tournoi.getNom()+" \n"+ "Lieu : "+tournoi.getLieu()+" \n"+ "Date : "+tournoi.getDate()+"" +
+                "\n\nLes Joueurs : "+tournoi.getJoueurs().size()+"\n");
+        for (Joueur joueur: tournoi.getJoueurs()
+             ) {
+            recap.setText(recap.getText()+"-"+joueur.getPrenom()+" "+joueur.getNom()+"\n");
+        }
+
+        recap.setText(recap.getText()+"\nLes arbitres : "+tournoi.getArbitres().size()+"\n");
+        for (Arbitre arbitre: tournoi.getArbitres()
+        ) {
+            recap.setText(recap.getText()+"-"+arbitre.getPrenom()+" "+arbitre.getNom()+"\n");
+        }
+
+        recap.setText(recap.getText()+"\nLes terrains : "+tournoi.getTerrains().size()+"\n");
+        for (Terrain terrain: tournoi.getTerrains()
+        ) {
+            recap.setText(recap.getText()+"-"+terrain.getNom()+" : "+terrain.getNbSpectateur()+"\n");
+        }
+
     }
 
 }
