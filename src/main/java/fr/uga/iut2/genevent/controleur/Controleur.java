@@ -11,7 +11,7 @@ public class Controleur {
 
     public Controleur(GenEvent genevent) {
         this.genevent = genevent;
- 
+
         // choisir la classe CLI ou JavaFXGUI
 //        this.ihm = new CLI(this);
         this.ihm = new JavaFXGUI(this);
