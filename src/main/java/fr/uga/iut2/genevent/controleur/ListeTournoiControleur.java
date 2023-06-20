@@ -1,4 +1,5 @@
 package fr.uga.iut2.genevent.controleur;
 
-public class ListeTournoiControleur {
+public class ListeTournoiControleur extends AbstractControleur {
+
 }
