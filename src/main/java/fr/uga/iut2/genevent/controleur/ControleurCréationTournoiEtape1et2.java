@@ -42,8 +42,9 @@ public class ControleurCréationTournoiEtape1et2 {
 
         //this.tournoi=this.genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText(), dateTimeFormatter));
 
-        this.tournoi=this.genevent.creerTournoi("test", "test", LocalDate.parse("2001-01-01"));
 
+        this.tournoi=this.genevent.creerTournoi("test", "test", LocalDate.parse("2001-01-01"));
+        System.out.println("ookeok");
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
         fxmlLoader.setController(this);
 
