@@ -74,7 +74,7 @@ public class JavaFXGUI extends IHM {
         ctrl.init(this.controleur);
 
         Scene mainScene = new Scene(mainViewLoader.load());
-        primaryStage.setWidth(1000);
+        primaryStage.setWidth(800);
         primaryStage.setTitle("GenEvent");
         primaryStage.setScene(mainScene);
         primaryStage.show();

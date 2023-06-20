@@ -33,7 +33,7 @@ public class ListeTournoiControleur {
         final int numRows = 2 ;
         for (int i = 0; i < numCols; i++) {
             ColumnConstraints colConst = new ColumnConstraints();
-            if (i < numCols - 1) {
+            if (i < numCols - 2) {
                 colConst.setPercentWidth(95.0 / (numCols - 1));
             } else {
                 colConst.setPercentWidth(95.0 / (numCols - 1) / 2);
@@ -45,8 +45,6 @@ public class ListeTournoiControleur {
             RowConstraints rowConst = new RowConstraints();
             rowConst.setPercentHeight(100.0 / numRows);
             root.getRowConstraints().add(rowConst);
-
-
         }
 
         Label nom = new Label(tournoi.getNom());

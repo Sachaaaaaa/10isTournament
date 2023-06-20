@@ -18,6 +18,7 @@
     -fx-border-color:  black;
     -fx-border-width: 0px 2px 0px 0px;
     -fx-padding: 0;
+
 }
 .logo{
     -fx-image: url(../img/logo-test.png);
