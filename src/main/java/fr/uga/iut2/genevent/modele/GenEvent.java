@@ -1,5 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -42,6 +44,57 @@ public class GenEvent implements Serializable {
 
     //endregion
 
+    //region Getters avec filtres
+
+    /**
+     * Retourne une liste de joueurs dont le nom contient nomContient et le prénom contient prenomContient
+     * @param nomContient nom contient
+     * @param prenomContient prenom contient
+     * @return liste de joueurs
+     */
+    public ArrayList<Joueur> getJoueurs(String nomContient, String prenomContient) {
+        ArrayList<Joueur> joueurs = new ArrayList<>();
+        for (Joueur joueur : getJoueurs()) {
+            if (joueur.getNom().contains(nomContient) && joueur.getPrenom().contains(prenomContient)) {
+                joueurs.add(joueur);
+            }
+        }
+        return joueurs;
+    }
+
+    /**
+     * Retourne une liste d'arbitres dont le nom contient nomContient et le prénom contient prenomContient
+     * @param nomContient nom contient
+     * @param prenomContient prenom contient
+     * @return liste d'arbitres
+     */
+    public ArrayList<Arbitre> getArbitres(String nomContient, String prenomContient) {
+        ArrayList<Arbitre> arbitres = new ArrayList<>();
+        for (Arbitre arbitre : getArbitres()) {
+            if (arbitre.getNom().contains(nomContient) && arbitre.getPrenom().contains(prenomContient)) {
+                arbitres.add(arbitre);
+            }
+        }
+        return arbitres;
+    }
+
+    /**
+     * Retourne une liste de terrains dont le nom contient nomContient
+     * @param nomContient nom contient
+     * @return liste de terrains
+     */
+    public ArrayList<Terrain> getTerrains(String nomContient) {
+        ArrayList<Terrain> terrains = new ArrayList<>();
+        for (Terrain terrain : getTerrains()) {
+            if (terrain.getNom().contains(nomContient)) {
+                terrains.add(terrain);
+            }
+        }
+        return terrains;
+    }
+
+    //endregion
+
     //region Add
     public Tournoi creerTournoi(String nom, String lieu, LocalDate date) {
         int id = tournois.size(); // Pas super mais fonctionne pour l'instant.
@@ -62,6 +115,14 @@ public class GenEvent implements Serializable {
         return match;
     }
 
+    /**
+     * Permet de creer un joueur et de l'ajouter à la liste de joueurs
+     * @param nom
+     * @param prenom
+     * @param sexe
+     * @param mail
+     * @return le joueur en question
+     */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
         int id = joueurs.size();
         Joueur joueur = new Joueur(id, nom, prenom, sexe, mail);
@@ -76,6 +137,13 @@ public class GenEvent implements Serializable {
         return terrain;
     }
 
+    /**
+     * Création d'un arbitre et ajout de celui-ci à la liste des arbitres
+     * @param nom
+     * @param prenom
+     * @param mail
+     * @return l'arbitre en question
+     */
     public Arbitre creerArbitre(String nom, String prenom, String mail) {
         int id = arbitres.size();
         Arbitre arbitre = new Arbitre(id, nom, prenom, mail);

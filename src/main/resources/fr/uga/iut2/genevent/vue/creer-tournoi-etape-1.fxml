@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="0.0" prefWidth="150.0" styleClass="menu" stylesheets="@../css/style.css">
          <children>
@@ -71,9 +77,9 @@
                         <Label stylesheets="@../css/style.css" text="Nom:" GridPane.valignment="CENTER" />
                         <Label stylesheets="@../css/style.css" text="Lieu:" GridPane.rowIndex="1" />
                         <Label stylesheets="@../css/style.css" text="Date:" GridPane.rowIndex="2" />
-                        <TextField fx:id="nomTournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="Nom du tournoi" GridPane.columnIndex="1" />
-                        <TextField fx:id="lieuTournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="Grenoble" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <TextField fx:id="dateTournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" text="jj/mm/aaaa" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="nomTournoi" promptText="Nom du tournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
+                        <TextField fx:id="lieuTournoi" promptText="Grenoble" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="dateTournoi" promptText="jj/mm/aaaa" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                      </children>
                   </GridPane>
                   <GridPane stylesheets="@../css/style.css">
