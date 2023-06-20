@@ -17,7 +17,7 @@
                 <RowConstraints />
             <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="62.0" vgrow="SOMETIMES" />
             </rowConstraints>
-         <TextField id="nomTerrain" layoutX="31.0" layoutY="22.0" prefHeight="36.0" prefWidth="185.0" styleClass="tf_popup" text="Prénom du Joueur" GridPane.rowIndex="1" />
+         <TextField id="nomTerrain" layoutX="31.0" layoutY="22.0" prefHeight="36.0" prefWidth="185.0" styleClass="tf_popup" text="Prénom " GridPane.rowIndex="1" />
             <TextField id="lieu" prefHeight="36.0" prefWidth="177.0" styleClass="tf_popup" text="Nom" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <TextField id="nbPlaces" prefHeight="2.0" prefWidth="144.0" styleClass="tf_popup" text="Date d'inscription" GridPane.columnIndex="2" GridPane.rowIndex="1" />
          <TextField id="nbPlaces" layoutX="341.0" layoutY="24.0" prefHeight="2.0" prefWidth="144.0" styleClass="tf_popup" text="mail" GridPane.columnIndex="3" GridPane.rowIndex="1" />
