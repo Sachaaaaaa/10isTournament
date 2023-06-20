@@ -26,15 +26,7 @@ public class ControleurCréationTournoiEtape5 extends AbstractControleur {
     @FXML
     private void validerEtape5(ActionEvent event) throws IOException {
         if (this.controlleurPrecedent.getValiderEtape4() && this.controlleurPrecedent.getControlleurPrecedent().getValiderEtape3() && this.controlleurPrecedent.getControlleurPrecedent().getControlleurPrecedent().getValiderEtape2()){
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/home-final.fxml"));
-            HomeFinalControleur ctrl = new HomeFinalControleur();
-            ctrl.init(getControleurMenuBar());
-            fxmlLoader.setController(ctrl);
-
-            Stage stage = (Stage) boutonValiderEtape5.getScene().getWindow();
-            Scene scene = new Scene(fxmlLoader.load());
-            stage.setScene(scene);
-            stage.show();
+            getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/home-final.fxml",new HomeFinalControleur());
         } else {
             System.out.println("pas validay");
         }
