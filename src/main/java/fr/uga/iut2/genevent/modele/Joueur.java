@@ -169,4 +169,14 @@ public class Joueur implements Serializable {
         tournois.remove(tournoi.getIdTournoi());
     }
 
+    @Override
+    public String toString() {
+        return "Joueur{" +
+                "idJoueur=" + idJoueur +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", sexe=" + sexe +
+                ", mail='" + mail + '\'' +
+                '}';
+    }
 }
