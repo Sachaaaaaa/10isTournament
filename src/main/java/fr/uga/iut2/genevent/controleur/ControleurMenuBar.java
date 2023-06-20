@@ -30,25 +30,7 @@ public class ControleurMenuBar {
         return genEvent;
     }
 
-    @FXML
-    private void onTournoiButtonClicked(ActionEvent event) throws IOException {
-        loadContent("/fr/uga/iut2/genevent/vue/liste-tournoi.fxml", new ListeTournoiControleur());
-       /*
-        FXMLLoader menubarLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/menubar.fxml"));
-        menubarLoader.setController(this);
 
-        FXMLLoader ListeTournoiLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-tournoi.fxml"));
-        ListeTournoiControleur ctrlListeTournoi = new ListeTournoiControleur();
-        ListeTournoiLoader.setController(ctrlListeTournoi);
-        VBox contenuPane = ListeTournoiLoader.load();
-
-        ctrl.init(genEvent);
-
-        HBox root = new HBox();
-        root.getChildren().addAll(menubarLoader.load(), contenuPane);
-        */
-
-    }
     public void loadContent(String chemin, AbstractControleur controleur) throws IOException {
         // Charger le fichier FXML inclus avec son contrôleur
         FXMLLoader content = new FXMLLoader(getClass().getResource(chemin));
@@ -62,5 +44,24 @@ public class ControleurMenuBar {
         contenuPane.getChildren().clear();
         contenuPane.getChildren().add(pane);
     }
-
+    @FXML
+    private void onTournoiButtonClicked(ActionEvent event) throws IOException {
+        loadContent("/fr/uga/iut2/genevent/vue/liste-tournoi.fxml", new ListeTournoiControleur());
+    }
+    @FXML
+    private void onJoueurButtonClicked(ActionEvent event) throws IOException {
+        loadContent("/fr/uga/iut2/genevent/vue/liste-joueurs.fxml", new ControleurListeJoueurs());
+    }
+    @FXML
+    private void onPlanningButtonClicked(ActionEvent event) throws IOException {
+        loadContent("/fr/uga/iut2/genevent/vue/planning.fxml", new ControleurPlanning());
+    }
+    @FXML
+    private void onTerrainsButtonClicked(ActionEvent event) throws IOException {
+        loadContent("/fr/uga/iut2/genevent/vue/liste-terrains.fxml", new ListeTerrainsControleur());
+    }
+    @FXML
+    private void onArbitresButtonClicked(ActionEvent event) throws IOException {
+        loadContent("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml", new ListeArbitresControleur());
+    }
 }

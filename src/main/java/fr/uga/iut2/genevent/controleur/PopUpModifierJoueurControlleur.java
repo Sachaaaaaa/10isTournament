@@ -22,19 +22,18 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
 
     private int idJoueur;
 
-    private GenEvent genEvent;
-
     @FXML
     private void initialize(){
-        tfPrenom.setText(genEvent.getJoueur(idJoueur).getPrenom());
-        tfPrenom.setText(genEvent.getJoueur(idJoueur).getPrenom());
-        tfNom.setText(genEvent.getJoueur(idJoueur).getNom());
-        tfMail.setText(genEvent.getJoueur(idJoueur).getMail());
+        tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
+        tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
+        tfNom.setText(getGenEvent().getJoueur(idJoueur).getNom());
+        tfMail.setText(getGenEvent().getJoueur(idJoueur).getMail());
+
         System.out.println("test");
     }
 
-    public void init(GenEvent genEvent, int idJoueur){
-        this.genEvent = genEvent;
+    public void init(ControleurMenuBar controleurMenuBar, int idJoueur){
+        super.init(controleurMenuBar);
         this.idJoueur = idJoueur;
     }
     @FXML
@@ -47,9 +46,9 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     @FXML
     private void btnValider(ActionEvent event) {
         if (correctInput()) {
-            genEvent.getJoueur(idJoueur).setPrenom(tfPrenom.getText());
-            genEvent.getJoueur(idJoueur).setNom(tfNom.getText());
-            genEvent.getJoueur(idJoueur).setMail(tfMail.getText());
+            getGenEvent().getJoueur(idJoueur).setPrenom(tfPrenom.getText());
+            getGenEvent().getJoueur(idJoueur).setNom(tfNom.getText());
+            getGenEvent().getJoueur(idJoueur).setMail(tfMail.getText());
             Stage stage = (Stage) btnAnnuler.getScene().getWindow();
             stage.close();
 
