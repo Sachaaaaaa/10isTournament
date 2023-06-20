@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="163.0" prefWidth="580.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fr.uga.iut2.genevent.controleur.PopUpModifierTerrainControlleur">
+    <VBox layoutX="16.0" prefHeight="200.0" prefWidth="550.0">
+        <Label prefHeight="40.0" prefWidth="127.0" text="Modifier Terrain :" />
+        <GridPane hgap="10.0" prefHeight="46.0" prefWidth="547.0" styleClass="gridPn_popup" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="62.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <TextField id="nomTerrain" prefHeight="36.0" prefWidth="185.0" styleClass="tf_popup" text="Nom du Terrain" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField id="lieu" prefHeight="36.0" prefWidth="177.0" styleClass="tf_popup" text="Lieu" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <TextField id="nbPlaces" prefHeight="36.0" prefWidth="176.0" styleClass="tf_popup" text="Nb places" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        </GridPane>
+        <GridPane prefHeight="122.0" prefWidth="550.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <Button id="btnAnnuler" mnemonicParsing="false" prefHeight="24.0" prefWidth="81.0" styleClass="btn_popup_annuler" text="Annuler" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
+            <Button id="btnValidation" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="24.0" prefWidth="96.0" styleClass="btn_popup_valider" text="Validation" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
+        </GridPane>
+    </VBox>
+</AnchorPane>
