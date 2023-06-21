@@ -26,7 +26,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 public class ControleurListeJoueurs extends AbstractControleur {
-
     //region Ajout joueur Composants
     @FXML Button btnAddJoueur;
 
@@ -40,7 +39,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
     @FXML TextField tfNomJoueur;
     @FXML TextField tfPrenomJoueur;
     //endregion
-
+    //region Liste joueur Composants
     @FXML
     VBox vbListeJoueur;
 
@@ -81,7 +80,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Erreur");
             alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs");
+            alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
             alert.showAndWait();
         }
     }
