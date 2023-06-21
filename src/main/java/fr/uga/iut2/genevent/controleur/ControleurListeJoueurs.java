@@ -4,6 +4,7 @@ import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.utils.PropsUtils;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -53,7 +54,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
     @FXML
     private void initialize() {
-        afficherJoueurs();
+        lancerAffichageJoueurs();
     }
 
 
@@ -128,6 +129,11 @@ public class ControleurListeJoueurs extends AbstractControleur {
         return correct;
     }
 
+    private void lancerAffichageJoueurs() {
+        Platform.runLater(() -> {
+            afficherJoueurs();
+        });
+    }
     /**
      * Permet d'afficher les joueurs dans la liste
      */

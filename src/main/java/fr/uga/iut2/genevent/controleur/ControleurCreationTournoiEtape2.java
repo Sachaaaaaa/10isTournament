@@ -3,25 +3,25 @@ package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
-
-    private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
-
-
-    @FXML private Button recherchePrenomEtape2;
+    @FXML private TextField filtrePrenom;
+    @FXML private TextField filtreNom;
 
     boolean validerEtape2 = false;
 
@@ -34,6 +34,7 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     private VBox conteneurJoueurEtape2;
 
     private ControleurCreationTournoiEtape1 etape1;
+
 
 
     public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1) {
@@ -52,29 +53,37 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
      */
     @FXML
     private void initialize(){
+        afficherJoueurs(getGenEvent().getJoueurs());
+    }
 
-        if(checkBoxes.isEmpty()) { //si aucunes checkbox sauvegardés
-            //pour chaque joueurs dans l'appli, on créer une checkbox a son nom, on l'ajoute a l'arraylist contenant les checkbox saugardés et on l'affiche
-            for (Joueur j : getGenEvent().getJoueurs()) {
-                CheckBox checkBox = new CheckBox(j.getNom());
-                checkBoxes.add(checkBox);
-                //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
-                checkBox.setOnAction(event -> {
-                    if (checkBox.isSelected()) {
-                        etape1.getTournoi().addJoueur(j);
-                    } else {
-                        etape1.getTournoi().removeJoueur(j);
-                    }
-                });
-                conteneurJoueurEtape2.getChildren().add(checkBox);
+    @FXML
+    private void OnClickRechercher(Event e) {
+        afficherJoueurs(getGenEvent().getJoueurs(filtreNom.getText(), filtrePrenom.getText()));
+    }
+    private void afficherJoueurs(ArrayList<Joueur> joueurs) {
+        conteneurJoueurEtape2.getChildren().clear();
+
+        for (Joueur joueur : joueurs) {
+            CheckBox checkBox = new CheckBox(joueur.getPrenom() + " " + joueur.getNom());
+
+            if (etape1.getTournoi().getJoueurs().contains(joueur)) {
+                checkBox.setSelected(true);
             }
-        } else {
-            //Affiche les checkbox sauvegardés
-            for (CheckBox c:checkBoxes) {
-                conteneurJoueurEtape2.getChildren().add(c);
-            }
+
+            //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
+            checkBox.setOnAction(event -> {
+                if (checkBox.isSelected()) {
+                    etape1.getTournoi().addJoueur(joueur);
+                } else {
+                    etape1.getTournoi().removeJoueur(joueur);
+                }
+            });
+
+            conteneurJoueurEtape2.getChildren().add(checkBox);
         }
     }
+
+
 
     /**
      * Fonction permettant le passage a l'étape suivante, elle est appelé lors de l'appuie sur le boutoin page suivante

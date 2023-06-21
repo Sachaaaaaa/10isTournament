@@ -38,16 +38,16 @@ public class Utils {
 
 
     public static Joueur generateRandomJoueur(GenEvent genEvent) {
-        return genEvent.creerJoueur(noms.get((int)(Math.random() * noms.size())), "Prenom", 0, "mail@mail.com"); // Pas très aléatoire pour l'instant
+        return genEvent.creerJoueur(noms.get((int)(Math.random() * noms.size())), noms.get((int)(Math.random() * noms.size())), 0, "mail@mail.com"); // Pas très aléatoire pour l'instant
     }
     public static Arbitre generateRandomArbitre(GenEvent genEvent) {
-        return genEvent.creerArbitre(noms.get((int)(Math.random() * noms.size())), "Prenom", "mail@mail.com"); // Pas très aléatoire pour l'instant
+        return genEvent.creerArbitre(noms.get((int)(Math.random() * noms.size())), noms.get((int)(Math.random() * noms.size())), "mail@mail.com"); // Pas très aléatoire pour l'instant
     }
     public static Terrain generateRandomTerrain(GenEvent genEvent) {
         return genEvent.creerTerrain(noms.get((int)(Math.random() * noms.size())), 1500);
     }
     public static Tournoi generateRandomTournoi(GenEvent genEvent) {
-        return genEvent.creerTournoi("Tournoi", "Lieu", LocalDate.now());
+        return genEvent.creerTournoi("Tournoi de " + noms.get((int)(Math.random() * noms.size())), "Grenoble", LocalDate.now());
     }
     public static void populateTournoi(GenEvent genEvent, Tournoi tournoi, int nbJoueurs, int nbArbitres, int nbTerrains) {
         for (int i = 0; i < nbJoueurs; i++) {
