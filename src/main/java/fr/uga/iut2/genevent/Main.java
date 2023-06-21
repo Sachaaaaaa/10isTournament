@@ -22,6 +22,7 @@ public class Main {
         GenEvent genevent = new GenEvent();
 
 
+
         try {
             genevent = Persisteur.lireEtat();
             //genevent = new GenEvent();

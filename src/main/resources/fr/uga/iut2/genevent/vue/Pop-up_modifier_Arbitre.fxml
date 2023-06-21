@@ -3,8 +3,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="207.0" prefWidth="680.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
-    <VBox layoutX="16.0" prefHeight="214.0" prefWidth="650.0">
+<AnchorPane prefHeight="200.0" prefWidth="780.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
+    <VBox layoutX="16.0" prefHeight="214.0" prefWidth="743.0">
         <Label prefHeight="40.0" prefWidth="127.0" text="Modifier Arbitre :" />
         <GridPane hgap="10.0" prefHeight="68.0" prefWidth="650.0" styleClass="gridPn_popup" vgap="10.0">
             <columnConstraints>
