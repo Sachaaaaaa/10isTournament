@@ -3,6 +3,7 @@ import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
@@ -15,11 +16,8 @@ import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape4 extends AbstractControleur {
 
-    @FXML private TextField dateTournoi;
-
-    private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
-
-    @FXML private Button recherchePrenomEtape4;
+    @FXML private TextField filtrePrenom;
+    @FXML private TextField filtreNom;
 
     boolean validerEtape4 = false;
 
@@ -42,33 +40,37 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
         controleur.setConfirmation(true);
     }
 
-
-
     @FXML
     private void initialize(){
+        afficherArbitres(getGenEvent().getArbitres());
+    }
+    @FXML
+    private void OnClickRechercher(Event e) {
+        afficherArbitres(getGenEvent().getArbitres(filtreNom.getText(), filtrePrenom.getText()));
+    }
+    private void afficherArbitres(ArrayList<Arbitre> arbitres) {
+        conteneurJoueurEtape4.getChildren().clear();
 
-        if(checkBoxes.isEmpty()) { //si aucunes checkbox sauvegardés
-            //pour chaque joueurs dans l'appli, on créer une checkbox a son nom, on l'ajoute a l'arraylist contenant les checkbox saugardés et on l'affiche
-            for (Arbitre a : getGenEvent().getArbitres()) {
-                CheckBox checkBox = new CheckBox(a.getNom());
-                checkBoxes.add(checkBox);
-                //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
-                checkBox.setOnAction(event -> {
-                    if (checkBox.isSelected()) {
-                        etape1.getTournoi().addArbitre(a);
-                    } else {
-                        etape1.getTournoi().removeArbitre(a);
-                    }
-                });
-                conteneurJoueurEtape4.getChildren().add(checkBox);
+        for (Arbitre arbitre : arbitres) {
+            CheckBox checkBox = new CheckBox(arbitre.getNom() + " - " + arbitre.getPrenom());
+
+            if (etape1.getTournoi().getArbitres().contains(arbitre)) {
+                checkBox.setSelected(true);
             }
-        } else {
-            //Affiche les checkbox sauvegardés
-            for (CheckBox c:checkBoxes) {
-                conteneurJoueurEtape4.getChildren().add(c);
-            }
+            //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
+            checkBox.setOnAction(event -> {
+                if (checkBox.isSelected()) {
+                    etape1.getTournoi().addArbitre(arbitre);
+                } else {
+                    etape1.getTournoi().removeArbitre(arbitre);
+                }
+            });
+
+            conteneurJoueurEtape4.getChildren().add(checkBox);
         }
     }
+
+
 
 
     @FXML
