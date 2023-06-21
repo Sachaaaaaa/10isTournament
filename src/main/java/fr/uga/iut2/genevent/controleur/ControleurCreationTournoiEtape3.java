@@ -19,6 +19,8 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
 
     boolean validerEtape3 = false;
 
+    private ControleurCreationTournoiEtape1 etape1;
+
     public boolean getValiderEtape3(){
         return validerEtape3;
     }
@@ -29,40 +31,39 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         System.out.println("etape3");
     }
 
-    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape2 controlleurPrecedent){
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
         super.init(controleur);
-        this.controlleurPrecedent=controlleurPrecedent;
+        this.etape1 = etape1;
+        etape1.enrengistrerControleur(this);
 
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
     }
 
 
-    private ControleurCreationTournoiEtape2 controlleurPrecedent;
 
-
-    public ControleurCreationTournoiEtape2 getControlleurPrecedent(){
-        return this.controlleurPrecedent;
-    }
 
 
     @FXML
     private void pageSuivanteEtape3(ActionEvent event) throws IOException {
-        FXMLLoader etape4 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-4.fxml"));
-
-        ControleurCreationTournoiEtape4 ctrl = new ControleurCreationTournoiEtape4();
-        etape4.setController(ctrl);
-        ctrl.init(getControleurMenuBar(), this);
-
-        getControleurMenuBar().setContent(etape4.load());
+        etape1.goToEtape4();
     }
 
     @FXML
     private void pagePrecedenteEtape3(ActionEvent event) throws IOException {
-        FXMLLoader etape2 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
-
-        etape2.setController(this.controlleurPrecedent);
-
-        getControleurMenuBar().setContent(etape2.load());
+        etape1.goToEtape2();
     }
+    @FXML
+    private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
+        etape1.goToEtape2();
+    }
+    @FXML
+    private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
+        etape1.goToEtape3();
+    }
+    @FXML
+    private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
+        etape1.goToEtape4();
+    }
+
 }

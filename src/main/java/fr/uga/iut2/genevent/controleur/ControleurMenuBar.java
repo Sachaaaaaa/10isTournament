@@ -42,7 +42,7 @@ public class ControleurMenuBar {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Confirmation");
             alert.setHeaderText("Confirmation");
-            alert.setContentText("Voulez-vous vraiment quitter cette fenêtre ?");
+            alert.setContentText("Voulez-vous vraiment changer de fenêtre ?");
             alert.showAndWait();
             if (!alert.getResult().getText().equals("OK"))  {
                 return;
@@ -60,8 +60,6 @@ public class ControleurMenuBar {
     public void loadContent(String chemin, AbstractControleur controleur) throws IOException {
         loadContent(chemin, controleur, false);
     }
-
-
 
     public void setContent(Pane pane) {
         contenuPane.getChildren().clear();

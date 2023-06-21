@@ -1,6 +1,5 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,8 +9,6 @@ import javafx.scene.control.TextField;
 import java.io.IOException;
 
 public class ControleurCreationTournoiEtape4 extends AbstractControleur {
-
-    private Tournoi tournoi;
 
     @FXML private TextField dateTournoi;
 
@@ -25,46 +22,43 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
     }
 
 
-    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape3 controlleurPrecedent){
+    private ControleurCreationTournoiEtape1 etape1;
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
         super.init(controleur);
-        this.controlleurPrecedent=controlleurPrecedent;
 
+        this.etape1 = etape1;
+        etape1.enrengistrerControleur(this);
 
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
     }
 
 
-    private ControleurCreationTournoiEtape3 controlleurPrecedent;
-
-
-    public ControleurCreationTournoiEtape3 getControlleurPrecedent(){
-        return this.controlleurPrecedent;
-    }
-
-
     @FXML
     private void validerEtape4EtpageSuivanteEtape4(ActionEvent event) throws IOException {
         this.validerEtape4=true;
-        System.out.println("etape4");
-        FXMLLoader etape5 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-5.fxml"));
 
-        ControleurCreationTournoiEtape5 ctrl = new ControleurCreationTournoiEtape5();
-        etape5.setController(ctrl);
-        ctrl.init(getControleurMenuBar(), this);
-
-        getControleurMenuBar().setContent(etape5.load());
+        etape1.goToEtape5();
 
         // TODO Verifier
-        ctrl.makeRecap();
+        etape1.getControleur(ControleurCreationTournoiEtape5.class).makeRecap();
     }
 
     @FXML
     private void pagePrecedenteEtape4(ActionEvent event) throws IOException {
-        FXMLLoader etape3 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
+        etape1.goToEtape3();
+    }
 
-        etape3.setController(this.controlleurPrecedent);
-
-        getControleurMenuBar().setContent(etape3.load());
+    @FXML
+    private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
+        etape1.goToEtape2();
+    }
+    @FXML
+    private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
+        etape1.goToEtape3();
+    }
+    @FXML
+    private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
+        etape1.goToEtape4();
     }
 }

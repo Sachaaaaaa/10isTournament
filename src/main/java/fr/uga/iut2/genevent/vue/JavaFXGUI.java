@@ -72,6 +72,10 @@ public class JavaFXGUI extends IHM {
      * @see Application#start(Stage)
      */
     private void start(Stage primaryStage) throws IOException {
+        // TODO : Désactiver les warnings de JavaFX
+
+
+
         /**
         FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("menubar.fxml"));
         //mainViewLoader.setController(this);
