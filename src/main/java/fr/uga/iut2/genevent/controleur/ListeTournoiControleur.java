@@ -124,7 +124,6 @@ public class ListeTournoiControleur extends AbstractControleur {
     private void OnButtonVoir(String scene, AbstractControleur controleur) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(scene));
         loader.setController(controleur);
-
         try {
             getControleurMenuBar().setContent(loader.load());
         } catch (IOException e) {

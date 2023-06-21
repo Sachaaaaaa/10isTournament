@@ -20,4 +20,9 @@ public class ListeTerrainsControleur extends AbstractControleur {
         super.init(controleur);
         this.tournoiSpecifique = tournoi;
     }
+
+    @FXML
+    public void BtnAddJoueur(ActionEvent e) {
+
+    }
 }
