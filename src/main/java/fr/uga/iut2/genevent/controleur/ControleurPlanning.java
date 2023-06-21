@@ -11,11 +11,13 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -33,6 +35,8 @@ public class ControleurPlanning extends AbstractControleur {
     private StackPane conteneurPlanning;
 
 
+
+
     @FXML
     public void initialize(){
         Border border = new Border(new BorderStroke(Color.web("#e3e8ed"), BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT));
@@ -41,54 +45,41 @@ public class ControleurPlanning extends AbstractControleur {
 
         for (Terrain t:getGenEvent().getTerrains()) {
             boxPlanning.getChildren().add(new HBox());
+            HBox currentBoxa = (HBox) boxPlanning.getChildren().get(i);
+            currentBoxa.setPrefHeight(40);
+            Label text = new Label("Terrain "+String.valueOf(t.getIdTerrain()));
+            text.setFont(Font.font("Arial", 14));
+            text.setPadding(new Insets(13, 0, 13, 0));
+            text.setMinWidth(100);
+            currentBoxa.getChildren().add(text);
+            currentBoxa.setBorder(border);
             for (Match m :t.getMatchsOrdonnes()) {
-                HBox currentBox = (HBox) boxPlanning.getChildren().get(i);
-                currentBox.setBorder(border);
+                if(!m.getDate().isBefore(LocalDate.now())) {
+                    HBox currentBox = (HBox) boxPlanning.getChildren().get(i);
+                    currentBox.setBorder(border);
 
 
+                    //currentBox.getChildren().add(new Text(String.valueOf(m.getIdMatch())));
+                    Rectangle r = new Rectangle(100, 40, Color.RED);
+                    if (m.getDate().isAfter(LocalDate.now())) {
+                        r.setFill(Color.web("#fae6d8"));
+                        r.setStroke(Color.web("#f1b589"));
+                    } else if (m.getDate().isEqual(LocalDate.now())) {
+                        r.setFill(Color.web("#d1efec"));
+                        r.setStroke(Color.web("#76cfc5"));
+                    }
+                    //r.setStroke(Color.BLUE);
+                    r.setStrokeWidth(1.0);
+                    Text texte = new Text(m.getDate().toString());
+                    StackPane stackpane = new StackPane(r, texte);
 
-                //currentBox.getChildren().add(new Text(String.valueOf(m.getIdMatch())));
-                Rectangle r = new Rectangle(100, 40, Color.RED);
-                if(m.getDate().isAfter(LocalDate.now())){
-                    r.setFill(Color.web("#fae6d8"));
-                    r.setStroke(Color.web("#f1b589"));
-                } else if(m.getDate().isBefore(LocalDate.now())){
-                    r.setFill(Color.web("#ced8e0"));
-                    r.setStroke(Color.web("#788896"));
-                } else {
-                    r.setFill(Color.web("#d1efec"));
-                    r.setStroke(Color.web("#76cfc5"));
+                    currentBox.getChildren().add(stackpane);
                 }
-                //r.setStroke(Color.BLUE);
-                r.setStrokeWidth(1.0);
-                Text texte = new Text(m.getDate().toString());
-                StackPane stackpane = new StackPane(r, texte);
-
-                currentBox.getChildren().add(stackpane);
-
 
             }
             i++;
         }
 
-        Line line = new Line();
-        line.setStartX(0); // Définissez la position x de départ de la ligne
-        line.setEndX(0); // Définissez la position x de fin de la ligne
-        line.setStartY(0); // Définissez la position y de départ de la ligne
-        line.setEndY(500); // Définissez la position y de fin de la ligne
-        line.setStrokeWidth(2); // Définissez l'épaisseur de la ligne
-        line.setStroke(Color.PURPLE); // Définissez la couleur de la ligne
-
-
-
-        Text text = new Text(LocalDate.now().toString());
-
-        VBox conteneurBarre = new VBox(text, line);
-
-        conteneurBarre.setTranslateX(0);
-        conteneurBarre.setTranslateY(-50);
-        conteneurBarre.setAlignment(Pos.CENTER_LEFT);
-
-        conteneurPlanning.getChildren().add(conteneurBarre);
     }
+
 }
