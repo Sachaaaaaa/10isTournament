@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Optional;
 
 public class ListeArbitresControleur extends AbstractControleur {
@@ -108,8 +109,9 @@ public class ListeArbitresControleur extends AbstractControleur {
     private void afficherArbitres() {
         vbListeArbitres.getChildren().clear();
 
+        ArrayList<Arbitre> arbitres = tournoiSpecifique != null ? tournoiSpecifique.getArbitres() : getGenEvent().getArbitres();
 
-        for (Arbitre a : getControleurMenuBar().getGenEvent().getArbitres()) {
+        for (Arbitre a : arbitres) {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(a.getIdArbitre()));
 
