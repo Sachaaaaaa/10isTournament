@@ -87,4 +87,9 @@ public class ControleurMenuBar {
     private void onArbitresButtonClicked(ActionEvent event) throws IOException {
         loadContent("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml", new ListeArbitresControleur());
     }
+
+    @FXML
+    private void onAccueilButtonClicked(ActionEvent event) throws IOException {
+        loadContent("/fr/uga/iut2/genevent/vue/home-final.fxml", new HomeFinalControleur());
+    }
 }

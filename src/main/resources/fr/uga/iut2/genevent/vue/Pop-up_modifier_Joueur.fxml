@@ -12,10 +12,10 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="284.0" prefWidth="783.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
-    <VBox layoutX="6.0" layoutY="6.0" prefHeight="277.0" prefWidth="804.0">
+<AnchorPane prefHeight="221.0" prefWidth="827.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
+    <VBox layoutX="13.0" layoutY="6.0" prefHeight="230.0" prefWidth="797.0">
         <Label prefHeight="40.0" prefWidth="127.0" text="Modifier Joueur :" />
-        <GridPane hgap="10.0" prefHeight="90.0" prefWidth="654.0" styleClass="gridPn_popup" vgap="10.0">
+        <GridPane hgap="10.0" prefHeight="111.0" prefWidth="804.0" styleClass="gridPn_popup" vgap="10.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />

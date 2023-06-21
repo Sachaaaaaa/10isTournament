@@ -7,7 +7,7 @@
 
 <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0" stylesheets="@../css/style.css">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="865.0" stylesheets="@../css/style.css">
          <children>
             <Label stylesheets="@../css/style.css" text="Tournois &gt; Créer tournois &gt; récapitulatif" />
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
@@ -64,7 +64,7 @@
                               <Insets />
                            </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#pagePrecedenteEtape5" styleClass="btn_etape" stylesheets="@../css/style.css" text="précédent">
+                        <Button mnemonicParsing="false" onAction="#pagePrecedenteEtape5" styleClass="btn_etape" stylesheets="@../css/style.css" text="Étape précédente">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>
