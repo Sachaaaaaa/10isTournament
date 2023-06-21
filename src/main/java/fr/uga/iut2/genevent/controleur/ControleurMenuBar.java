@@ -111,11 +111,17 @@ public class ControleurMenuBar {
         accueil.getStyleClass().add("btn_menu_active");
     }
     private void setStyleButton(){
+        tournois.getStyleClass().remove("btn_menu_active");
         tournois.getStyleClass().add("btn-menu");
+        accueil.getStyleClass().remove("btn_menu_active");
         accueil.getStyleClass().add("btn-menu");
+        arbitres.getStyleClass().remove("btn_menu_active");
         arbitres.getStyleClass().add("btn-menu");
+        planning.getStyleClass().remove("btn_menu_active");
         planning.getStyleClass().add("btn-menu");
+        joueurs.getStyleClass().remove("btn_menu_active");
         joueurs.getStyleClass().add("btn-menu");
+        terrains.getStyleClass().remove("btn_menu_active");
         terrains.getStyleClass().add("btn-menu");
     }
 }
