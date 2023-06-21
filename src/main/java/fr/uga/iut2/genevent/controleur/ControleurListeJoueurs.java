@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
+import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -20,18 +21,11 @@ import javafx.stage.Stage;
 import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 public class ControleurListeJoueurs extends AbstractControleur {
-    //region Nav Composants
-    @FXML Button btnAccueil;
-    @FXML Button btnTournois;
-    @FXML Button btnPlanning;
-    @FXML Button btnArbitre;
-    @FXML Button btnTerrain;
-    //endregion
-
     //region Ajout joueur Composants
     @FXML Button btnAddJoueur;
 
@@ -45,9 +39,17 @@ public class ControleurListeJoueurs extends AbstractControleur {
     @FXML TextField tfNomJoueur;
     @FXML TextField tfPrenomJoueur;
     //endregion
-
+    //region Liste joueur Composants
     @FXML
     VBox vbListeJoueur;
+
+    // Si on est dans le cadre d'un tournoi spécifique
+    private Tournoi tournoiSpecifique = null;
+    public void init(ControleurMenuBar controleur, Tournoi tournoi) {
+        super.init(controleur);
+        this.tournoiSpecifique = tournoi;
+    }
+
 
     @FXML
     private void initialize() {
@@ -55,19 +57,6 @@ public class ControleurListeJoueurs extends AbstractControleur {
     }
 
 
-    /**
-     * Gère le clic sur le bouton btnAccueil
-     * @param event
-     */
-    @FXML
-    private void BtnAccueil(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
-
-        Stage stage = (Stage) btnAccueil.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
 
     /**
      * Gère le clic sur le bouton addJoueur
@@ -91,7 +80,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Erreur");
             alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs");
+            alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
             alert.showAndWait();
         }
     }
@@ -144,8 +133,11 @@ public class ControleurListeJoueurs extends AbstractControleur {
      */
     private void afficherJoueurs() {
         vbListeJoueur.getChildren().clear();
-        for (Joueur j :
-                getGenEvent().getJoueurs()) {
+
+        ArrayList<Joueur> joueurs = tournoiSpecifique != null ? tournoiSpecifique.getJoueurs() : getGenEvent().getJoueurs();
+
+
+        for (Joueur j : joueurs) {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(j.getIdJoueur()));
 

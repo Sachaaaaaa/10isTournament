@@ -1,5 +1,4 @@
 package fr.uga.iut2.genevent.controleur;
-
 import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
@@ -15,8 +14,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape4 extends AbstractControleur {
-
-    private Tournoi tournoi;
 
     @FXML private TextField dateTournoi;
 
@@ -34,17 +31,18 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
     }
 
 
-    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape3 controlleurPrecedent){
+    private ControleurCreationTournoiEtape1 etape1;
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
         super.init(controleur);
-        this.controlleurPrecedent=controlleurPrecedent;
 
+        this.etape1 = etape1;
+        etape1.enrengistrerControleur(this);
 
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
     }
 
 
-    private ControleurCreationTournoiEtape3 controlleurPrecedent;
 
     @FXML
     private void initialize(){
@@ -57,9 +55,9 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
                 //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
                 checkBox.setOnAction(event -> {
                     if (checkBox.isSelected()) {
-                        tournoi.addArbitre(a);
+                        etape1.getTournoi().addArbitre(a);
                     } else {
-                        tournoi.removeArbitre(a);
+                        etape1.getTournoi().removeArbitre(a);
                     }
                 });
                 conteneurJoueurEtape4.getChildren().add(checkBox);
@@ -71,33 +69,33 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
             }
         }
     }
-    public ControleurCreationTournoiEtape3 getControlleurPrecedent(){
-        return this.controlleurPrecedent;
-    }
 
 
     @FXML
     private void validerEtape4EtpageSuivanteEtape4(ActionEvent event) throws IOException {
         this.validerEtape4=true;
-        System.out.println("etape4");
-        FXMLLoader etape5 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-5.fxml"));
 
-        ControleurCreationTournoiEtape5 ctrl = new ControleurCreationTournoiEtape5();
-        etape5.setController(ctrl);
-        ctrl.init(getControleurMenuBar(), this);
-
-        getControleurMenuBar().setContent(etape5.load());
+        etape1.goToEtape5();
 
         // TODO Verifier
-        ctrl.makeRecap();
+        etape1.getControleur(ControleurCreationTournoiEtape5.class).makeRecap();
     }
 
     @FXML
     private void pagePrecedenteEtape4(ActionEvent event) throws IOException {
-        FXMLLoader etape3 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
+        etape1.goToEtape3();
+    }
 
-        etape3.setController(this.controlleurPrecedent);
-
-        getControleurMenuBar().setContent(etape3.load());
+    @FXML
+    private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
+        etape1.goToEtape2();
+    }
+    @FXML
+    private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
+        etape1.goToEtape3();
+    }
+    @FXML
+    private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
+        etape1.goToEtape4();
     }
 }

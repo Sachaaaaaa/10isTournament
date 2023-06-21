@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,13 +17,6 @@ import java.util.Objects;
 
 public class ListeArbitresControleur extends AbstractControleur {
 
-    //region Nav Composants
-    @FXML Button btnAccueil;
-    @FXML Button btnPlanning;
-    @FXML Button btnTournois;
-    @FXML Button btnJoueur;
-    @FXML Button btnTerrain;
-
     //region Ajout Arbitres Composants
     @FXML Button btnAddArbitre;
 
@@ -33,18 +27,11 @@ public class ListeArbitresControleur extends AbstractControleur {
     @FXML Button btnModifierArbitre;
     //endregion
 
-    @FXML
-    private void BtnAccueil(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("home-final.fxml"));
-
-        HomeFinalControleur ctrl = new HomeFinalControleur();
-        fxmlLoader.setController(ctrl);
-        ctrl.init(getControleurMenuBar());
-
-        Stage stage = (Stage) btnAccueil.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
+    // Si on est dans le cadre d'un tournoi spécifique
+    private Tournoi tournoiSpecifique = null;
+    public void init(ControleurMenuBar controleur, Tournoi tournoi) {
+        super.init(controleur);
+        this.tournoiSpecifique = tournoi;
     }
 
     @FXML

@@ -19,13 +19,12 @@ public class Main {
     public static final int EXIT_ERR_SAVE = 3;
 
     public static void main(String[] args) {
-        GenEvent genevent = new GenEvent();
+        GenEvent genevent = null;
 
 
 
         try {
             genevent = Persisteur.lireEtat();
-            //genevent = new GenEvent();
         }
         catch (Exception ignored){//ClassNotFoundException | IOException ignored) {
             System.err.println("Erreur irrécupérable pendant le chargement de l'état : fin d'exécution !");

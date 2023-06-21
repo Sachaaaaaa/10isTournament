@@ -14,7 +14,7 @@ import java.util.EventListener;
 import java.util.Optional;
 
 public class PopUpModifierJoueurControlleur extends AbstractControleur {
-
+    //region Composant modification joueur
     @FXML private TextField tfPrenom;
     @FXML private TextField tfNom;
     @FXML private TextField tfMail;
@@ -23,11 +23,19 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     @FXML private RadioButton rbHomme;
     @FXML private RadioButton rbFemme;
     @FXML private RadioButton rbAutre;
+    //endregion
+    //region Composant bouton
     @FXML private Button btnAnnuler;
     @FXML private Button btnValider;
-
+    //endregion
+    /**
+     * Id du joueur à modifier
+     */
     private int idJoueur;
 
+    /**
+     * Initialise le controleur
+     */
     @FXML
     private void initialize(){
         tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
@@ -48,11 +56,19 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
         super.init(controleurMenuBar);
         this.idJoueur = idJoueur;
     }
+
+    /**
+     * Gère le clique sur le bouton annuler
+     */
     @FXML
     private void btnAnnuler() throws IOException {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();
         stage.close();
     }
+
+    /**
+     * Gère le clique sur le bouton valider
+     */
 
     @FXML
     private void btnValider(ActionEvent event) {

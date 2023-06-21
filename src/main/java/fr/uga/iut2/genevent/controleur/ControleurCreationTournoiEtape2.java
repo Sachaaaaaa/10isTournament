@@ -18,10 +18,6 @@ import java.util.Map;
 
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
-    private Tournoi tournoi;
-    private ControleurCreationTournoiEtape1 controlleurPrecedent;
-
-
     private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
 
 
@@ -29,38 +25,27 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
     boolean validerEtape2 = false;
 
-    private ControleurCreationTournoiEtape3 controlleurSuivant;
 
     public boolean getValiderEtape2(){
         return validerEtape2;
     }
 
-
-    public void setControlleurSuivant(ControleurCreationTournoiEtape3 ctrl){
-        this.controlleurSuivant=ctrl;
-    }
-
     @FXML
     private VBox conteneurJoueurEtape2;
 
-    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 ctrl) {
+    private ControleurCreationTournoiEtape1 etape1;
+
+
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1) {
         super.init(controleur);
-        this.controlleurPrecedent=ctrl;
-        this.tournoi=ctrl.getTournoi();
+        this.etape1=etape1;
+        etape1.enrengistrerControleur(this);
 
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
     }
 
 
-
-    /**
-     * Getter du tournoi, permet la récupération du tournoi depuis d'autres controleurs
-     * @return
-     */
-    public Tournoi getTournoi(){
-        return this.tournoi;
-    }
 
     /**
      * Fonction s'executant au "chargement" de l'etape, elle récupère les joueurs contenu dans l'application et les affiche sous forme de checkbox
@@ -76,9 +61,9 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
                 //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
                 checkBox.setOnAction(event -> {
                     if (checkBox.isSelected()) {
-                        tournoi.addJoueur(j);
+                        etape1.getTournoi().addJoueur(j);
                     } else {
-                        tournoi.removeJoueur(j);
+                        etape1.getTournoi().removeJoueur(j);
                     }
                 });
                 conteneurJoueurEtape2.getChildren().add(checkBox);
@@ -98,19 +83,10 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
      */
     @FXML
     private void pageSuivanteEtape2(ActionEvent event) throws IOException {
-        System.out.println("ddd");
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
-
-
-        if(this.controlleurSuivant==null) {
-            this.controlleurSuivant= new ControleurCreationTournoiEtape3();
-            this.controlleurSuivant.init(getControleurMenuBar(), this);
-        }
-        fxmlLoader.setController(controlleurSuivant);
-
-        //Fait passer au controleur de l'étape suivante le controleur du menu latéral ainsi que ce controleur en tant que controleur precedent
-
-        getControleurMenuBar().setContent(fxmlLoader.load());
+        etape1.goToEtape3();
+        // Recuperer le controleur de la page suivante s'il existe
+        // Sinon on le créé
+        //sauvgarderCheckBox();
     }
 
 
@@ -123,4 +99,17 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     private void validerEtape2(ActionEvent event) throws IOException {
         this.validerEtape2=true;
     }
+    @FXML
+    private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
+        etape1.goToEtape2();
+    }
+    @FXML
+    private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
+        etape1.goToEtape3();
+    }
+    @FXML
+    private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
+        etape1.goToEtape4();
+    }
+
 }
