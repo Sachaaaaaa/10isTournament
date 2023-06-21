@@ -4,6 +4,7 @@ import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
@@ -15,13 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape3 extends AbstractControleur {
-
-    @FXML private TextField dateTournoi;
-
-    @FXML private Button recherchePrenomEtape3;
-
-    private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
-
+    @FXML private TextField filtreNom;
     boolean validerEtape3 = false;
 
     private ControleurCreationTournoiEtape1 etape1;
@@ -53,32 +48,37 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     private void pageSuivanteEtape3(ActionEvent event) throws IOException {
         etape1.goToEtape4();
     }
-
     @FXML
     private void initialize(){
+        afficherTerrains(getGenEvent().getTerrains());
+    }
+    @FXML
+    private void OnClickRechercher(Event e) {
+        afficherTerrains(getGenEvent().getTerrains(filtreNom.getText()));
+    }
+    private void afficherTerrains(ArrayList<Terrain> terrains) {
+        conteneurJoueurEtape3.getChildren().clear();
 
-        if(checkBoxes.isEmpty()) { //si aucunes checkbox sauvegardés
-            //pour chaque joueurs dans l'appli, on créer une checkbox a son nom, on l'ajoute a l'arraylist contenant les checkbox saugardés et on l'affiche
-            for (Terrain t : getGenEvent().getTerrains()) {
-                CheckBox checkBox = new CheckBox(t.getNom());
-                checkBoxes.add(checkBox);
-                //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
-                checkBox.setOnAction(event -> {
-                    if (checkBox.isSelected()) {
-                        etape1.getTournoi().addTerrain(t);
-                    } else {
-                        etape1.getTournoi().supprimerTerrain(t);
-                    }
-                });
-                conteneurJoueurEtape3.getChildren().add(checkBox);
+        for (Terrain terrain : terrains) {
+            CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getNbSpectateur());
+
+            if (etape1.getTournoi().getTerrains().contains(terrain)) {
+                checkBox.setSelected(true);
             }
-        } else {
-            //Affiche les checkbox sauvegardés
-            for (CheckBox c:checkBoxes) {
-                conteneurJoueurEtape3.getChildren().add(c);
-            }
+            //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
+            checkBox.setOnAction(event -> {
+                if (checkBox.isSelected()) {
+                    etape1.getTournoi().addTerrain(terrain);
+                } else {
+                    etape1.getTournoi().removeTerrain(terrain);
+                }
+            });
+
+            conteneurJoueurEtape3.getChildren().add(checkBox);
         }
     }
+
+
 
     @FXML
     private void pagePrecedenteEtape3(ActionEvent event) throws IOException {

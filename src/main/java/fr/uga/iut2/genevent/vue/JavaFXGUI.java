@@ -20,6 +20,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.ComboBoxTreeCell;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -107,7 +108,8 @@ public class JavaFXGUI extends IHM {
         root.getChildren().addAll(mainViewLoader.load(), contenuPane);
 
         Scene mainScene = new Scene(root);
-        primaryStage.setTitle("GenEvent");
+        primaryStage.setTitle("10IS TOURNAMENT MAKER");
+        //primaryStage.getIcons().add(new Image("logo-test.png"));
         primaryStage.setScene(mainScene);
         primaryStage.show();
     }

@@ -63,11 +63,11 @@
                               <RowConstraints maxHeight="-Infinity" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                            </rowConstraints>
                            <children>
-                              <TextField fx:id="recherchePrenom" layoutX="235.0" layoutY="12.0" promptText="Luc" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
+                              <TextField fx:id="filtrePrenom" layoutX="235.0" layoutY="12.0" onAction="#OnClickRechercher" onKeyPressed="#OnClickRechercher" promptText="Luc" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
                               <Label contentDisplay="TOP" prefHeight="16.0" prefWidth="118.0" stylesheets="@../css/style.css" text="Prénom" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                               <Label layoutX="60.0" layoutY="16.0" stylesheets="@../css/style.css" text="Nom" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                              <TextField layoutX="110.0" layoutY="12.0" promptText="Bridou" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
-                              <Button fx:id="recherchePrenomEtape2" mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Rechercher" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                              <TextField fx:id="filtreNom" layoutX="110.0" layoutY="12.0" onAction="#OnClickRechercher" onKeyPressed="#OnClickRechercher" promptText="Bridou" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
+                              <Button mnemonicParsing="false" onAction="#OnClickRechercher" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Rechercher" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                            </children>
                         </GridPane>
                         <ScrollPane prefHeight="150.0" prefWidth="200.0" stylesheets="@../css/style.css">
