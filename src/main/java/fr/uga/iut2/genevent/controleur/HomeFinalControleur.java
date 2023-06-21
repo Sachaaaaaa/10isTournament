@@ -28,6 +28,7 @@ public class HomeFinalControleur extends AbstractControleur {
         return contenuPane;
     }
 
+
     @FXML
     private void BtnCreerTournois() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));

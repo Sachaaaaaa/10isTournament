@@ -79,14 +79,14 @@
                   <GridPane stylesheets="@../css/style.css">
                      <columnConstraints>
                         <ColumnConstraints hgrow="SOMETIMES" maxWidth="280.59999084472656" minWidth="10.0" prefWidth="280.59999084472656" />
-                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="150.0" />
-                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="60.0" />
+                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="153.0" />
+                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="141.0" minWidth="10.0" prefWidth="134.0" />
                      </columnConstraints>
                      <rowConstraints>
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button mnemonicParsing="false" onAction="#validerEtape3" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+                        <Button mnemonicParsing="false" onAction="#validerEtape3" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>
@@ -96,7 +96,7 @@
                               <Insets />
                            </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#pageSuivanteEtape3" styleClass="btn_etape" stylesheets="@../css/style.css" text="étape suivante" GridPane.columnIndex="2" />
+                        <Button mnemonicParsing="false" onAction="#pageSuivanteEtape3" styleClass="btn_etape" stylesheets="@../css/style.css" text="étape suivante" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
                      </children>
                   </GridPane>
                </children>
