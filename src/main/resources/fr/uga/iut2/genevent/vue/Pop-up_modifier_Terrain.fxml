@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="163.0" prefWidth="580.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="163.0" prefWidth="580.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
     <VBox layoutX="16.0" prefHeight="200.0" prefWidth="550.0">
         <Label prefHeight="40.0" prefWidth="127.0" text="Modifier Terrain :" />
         <GridPane hgap="10.0" prefHeight="46.0" prefWidth="547.0" styleClass="gridPn_popup" vgap="10.0">
@@ -21,9 +15,9 @@
             <rowConstraints>
                 <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="62.0" vgrow="SOMETIMES" />
             </rowConstraints>
-            <TextField id="nomTerrain" fx:id="tfNom" prefHeight="36.0" prefWidth="185.0" styleClass="tf_popup" text="Nom du Terrain" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-            <TextField id="lieu" fx:id="tfLieu" prefHeight="36.0" prefWidth="177.0" styleClass="tf_popup" text="Lieu" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-            <TextField id="nbPlaces" fx:id="tfNbPlaces" prefHeight="36.0" prefWidth="176.0" styleClass="tf_popup" text="Nb places" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField id="nomTerrain" fx:id="tfNom" prefHeight="36.0" prefWidth="185.0" promptText="Nom du Terrain" styleClass="tf_popup" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField id="lieu" fx:id="tfLieu" prefHeight="36.0" prefWidth="177.0" promptText="Lieu" styleClass="tf_popup" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <TextField id="nbPlaces" fx:id="tfNbPlace" prefHeight="36.0" prefWidth="176.0" promptText="Nombre de places" styleClass="tf_popup" GridPane.columnIndex="2" GridPane.rowIndex="0" />
         </GridPane>
         <GridPane prefHeight="122.0" prefWidth="550.0">
             <columnConstraints>
