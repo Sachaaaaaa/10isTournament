@@ -25,15 +25,9 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
     boolean validerEtape2 = false;
 
-    private ControleurCreationTournoiEtape3 controlleurSuivant;
 
     public boolean getValiderEtape2(){
         return validerEtape2;
-    }
-
-
-    public void setControlleurSuivant(ControleurCreationTournoiEtape3 ctrl){
-        this.controlleurSuivant=ctrl;
     }
 
     @FXML
@@ -67,9 +61,9 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
                 //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
                 checkBox.setOnAction(event -> {
                     if (checkBox.isSelected()) {
-                        tournoi.addJoueur(j);
+                        etape1.getTournoi().addJoueur(j);
                     } else {
-                        tournoi.removeJoueur(j);
+                        etape1.getTournoi().removeJoueur(j);
                     }
                 });
                 conteneurJoueurEtape2.getChildren().add(checkBox);

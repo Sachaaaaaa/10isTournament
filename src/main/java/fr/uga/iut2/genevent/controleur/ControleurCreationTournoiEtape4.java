@@ -55,9 +55,9 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
                 //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
                 checkBox.setOnAction(event -> {
                     if (checkBox.isSelected()) {
-                        tournoi.addArbitre(a);
+                        etape1.getTournoi().addArbitre(a);
                     } else {
-                        tournoi.removeArbitre(a);
+                        etape1.getTournoi().removeArbitre(a);
                     }
                 });
                 conteneurJoueurEtape4.getChildren().add(checkBox);
@@ -68,9 +68,6 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
                 conteneurJoueurEtape4.getChildren().add(c);
             }
         }
-    }
-    public ControleurCreationTournoiEtape3 getControlleurPrecedent(){
-        return this.controlleurPrecedent;
     }
 
 

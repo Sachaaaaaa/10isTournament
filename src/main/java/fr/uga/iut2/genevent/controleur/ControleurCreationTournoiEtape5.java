@@ -19,13 +19,17 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
 
     @FXML
     private void validerEtape5(ActionEvent event) throws IOException {
-        /*
-        if (this.controlleurPrecedent.getValiderEtape4() && this.controlleurPrecedent.getControlleurPrecedent().getValiderEtape3() && this.controlleurPrecedent.getControlleurPrecedent().getControlleurPrecedent().getValiderEtape2()){
+
+        // 4 --> Valider ?
+        // 3 --> Valider ?*
+        // 2 --> Valider ?
+
+        if (etape1.getControleur(ControleurCreationTournoiEtape4.class).getValiderEtape4() && etape1.getControleur(ControleurCreationTournoiEtape3.class).getValiderEtape3() && etape1.getControleur(ControleurCreationTournoiEtape2.class).getValiderEtape2()){
             getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/home-final.fxml",new HomeFinalControleur());
         } else {
             System.out.println("pas validay");
         }
-        */
+
     }
 
     public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){

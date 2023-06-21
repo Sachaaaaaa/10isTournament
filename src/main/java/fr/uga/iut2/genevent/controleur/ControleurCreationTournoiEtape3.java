@@ -16,24 +16,18 @@ import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape3 extends AbstractControleur {
 
-    private Tournoi tournoi;
-
     @FXML private TextField dateTournoi;
 
     @FXML private Button recherchePrenomEtape3;
 
     private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
+
     boolean validerEtape3 = false;
 
     private ControleurCreationTournoiEtape1 etape1;
 
     public boolean getValiderEtape3(){
         return validerEtape3;
-    }
-
-
-    public void setControlleurSuivant(ControleurCreationTournoiEtape4 ctrl){
-        this.controlleurSuivant=ctrl;
     }
 
 
@@ -71,9 +65,9 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
                 //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
                 checkBox.setOnAction(event -> {
                     if (checkBox.isSelected()) {
-                        tournoi.addTerrain(t);
+                        etape1.getTournoi().addTerrain(t);
                     } else {
-                        tournoi.supprimerTerrain(t);
+                        etape1.getTournoi().supprimerTerrain(t);
                     }
                 });
                 conteneurJoueurEtape3.getChildren().add(checkBox);
