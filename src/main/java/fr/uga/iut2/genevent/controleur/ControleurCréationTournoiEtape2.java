@@ -7,18 +7,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
-import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -54,13 +48,15 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
         super.init(controleur);
         this.controlleurPrecedent=ctrl;
         this.tournoi=ctrl.getTournoi();
+
+        // Active la confirmation de changement de fenêtre
+        controleur.setConfirmation(true);
     }
 
     @FXML
     private void initialize(){
 
         if(checkBoxes.isEmpty()) {
-            GenEvent e = getGenEvent();
             for (Joueur j : getGenEvent().getJoueurs()) {
                 CheckBox checkBox = new CheckBox(j.getNom());
                 checkBoxes.add(checkBox);
@@ -80,7 +76,7 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
                 conteneurJoueurEtape2.getChildren().add(c);
             }
         }
-        restaurerChecBox();
+        restaurerCheckBox();
 
         for (Node currentNode:conteneurJoueurEtape2.getChildren()) {
             CheckBox c = (CheckBox) currentNode;
@@ -111,7 +107,7 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
         }
     }
 
-    public void restaurerChecBox(){
+    public void restaurerCheckBox(){
         for (Node currentNode:conteneurJoueurEtape2.getChildren()) {
             CheckBox c = (CheckBox) currentNode;
             c.setSelected(checkBoxStates.getOrDefault(c, false));

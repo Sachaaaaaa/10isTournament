@@ -31,6 +31,13 @@ public class ControleurCréationTournoiEtape1et2 extends AbstractControleur {
         return this.tournoi;
     }
 
+    @Override
+    public void init(ControleurMenuBar controleur) {
+        super.init(controleur);
+        // Active la confirmation de changement de fenêtre
+        controleur.setConfirmation(true);
+    }
+
     @FXML
     public void initialize(){
         Tournoi t = getGenEvent().creerTournoi("1","gap", LocalDate.parse("2008-01-01"));

@@ -15,5 +15,7 @@ public abstract class AbstractControleur {
 
     public void init(ControleurMenuBar controleur) {
         this.controleurMenuBar = controleur;
+        // Par défaut, désactive la confirmation lors de changement de fenêtre
+        this.controleurMenuBar.setConfirmation(false);
     }
 }

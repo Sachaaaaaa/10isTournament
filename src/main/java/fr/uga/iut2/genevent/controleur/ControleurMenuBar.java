@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
@@ -20,6 +21,7 @@ public class ControleurMenuBar {
     @FXML private Button btnTournoi;
     private GenEvent genEvent;
     private Pane contenuPane;
+    private boolean confirmation = false;
 
     public void init(GenEvent genEvent, Pane contenuPane){
         this.genEvent=genEvent;
@@ -31,7 +33,22 @@ public class ControleurMenuBar {
     }
 
 
-    public void loadContent(String chemin, AbstractControleur controleur) throws IOException {
+    public void setConfirmation(boolean confirmation) {
+        this.confirmation = confirmation;
+    }
+
+    public void loadContent(String chemin, AbstractControleur controleur, boolean bypass) throws IOException {
+        if (confirmation && !bypass) {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Confirmation");
+            alert.setHeaderText("Confirmation");
+            alert.setContentText("Voulez-vous vraiment quitter cette fenêtre ?");
+            alert.showAndWait();
+            if (!alert.getResult().getText().equals("OK"))  {
+                return;
+            }
+        }
+
         // Charger le fichier FXML inclus avec son contrôleur
         FXMLLoader content = new FXMLLoader(getClass().getResource(chemin));
         content.setController(controleur);
@@ -39,6 +56,12 @@ public class ControleurMenuBar {
 
         setContent(content.load());
     }
+
+    public void loadContent(String chemin, AbstractControleur controleur) throws IOException {
+        loadContent(chemin, controleur, false);
+    }
+
+
 
     public void setContent(Pane pane) {
         contenuPane.getChildren().clear();

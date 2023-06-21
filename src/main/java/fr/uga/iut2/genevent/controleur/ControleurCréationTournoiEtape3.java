@@ -32,9 +32,12 @@ public class ControleurCréationTournoiEtape3 extends AbstractControleur {
         System.out.println("etape3");
     }
 
-    public void init(ControleurMenuBar controleurMenuBar, ControleurCréationTournoiEtape2 controlleurPrecedent){
-        super.init(controleurMenuBar);
+    public void init(ControleurMenuBar controleur, ControleurCréationTournoiEtape2 controlleurPrecedent){
+        super.init(controleur);
         this.controlleurPrecedent=controlleurPrecedent;
+
+        // Active la confirmation de changement de fenêtre
+        controleur.setConfirmation(true);
     }
 
 

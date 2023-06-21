@@ -28,9 +28,13 @@ public class ControleurCréationTournoiEtape4 extends AbstractControleur {
     }
 
 
-    public void init(ControleurMenuBar controleurMenuBar, ControleurCréationTournoiEtape3 controlleurPrecedent){
-        super.init(controleurMenuBar);
+    public void init(ControleurMenuBar controleur, ControleurCréationTournoiEtape3 controlleurPrecedent){
+        super.init(controleur);
         this.controlleurPrecedent=controlleurPrecedent;
+
+
+        // Active la confirmation de changement de fenêtre
+        controleur.setConfirmation(true);
     }
 
 
