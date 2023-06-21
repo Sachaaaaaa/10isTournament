@@ -64,7 +64,7 @@
                         </GridPane>
                         <ScrollPane prefHeight="150.0" prefWidth="200.0" stylesheets="@../css/style.css">
                            <content>
-                              <VBox prefHeight="300.0" prefWidth="300.0" spacing="5.0">
+                              <VBox fx:id="conteneurJoueurEtape3" prefHeight="300.0" prefWidth="300.0" spacing="5.0">
                                  <children>
                                     <CheckBox mnemonicParsing="false" text="terrain du Lac, 4 rue jean Moulin" />
                                  </children>

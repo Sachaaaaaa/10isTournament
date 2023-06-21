@@ -5,6 +5,7 @@ import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,6 +17,7 @@ import java.time.LocalDate;
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private Tournoi tournoi;
+
     @FXML private TextField dateTournoi;
 
     @FXML private TextField lieuTournoi;
@@ -23,10 +25,18 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     @FXML private TextField nomTournoi;
 
 
+    /**
+     * Getter du tournoi, permet la récupération du tournoi depuis d'autres controleurs
+     * @return
+     */
     public Tournoi getTournoi(){
         return this.tournoi;
     }
 
+    /**
+     * Fonction d'initialisation, permet de passer le contrôleur du menu latéral
+     * @param controleur controleur du menu latéral
+     */
     @Override
     public void init(ControleurMenuBar controleur) {
         super.init(controleur);
@@ -34,53 +44,29 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         controleur.setConfirmation(true);
     }
 
-    @FXML
-    public void initialize(){
-        Tournoi t = getGenEvent().creerTournoi("1","gap", LocalDate.parse("2008-01-01"));
 
-        t.addTerrain(getGenEvent().creerTerrain("1", 22));
-        t.addTerrain(getGenEvent().creerTerrain("2", 22));
-        t.addTerrain(getGenEvent().creerTerrain("3", 22));
-
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-        t.addJoueur(getGenEvent().creerJoueur("1","2",1, "2"));
-
-        t.addArbitre(getGenEvent().creerArbitre("1","2", "2"));
-
-
-        try {
-            t.generateMatchs();
-        } catch (NombreJoueursException e) {
-            throw new RuntimeException(e);
-        } catch (MatchPasFiniException e) {
-            throw new RuntimeException(e);
-        } catch (NombreTerrainsException e) {
-            throw new RuntimeException(e);
-        } catch (NombreArbitresException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
+    /**
+     * Méthode de validation de la création du tournoi
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
         //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
 
-        //this.tournoi=this.genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText(), dateTimeFormatter));
-
+        //Créer le tournoi a partir des infos entrées par l'utilisateur
         this.tournoi = getGenEvent().creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
         ControleurCreationTournoiEtape2 ctrl = new ControleurCreationTournoiEtape2();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
-        ctrl.init(getControleurMenuBar(), this);
-        fxmlLoader.setController(ctrl);
 
+        //Fait passer au controleur de l'étape suivante le controleur du menu latéral ainsi que ce controleur en tant que controleur precedent
+        ctrl.init(getControleurMenuBar(), this);
+
+        fxmlLoader.setController(ctrl);
         getControleurMenuBar().setContent(fxmlLoader.load());
+
+        Utils.populateTournoi(this.getGenEvent(),this.tournoi,22,22,22);
     }
 
 
