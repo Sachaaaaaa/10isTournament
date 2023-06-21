@@ -12,6 +12,7 @@ public class Terrain implements Serializable {
     private static final long serialVersionUID = 1L;
     private int nbSpectateur; // nombre de spectateur pouvant être accueilli sur le terrain
     private String nom; // nom du terrain
+    private String adresse; // adresse du terrain
     private int idTerrain; // identifiant du terrain
     private HashMap<Integer, Match> matchs; // Liste des Matchs qui se déroulent sur le terrain
 
@@ -22,10 +23,11 @@ public class Terrain implements Serializable {
      * @param nom          Le nom du terrain.
      * @param nbSpectateur Le nombre de spectateurs que le terrain peut accueillir.
      */
-    public Terrain(int idTerrain, String nom, int nbSpectateur) {
+    public Terrain(int idTerrain, String nom, String adresse, int nbSpectateur) {
         setIdTerrain(idTerrain);
         setNom(nom);
         setNbSpectateur(nbSpectateur);
+        setAdresse(adresse);
         matchs = new HashMap<>();
     }
 
@@ -54,6 +56,14 @@ public class Terrain implements Serializable {
      */
     public String getNom() {
         return nom;
+    }
+
+    /**
+     * Retourne l'adresse du terrain.
+     * @return L'adresse du terrain.
+     */
+    public String getAdresse() {
+        return adresse;
     }
 
     /**
@@ -105,6 +115,14 @@ public class Terrain implements Serializable {
      */
     public void setIdTerrain(int idTerrain) {
         this.idTerrain = idTerrain;
+    }
+
+    /**
+     * Définit l'adresse du terrain.
+     * @param adresse L'adresse du terrain.
+     */
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
     }
 
     /**
