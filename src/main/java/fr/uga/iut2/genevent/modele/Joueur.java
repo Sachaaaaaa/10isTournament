@@ -5,6 +5,7 @@ import fr.uga.iut2.genevent.util.Utils;
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 /**
@@ -157,8 +158,15 @@ public class Joueur implements Serializable {
      * Met à jour la date d'inscription
      */
     public void setDateInscription() {
-        //Set inscription date to current date
-        this.dateInscription = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.FRENCH);
+        String formattedDate = LocalDate.now().format(formatter);
+
+        this.dateInscription = LocalDate.parse(formattedDate, formatter);
+    }
+    public void setDateInscription(String date) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.FRENCH);
+
+        this.dateInscription = LocalDate.parse(date, formatter);
     }
     //endregion
 

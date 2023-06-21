@@ -4,19 +4,25 @@ import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.EventListener;
+import java.util.Optional;
 
 public class PopUpModifierJoueurControlleur extends AbstractControleur {
 
     @FXML private TextField tfPrenom;
     @FXML private TextField tfNom;
     @FXML private TextField tfMail;
+    @FXML private DatePicker dpDateInscription;
+    @FXML private ToggleGroup toggleGroup;
+    @FXML private RadioButton rbHomme;
+    @FXML private RadioButton rbFemme;
+    @FXML private RadioButton rbAutre;
     @FXML private Button btnAnnuler;
     @FXML private Button btnValider;
 
@@ -29,7 +35,13 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
         tfNom.setText(getGenEvent().getJoueur(idJoueur).getNom());
         tfMail.setText(getGenEvent().getJoueur(idJoueur).getMail());
 
-        System.out.println("test");
+        if (getGenEvent().getJoueur(idJoueur).getSexe() == 0) {
+            rbHomme.setSelected(true);
+        } else if (getGenEvent().getJoueur(idJoueur).getSexe() == 1) {
+            rbFemme.setSelected(true);
+        } else {
+            rbAutre.setSelected(true);
+        }
     }
 
     public void init(ControleurMenuBar controleurMenuBar, int idJoueur){
@@ -42,16 +54,41 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
         stage.close();
     }
 
-    //TODO faire le bouton valider (qui va envoyer les nouvelles infos du joueur)
     @FXML
     private void btnValider(ActionEvent event) {
         if (correctInput()) {
-            getGenEvent().getJoueur(idJoueur).setPrenom(tfPrenom.getText());
-            getGenEvent().getJoueur(idJoueur).setNom(tfNom.getText());
-            getGenEvent().getJoueur(idJoueur).setMail(tfMail.getText());
-            Stage stage = (Stage) btnAnnuler.getScene().getWindow();
-            stage.close();
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Confirmation de changement");
+            alert.setHeaderText("Voulez-vous vraiment modifier ce joueur ?");
+            alert.setContentText("Cette action est irréversible");
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.get() == ButtonType.OK) {
+                getGenEvent().getJoueur(idJoueur).setPrenom(tfPrenom.getText());
+                getGenEvent().getJoueur(idJoueur).setNom(tfNom.getText());
 
+                if (dpDateInscription.getValue() != null) {
+                    getGenEvent().getJoueur(idJoueur).setDateInscription(dpDateInscription.getValue().format(DateTimeFormatter.ofPattern("dd MMMM yyyy")));
+
+                }
+
+                if (rbHomme.isSelected()) {
+                    getGenEvent().getJoueur(idJoueur).setSexe(0);
+                } else if (rbFemme.isSelected()) {
+                    getGenEvent().getJoueur(idJoueur).setSexe(1);
+                } else {
+                    getGenEvent().getJoueur(idJoueur).setSexe(2);
+                }
+
+                Stage stage = (Stage) btnAnnuler.getScene().getWindow();
+                stage.close();
+            }
+
+        } else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erreur");
+            alert.setHeaderText("Erreur dans le formulaire");
+            alert.setContentText("Veuillez remplir correctement tous les champs");
+            alert.showAndWait();
         }
     }
 
@@ -83,7 +120,6 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
         } else {
             tfMail.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
         }
-        System.out.println(correct);
         return correct;
     }
 }
