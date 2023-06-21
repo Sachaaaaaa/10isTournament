@@ -64,7 +64,7 @@
                               <Insets />
                            </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#pagePrecedenteEtape5" styleClass="btn_etape" stylesheets="@../css/style.css" text="précédent">
+                        <Button mnemonicParsing="false" onAction="#pagePrecedenteEtape5" styleClass="btn_etape" stylesheets="@../css/style.css" text="étape précédente">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>
