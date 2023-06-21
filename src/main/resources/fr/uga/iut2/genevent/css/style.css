@@ -113,3 +113,9 @@
     -fx-text-fill: #1AAE9F;
     -fx-border-color: #1AAE9F
 }
+
+.radiobtn_popup_sexe{
+    -fx-text-fill: black;
+    -fx-padding:5px;
+    -fx-opacity: 1;
+}
