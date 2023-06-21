@@ -1,6 +1,5 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.event.ActionEvent;
@@ -17,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ControleurCréationTournoiEtape2 extends AbstractControleur {
+public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
     private Tournoi tournoi;
     @FXML private TextField dateTournoi;
@@ -26,7 +25,7 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
 
     @FXML private TextField nomTournoi;
 
-    private ControleurCréationTournoiEtape1et2 controlleurPrecedent;
+    private ControleurCreationTournoiEtape1 controlleurPrecedent;
     private Map<Node, Boolean> checkBoxStates = new HashMap<>();
 
     private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
@@ -44,7 +43,7 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
     @FXML
     private VBox conteneurJoueurEtape2;
 
-    public void init(ControleurMenuBar controleur, ControleurCréationTournoiEtape1et2 ctrl) {
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 ctrl) {
         super.init(controleur);
         this.controlleurPrecedent=ctrl;
         this.tournoi=ctrl.getTournoi();
@@ -91,7 +90,7 @@ public class ControleurCréationTournoiEtape2 extends AbstractControleur {
         System.out.println("ddd");
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
 
-        ControleurCréationTournoiEtape3 ctrl = new ControleurCréationTournoiEtape3();
+        ControleurCreationTournoiEtape3 ctrl = new ControleurCreationTournoiEtape3();
         fxmlLoader.setController(ctrl);
         ctrl.init(getControleurMenuBar(), this);
 

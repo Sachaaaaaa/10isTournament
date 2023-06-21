@@ -1,12 +1,10 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -34,7 +32,7 @@ public class HomeFinalControleur extends AbstractControleur {
     private void BtnCreerTournois() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
 
-        ControleurCréationTournoiEtape1et2 ctrl = new ControleurCréationTournoiEtape1et2();
+        ControleurCreationTournoiEtape1 ctrl = new ControleurCreationTournoiEtape1();
         fxmlLoader.setController(ctrl);
         ctrl.init(getControleurMenuBar());
 
@@ -62,7 +60,7 @@ public class HomeFinalControleur extends AbstractControleur {
     private void BtnTournois(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
 
-        ControleurCréationTournoiEtape1et2 ctrl = new ControleurCréationTournoiEtape1et2();
+        ControleurCreationTournoiEtape1 ctrl = new ControleurCreationTournoiEtape1();
         fxmlLoader.setController(ctrl);
         ctrl.init(getControleurMenuBar());
 

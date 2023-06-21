@@ -1,18 +1,15 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class ControleurCréationTournoiEtape4 extends AbstractControleur {
+public class ControleurCreationTournoiEtape4 extends AbstractControleur {
 
     private Tournoi tournoi;
 
@@ -28,7 +25,7 @@ public class ControleurCréationTournoiEtape4 extends AbstractControleur {
     }
 
 
-    public void init(ControleurMenuBar controleur, ControleurCréationTournoiEtape3 controlleurPrecedent){
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape3 controlleurPrecedent){
         super.init(controleur);
         this.controlleurPrecedent=controlleurPrecedent;
 
@@ -38,10 +35,10 @@ public class ControleurCréationTournoiEtape4 extends AbstractControleur {
     }
 
 
-    private ControleurCréationTournoiEtape3 controlleurPrecedent;
+    private ControleurCreationTournoiEtape3 controlleurPrecedent;
 
 
-    public ControleurCréationTournoiEtape3 getControlleurPrecedent(){
+    public ControleurCreationTournoiEtape3 getControlleurPrecedent(){
         return this.controlleurPrecedent;
     }
 
@@ -52,7 +49,7 @@ public class ControleurCréationTournoiEtape4 extends AbstractControleur {
         System.out.println("etape4");
         FXMLLoader etape5 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-5.fxml"));
 
-        ControleurCréationTournoiEtape5 ctrl = new ControleurCréationTournoiEtape5();
+        ControleurCreationTournoiEtape5 ctrl = new ControleurCreationTournoiEtape5();
         etape5.setController(ctrl);
         ctrl.init(getControleurMenuBar(), this);
 

@@ -30,7 +30,8 @@ public class Main {
         catch (Exception ignored){//ClassNotFoundException | IOException ignored) {
             System.err.println("Erreur irrécupérable pendant le chargement de l'état : fin d'exécution !");
             System.err.flush();
-            System.exit(Main.EXIT_ERR_LOAD);
+            //System.exit(Main.EXIT_ERR_LOAD);
+            genevent = new GenEvent();
         }
 
 

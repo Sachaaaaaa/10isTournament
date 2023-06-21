@@ -4,20 +4,16 @@ import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
 import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
-import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.time.LocalDate;
 
-public class ControleurCréationTournoiEtape1et2 extends AbstractControleur {
+public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private Tournoi tournoi;
     @FXML private TextField dateTournoi;
@@ -79,7 +75,7 @@ public class ControleurCréationTournoiEtape1et2 extends AbstractControleur {
 
         this.tournoi = getGenEvent().creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
-        ControleurCréationTournoiEtape2 ctrl = new ControleurCréationTournoiEtape2();
+        ControleurCreationTournoiEtape2 ctrl = new ControleurCreationTournoiEtape2();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
         ctrl.init(getControleurMenuBar(), this);
         fxmlLoader.setController(ctrl);

@@ -4,15 +4,12 @@ import fr.uga.iut2.genevent.modele.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class ControleurCréationTournoiEtape5 extends AbstractControleur {
+public class ControleurCreationTournoiEtape5 extends AbstractControleur {
 
     private Tournoi tournoi;
 
@@ -20,7 +17,7 @@ public class ControleurCréationTournoiEtape5 extends AbstractControleur {
     @FXML private Button boutonValiderEtape5;
     @FXML private TextArea recap;
 
-    private ControleurCréationTournoiEtape4 controlleurPrecedent;
+    private ControleurCreationTournoiEtape4 controlleurPrecedent;
 
 
     @FXML
@@ -32,7 +29,7 @@ public class ControleurCréationTournoiEtape5 extends AbstractControleur {
         }
     }
 
-    public void init(ControleurMenuBar controleur, ControleurCréationTournoiEtape4 controlleurPrecedent){
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape4 controlleurPrecedent){
         super.init(controleur);
         this.controlleurPrecedent=controlleurPrecedent;
 
