@@ -1,152 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
-    <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0" stylesheets="@../css/style.css">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="802.0" stylesheets="@../css/style.css">
         <Label stylesheets="@../css/style.css" text="fil d'ariane" />
-        <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
+        <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="69.0" prefWidth="797.0" stylesheets="@../css/style.css">
             <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Liste des Arbitres">
                 <font>
                     <Font size="40.0" />
                 </font>
             </Label>
         </HBox>
-        <ScrollPane prefHeight="373.0" prefWidth="650.0">
-            <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="150.0" minWidth="630.0">
-                <GridPane maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css" vgap="5.0">
-                    <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                    <children>
-                        <GridPane styleClass="gridPn_tournoi" stylesheets="@../css/style.css" GridPane.rowIndex="1">
-                            <columnConstraints>
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="60.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="150.0" />
-                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="150.0" />
-                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="150.0" />
-                            </columnConstraints>
-                            <rowConstraints>
-                                <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
-                            </rowConstraints>
-                            <children>
-                                <Label stylesheets="@../css/style.css" text="Luc" />
-                                <Label stylesheets="@../css/style.css" text="Bridou" GridPane.columnIndex="1" />
-                                <Label stylesheets="@../css/style.css" text="05/25/1636" GridPane.columnIndex="2" />
-                                <Label stylesheets="@../css/style.css" text="homme" GridPane.columnIndex="3" />
-                                <Label stylesheets="@../css/style.css" text="test.test@mail.test" GridPane.columnIndex="4" />
-                                <Button mnemonicParsing="false" styleClass="btn_edit" stylesheets="@../css/style.css" GridPane.columnIndex="6">
-                                    <graphic>
-                                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_edit" />
-                                    </graphic>
-                                </Button>
-                                <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_edit" GridPane.columnIndex="6" />
-                                <Button mnemonicParsing="false" styleClass="btn_delete" stylesheets="@../css/style.css" GridPane.columnIndex="6">
-                                    <graphic>
-                                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_delete" />
-                                    </graphic>
-                                </Button>
-                                <Button fx:id="btnModifierArbitre" layoutX="586.0" layoutY="11.0" mnemonicParsing="false" onAction="#modifierArbitre" styleClass="btn_edit" stylesheets="@../css/style.css" GridPane.columnIndex="5">
-                                    <graphic>
-                                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_edit" />
-                                    </graphic>
-                                </Button>
-                            </children>
-                            <GridPane.margin>
-                                <Insets />
-                            </GridPane.margin>
-                        </GridPane>
-                        <GridPane layoutX="10.0" layoutY="10.0" styleClass="gridPn_tournoi" stylesheets="@../css/style.css" GridPane.rowIndex="2">
-                            <columnConstraints>
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="60.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="150.0" />
-                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="150.0" />
-                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="150.0" />
-                            </columnConstraints>
-                            <rowConstraints>
-                                <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
-                            </rowConstraints>
-                            <children>
-                                <Label stylesheets="@../css/style.css" text="Jean-Charles" />
-                                <Label stylesheets="@../css/style.css" text="Nom" GridPane.columnIndex="1" />
-                                <Label stylesheets="@../css/style.css" text="Date d'inscription" GridPane.columnIndex="2" />
-                                <Label stylesheets="@../css/style.css" text="Sexe" GridPane.columnIndex="3" />
-                                <Label stylesheets="@../css/style.css" text="mail" GridPane.columnIndex="4" />
-                                <Button mnemonicParsing="false" styleClass="btn_edit" stylesheets="@../css/style.css" GridPane.columnIndex="5">
-                                    <graphic>
-                                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_edit" />
-                                    </graphic>
-                                </Button>
-                                <Button mnemonicParsing="false" styleClass="btn_delete" stylesheets="@../css/style.css" GridPane.columnIndex="6">
-                                    <graphic>
-                                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="img_delete" />
-                                    </graphic>
-                                </Button>
-                            </children>
-                            <GridPane.margin>
-                                <Insets />
-                            </GridPane.margin>
-                        </GridPane>
-                        <GridPane stylesheets="@../css/style.css">
-                            <columnConstraints>
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="60.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="150.0" />
-                                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="150.0" />
-                            </columnConstraints>
-                            <rowConstraints>
-                                <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
-                            </rowConstraints>
-                            <children>
-                                <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Prénom" />
-                                <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nom" GridPane.columnIndex="1" />
-                                <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Date d'inscription" GridPane.columnIndex="2" />
-                                <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Sexe" GridPane.columnIndex="3" />
-                                <Label layoutX="310.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="mail" GridPane.columnIndex="4" />
-                            </children>
-                        </GridPane>
-                    </children>
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="1.7976931348623157E308" prefWidth="630.0" />
-                    </columnConstraints>
-                    <padding>
-                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                    </padding>
-                </GridPane>
-            </AnchorPane>
-        </ScrollPane>
+      <GridPane prefHeight="381.0" prefWidth="800.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints maxHeight="180.0" minHeight="10.0" prefHeight="41.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="355.0" minHeight="10.0" prefHeight="332.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+              <ScrollPane prefHeight="373.0" prefWidth="650.0" GridPane.rowIndex="1">
+               <content>
+                  <VBox fx:id="vbListeArbitres" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="0.0" prefWidth="620.0" />
+               </content>
+              </ScrollPane>
+            <GridPane stylesheets="@../css/style.css">
+               <columnConstraints>
+                  <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
+                  <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
+                  <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="150.0" />
+                  <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="150.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Prénom" />
+                  <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nom" GridPane.columnIndex="1" />
+                  <Label layoutX="310.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="mail" GridPane.columnIndex="2" />
+               </children>
+            </GridPane>
+         </children>
+      </GridPane>
         <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" spacing="10.0" stylesheets="@../css/style.css">
             <children>
                 <GridPane maxWidth="1.7976931348623157E308">
                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="90.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
                         <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="200.0" />
                     </columnConstraints>
                     <rowConstraints>
                         <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
                     </rowConstraints>
                     <children>
-                        <TextField fx:id="tfPrenomJoueur" maxWidth="80.0" promptText="Prénom" stylesheets="@../css/style.css" />
-                        <TextField fx:id="tfNomJoueur" prefWidth="80.0" promptText="nom " stylesheets="@../css/style.css" GridPane.columnIndex="1" />
+                        <TextField fx:id="tfPrenom" maxWidth="80.0" promptText="Prénom" stylesheets="@../css/style.css" />
+                        <TextField fx:id="tfNom" prefWidth="80.0" promptText="nom " stylesheets="@../css/style.css" GridPane.columnIndex="1" />
                         <TextField fx:id="tfMail" prefWidth="150.0" promptText="mail" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
-                        <Button fx:id="btnAddJoueur" mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter arbitre à l'app" GridPane.columnIndex="4" />
+                        <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter arbitre à l'app" GridPane.columnIndex="4" />
                     </children>
                 </GridPane>
             </children>

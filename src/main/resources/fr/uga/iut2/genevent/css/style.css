@@ -57,7 +57,7 @@
      -fx-background-color:white;
      -fx-text-fill: #1AAE9F;
      -fx-border-color: #1AAE9F;
-    -fx-border-radius: 3px;
+     -fx-border-radius: 3px;
 }
 
 .btn_annuler{
@@ -84,8 +84,9 @@
 }
 .btn_fonctionnel {
     -fx-background-color: #007FFF;
+    -fx-border-color:#007FFF;
     -fx-text-fill: white;
-    -fx-font-size: 13px;
+    -fx-border-radius: 3px;
 }
 
 
