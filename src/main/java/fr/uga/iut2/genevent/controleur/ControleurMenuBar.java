@@ -18,10 +18,18 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ControleurMenuBar {
-    @FXML private Button btnTournoi;
+    @FXML private Button accueil;
+    @FXML private Button tournois;
+    @FXML private Button joueurs;
+    @FXML private Button terrains;
+    @FXML private Button arbitres;
+    @FXML private Button planning;
+
     private GenEvent genEvent;
     private Pane contenuPane;
     private boolean confirmation = false;
+
+
 
     public void init(GenEvent genEvent, Pane contenuPane){
         this.genEvent=genEvent;
@@ -68,26 +76,46 @@ public class ControleurMenuBar {
     @FXML
     private void onTournoiButtonClicked(ActionEvent event) throws IOException {
         loadContent("/fr/uga/iut2/genevent/vue/liste-tournoi.fxml", new ListeTournoiControleur());
+        setStyleButton();
+        tournois.getStyleClass().add("btn_menu_active");
     }
     @FXML
     private void onJoueurButtonClicked(ActionEvent event) throws IOException {
         loadContent("/fr/uga/iut2/genevent/vue/liste-joueurs.fxml", new ControleurListeJoueurs());
+        setStyleButton();
+        joueurs.getStyleClass().add("btn_menu_active");
     }
     @FXML
     private void onPlanningButtonClicked(ActionEvent event) throws IOException {
         loadContent("/fr/uga/iut2/genevent/vue/planning.fxml", new ControleurPlanning());
+        setStyleButton();
+        planning.getStyleClass().add("btn_menu_active");
     }
     @FXML
     private void onTerrainsButtonClicked(ActionEvent event) throws IOException {
         loadContent("/fr/uga/iut2/genevent/vue/liste-terrains.fxml", new ListeTerrainsControleur());
+        setStyleButton();
+        terrains.getStyleClass().add("btn_menu_active");
     }
     @FXML
     private void onArbitresButtonClicked(ActionEvent event) throws IOException {
         loadContent("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml", new ListeArbitresControleur());
+        setStyleButton();
+        arbitres.getStyleClass().add("btn_menu_active");
     }
 
     @FXML
     private void onAccueilButtonClicked(ActionEvent event) throws IOException {
         loadContent("/fr/uga/iut2/genevent/vue/home-final.fxml", new HomeFinalControleur());
+        setStyleButton();
+        accueil.getStyleClass().add("btn_menu_active");
+    }
+    private void setStyleButton(){
+        tournois.getStyleClass().add("btn-menu");
+        accueil.getStyleClass().add("btn-menu");
+        arbitres.getStyleClass().add("btn-menu");
+        planning.getStyleClass().add("btn-menu");
+        joueurs.getStyleClass().add("btn-menu");
+        terrains.getStyleClass().add("btn-menu");
     }
 }

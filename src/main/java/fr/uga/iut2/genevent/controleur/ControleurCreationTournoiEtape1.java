@@ -59,11 +59,6 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         }
         return null;
     }
-    @FXML
-    public void initialize(){
-        // Créer un tournoi.
-        Utils.populateTournoi(getGenEvent(), Utils.generateRandomTournoi(getGenEvent()), 15, 4 ,2);
-    }
 
     /**
      * Méthode de validation de la création du tournoi

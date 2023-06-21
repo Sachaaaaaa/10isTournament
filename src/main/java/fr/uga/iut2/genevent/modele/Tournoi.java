@@ -220,7 +220,7 @@ public class Tournoi implements Serializable {
      * Permet de supprimer un terrain du tournoi
      * @param terrain terrain
      */
-    public void supprimerTerrain(Terrain terrain) {
+    public void removeTerrain(Terrain terrain) {
         terrains.remove(terrain.getIdTerrain());
     }
     //endregion
