@@ -20,6 +20,7 @@ import java.util.HashMap;
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private Tournoi tournoi;
+
     @FXML private TextField dateTournoi;
 
     @FXML private TextField lieuTournoi;
@@ -33,8 +34,10 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         return this.tournoi;
     }
 
-
-
+    /**
+     * Fonction d'initialisation, permet de passer le contrôleur du menu latéral
+     * @param controleur controleur du menu latéral
+     */
     @Override
     public void init(ControleurMenuBar controleur) {
         super.init(controleur);
@@ -62,12 +65,16 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         Utils.populateTournoi(getGenEvent(), Utils.generateRandomTournoi(getGenEvent()), 15, 4 ,2);
     }
 
+    /**
+     * Méthode de validation de la création du tournoi
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
         //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
 
-        //this.tournoi=this.genevent.creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText(), dateTimeFormatter));
-
+        //Créer le tournoi a partir des infos entrées par l'utilisateur
         this.tournoi = getGenEvent().creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
         goToEtape2();

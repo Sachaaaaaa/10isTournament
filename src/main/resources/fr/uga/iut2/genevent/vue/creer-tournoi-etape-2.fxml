@@ -15,7 +15,7 @@
 
 <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0" stylesheets="@../css/style.css">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="813.0" stylesheets="@../css/style.css">
          <children>
             <Label stylesheets="@../css/style.css" text="fil d'ariane" />
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
@@ -32,9 +32,9 @@
                   <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="20.0" spacing="10.0" stylesheets="@../css/style.css">
                      <children>
                         <Label stylesheets="@../css/style.css" text="Etape 2/5" />
-                        <Button mnemonicParsing="false" onAction="#onButtonVoirAddJoueurs" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter des joueurs" />
-                        <Button mnemonicParsing="false" onAction="#onButtonVoirAddTerrains" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter des terrains" />
-                        <Button mnemonicParsing="false" onAction="#onButtonVoirAddArbitres" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter des arbitres" />
+                        <Button mnemonicParsing="false" onAction="#onButtonVoirAddJoueurs" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des joueurs" />
+                        <Button mnemonicParsing="false" onAction="#onButtonVoirAddTerrains" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des terrains" />
+                        <Button mnemonicParsing="false" onAction="#onButtonVoirAddArbitres" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des arbitres" />
                      </children>
                      <VBox.margin>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
@@ -51,9 +51,9 @@
                   </HBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" stylesheets="@../css/style.css">
                      <children>
-                        <GridPane alignment="CENTER" stylesheets="@../css/style.css">
+                        <GridPane alignment="CENTER" prefWidth="673.0" stylesheets="@../css/style.css">
                            <columnConstraints>
-                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="10.0" prefWidth="100.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="70.0" minWidth="70.0" prefWidth="70.0" />
                               <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="10.0" prefWidth="100.0" />
                               <ColumnConstraints hgrow="SOMETIMES" maxWidth="50.0" minWidth="10.0" prefWidth="100.0" />
                               <ColumnConstraints hgrow="SOMETIMES" maxWidth="150.0" minWidth="10.0" prefWidth="100.0" />
@@ -63,10 +63,10 @@
                               <RowConstraints maxHeight="-Infinity" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                            </rowConstraints>
                            <children>
-                              <TextField fx:id="recherchePrenom" layoutX="235.0" layoutY="12.0" promptText="luc" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
-                              <Label contentDisplay="TOP" stylesheets="@../css/style.css" text="Prénom" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                              <TextField fx:id="recherchePrenom" layoutX="235.0" layoutY="12.0" promptText="Luc" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
+                              <Label contentDisplay="TOP" prefHeight="16.0" prefWidth="118.0" stylesheets="@../css/style.css" text="Prénom" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                               <Label layoutX="60.0" layoutY="16.0" stylesheets="@../css/style.css" text="Nom" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                              <TextField layoutX="110.0" layoutY="12.0" promptText="bridou" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
+                              <TextField layoutX="110.0" layoutY="12.0" promptText="Bridou" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
                               <Button fx:id="recherchePrenomEtape2" mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Rechercher" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
                            </children>
                         </GridPane>
@@ -95,7 +95,7 @@
                               <Insets />
                            </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#pageSuivanteEtape2" styleClass="btn_etape" stylesheets="@../css/style.css" text="étape suivante" GridPane.columnIndex="2" />
+                        <Button mnemonicParsing="false" onAction="#pageSuivanteEtape2" styleClass="btn_etape" stylesheets="@../css/style.css" text="Étape suivante" GridPane.columnIndex="2" />
                      </children>
                   </GridPane>
                </children>
@@ -108,13 +108,13 @@
             </VBox>
             <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" spacing="5.0" stylesheets="@../css/style.css">
                <children>
-                  <TextField maxWidth="80.0" promptText="Prénom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
-                  <TextField layoutX="180.0" layoutY="39.0" prefWidth="80.0" promptText="nom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <TextField maxWidth="119.0" prefHeight="24.0" prefWidth="119.0" promptText="Prénom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <TextField layoutX="180.0" layoutY="39.0" prefHeight="24.0" prefWidth="117.0" promptText="Nom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
                   <RadioButton mnemonicParsing="false" stylesheets="@../css/style.css" text="homme" />
                   <RadioButton layoutX="360.0" layoutY="43.0" mnemonicParsing="false" stylesheets="@../css/style.css" text="femme" />
-                  <RadioButton layoutX="404.0" layoutY="43.0" mnemonicParsing="false" stylesheets="@../css/style.css" text="autre" />
-                  <TextField layoutX="169.0" layoutY="39.0" prefWidth="150.0" promptText="mail " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
-                  <Button mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter joueur à l'app" />
+                  <RadioButton layoutX="404.0" layoutY="43.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="67.0" stylesheets="@../css/style.css" text="autre" />
+                  <TextField layoutX="169.0" layoutY="39.0" prefWidth="150.0" promptText="Mail " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <Button mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter joueur à l'app." />
                </children>
             </HBox>
          </children>

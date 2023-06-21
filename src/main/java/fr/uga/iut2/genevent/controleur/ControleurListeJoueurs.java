@@ -15,11 +15,15 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Popup;
+import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
 import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 public class ControleurListeJoueurs extends AbstractControleur {
 
@@ -30,7 +34,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
     @FXML RadioButton rbFemme;
     @FXML RadioButton rbAutre;
 
-    private ToggleGroup toggleGroup;
+    @FXML ToggleGroup toggleGroup;
 
     @FXML TextField tfMail;
     @FXML TextField tfNomJoueur;
@@ -50,10 +54,6 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
     @FXML
     private void initialize() {
-        toggleGroup = new ToggleGroup();
-        rbHomme.setToggleGroup(toggleGroup);
-        rbFemme.setToggleGroup(toggleGroup);
-        rbAutre.setToggleGroup(toggleGroup);
         afficherJoueurs();
     }
 
@@ -71,6 +71,18 @@ public class ControleurListeJoueurs extends AbstractControleur {
             tfNomJoueur.setText("");
             tfPrenomJoueur.setText("");
             tfMail.setText("");
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Joueur ajouté");
+            alert.setHeaderText("Le joueur a bien été ajouté");
+            alert.showAndWait();
+
+        } else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erreur");
+            alert.setHeaderText("Erreur dans le formulaire");
+            alert.setContentText("Veuillez remplir correctement tous les champs");
+            alert.showAndWait();
         }
     }
 
@@ -118,7 +130,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
     }
 
     /**
-     * Permet dd'afficher les joueurs dans la liste
+     * Permet d'afficher les joueurs dans la liste
      */
     private void afficherJoueurs() {
         vbListeJoueur.getChildren().clear();
@@ -132,9 +144,14 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
             Label prenom = new Label(j.getPrenom());
             Label nom = new Label(j.getNom());
-            Label dateInscrption = new Label(j.getDateInscription().toString());
+
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy");
+            String formattedDate = j.getDateInscription().format(formatter);
+            Label dateInscription = new Label(formattedDate);
+
             Label mail = new Label(j.getMail());
             Label sexe = new Label();
+
             if (j.getSexe() == 0) {
                 sexe.setText("Homme");
             } else if (j.getSexe() == 1) {
@@ -146,7 +163,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             ligne.getColumnConstraints().add(new ColumnConstraints(100));
             ligne.addColumn(1, nom);
             ligne.getColumnConstraints().add(new ColumnConstraints(100));
-            ligne.addColumn(2, dateInscrption);
+            ligne.addColumn(2, dateInscription);
             ligne.getColumnConstraints().add(new ColumnConstraints(100));
             ligne.addColumn(3, sexe);
             ligne.getColumnConstraints().add(new ColumnConstraints(100));
@@ -173,9 +190,17 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
             Button remove = PropsUtils.createSupprimerButton();
             remove.setOnAction(event -> {
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Confirmation de suppression");
+                alert.setHeaderText("Voulez-vous vraiment supprimer ce joueur ?");
+                alert.setContentText("Cette action est irréversible");
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.get() == ButtonType.OK) {
+                    getGenEvent().supprimerJoueur(j.getIdJoueur());
+                    afficherJoueurs();
+                }
 
-                getGenEvent().supprimerJoueur(j.getIdJoueur());
-                afficherJoueurs();
+
             });
 
             ligne.addColumn(5, edit);

@@ -18,14 +18,6 @@ import java.util.Map;
 
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
-    @FXML private TextField dateTournoi;
-
-    @FXML private TextField lieuTournoi;
-
-    @FXML private TextField nomTournoi;
-
-    private Map<Node, Boolean> checkBoxStates = new HashMap<>();
-
     private ArrayList<CheckBox> checkBoxes = new ArrayList<>();
 
 
@@ -33,10 +25,16 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
     boolean validerEtape2 = false;
 
+    private ControleurCreationTournoiEtape3 controlleurSuivant;
+
     public boolean getValiderEtape2(){
         return validerEtape2;
     }
 
+
+    public void setControlleurSuivant(ControleurCreationTournoiEtape3 ctrl){
+        this.controlleurSuivant=ctrl;
+    }
 
     @FXML
     private VBox conteneurJoueurEtape2;
@@ -54,65 +52,57 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     }
 
 
+
+    /**
+     * Fonction s'executant au "chargement" de l'etape, elle récupère les joueurs contenu dans l'application et les affiche sous forme de checkbox
+     */
     @FXML
     private void initialize(){
 
-        if(checkBoxes.isEmpty()) {
+        if(checkBoxes.isEmpty()) { //si aucunes checkbox sauvegardés
+            //pour chaque joueurs dans l'appli, on créer une checkbox a son nom, on l'ajoute a l'arraylist contenant les checkbox saugardés et on l'affiche
             for (Joueur j : getGenEvent().getJoueurs()) {
                 CheckBox checkBox = new CheckBox(j.getNom());
                 checkBoxes.add(checkBox);
+                //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
                 checkBox.setOnAction(event -> {
                     if (checkBox.isSelected()) {
-                        System.out.println("La case est cochée");
-                        etape1.getTournoi().addJoueur(j);
+                        tournoi.addJoueur(j);
                     } else {
-                        System.out.println("La case est décochée");
-                        etape1.getTournoi().removeJoueur(j);
+                        tournoi.removeJoueur(j);
                     }
                 });
                 conteneurJoueurEtape2.getChildren().add(checkBox);
             }
         } else {
+            //Affiche les checkbox sauvegardés
             for (CheckBox c:checkBoxes) {
                 conteneurJoueurEtape2.getChildren().add(c);
             }
         }
-        restaurerCheckBox();
-
-        for (Node currentNode:conteneurJoueurEtape2.getChildren()) {
-            CheckBox c = (CheckBox) currentNode;
-            System.out.println(c);
-
-        }
-
     }
 
+    /**
+     * Fonction permettant le passage a l'étape suivante, elle est appelé lors de l'appuie sur le boutoin page suivante
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void pageSuivanteEtape2(ActionEvent event) throws IOException {
         etape1.goToEtape3();
         // Recuperer le controleur de la page suivante s'il existe
         // Sinon on le créé
-        sauvgarderCheckBox();
+        //sauvgarderCheckBox();
     }
 
-    public void sauvgarderCheckBox(){
-        for (Node currentNode:conteneurJoueurEtape2.getChildren()) {
-            CheckBox c = (CheckBox) currentNode;
-            checkBoxStates.put(c, c.isSelected());
-        }
-    }
 
-    public void restaurerCheckBox(){
-        for (Node currentNode:conteneurJoueurEtape2.getChildren()) {
-            CheckBox c = (CheckBox) currentNode;
-            c.setSelected(checkBoxStates.getOrDefault(c, false));
-
-        }
-    }
-
+    /**
+     * Fonction appelé lors de la validation de l'etape 2, elle valide cette etape a travers une variable booléenne
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void validerEtape2(ActionEvent event) throws IOException {
-        System.out.println("etape2");
         this.validerEtape2=true;
     }
     @FXML
