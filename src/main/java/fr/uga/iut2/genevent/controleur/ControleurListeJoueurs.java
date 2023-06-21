@@ -31,7 +31,6 @@ public class ControleurListeJoueurs extends AbstractControleur {
     @FXML Button btnArbitre;
     @FXML Button btnTerrain;
     //endregion
-
     //region Ajout joueur Composants
     @FXML Button btnAddJoueur;
 
@@ -45,10 +44,13 @@ public class ControleurListeJoueurs extends AbstractControleur {
     @FXML TextField tfNomJoueur;
     @FXML TextField tfPrenomJoueur;
     //endregion
-
+    //region Liste joueur Composants
     @FXML
     VBox vbListeJoueur;
-
+    //endregion
+    /**
+     * Initialise le controleur
+     */
     @FXML
     private void initialize() {
         afficherJoueurs();
@@ -91,7 +93,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Erreur");
             alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs");
+            alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
             alert.showAndWait();
         }
     }
