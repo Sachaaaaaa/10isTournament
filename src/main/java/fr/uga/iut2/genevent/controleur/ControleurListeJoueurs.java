@@ -139,7 +139,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
             Label prenom = new Label(j.getPrenom());
             Label nom = new Label(j.getNom());
-            Label dateInscrption = new Label(j.getDateInscription());
+            Label dateInscrption = new Label(j.getDateInscription().toString());
             Label mail = new Label(j.getMail());
             Label sexe = new Label();
             if (j.getSexe() == 0) {

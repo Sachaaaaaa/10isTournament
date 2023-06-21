@@ -18,7 +18,7 @@ public class Joueur implements Serializable {
     private String prenom;
     private int sexe;
     private String mail;
-    private String dateInscription;
+    private LocalDate dateInscription;
     private final Map<Integer, Match> matches;
     private final Map<Integer, Tournoi> tournois;
 
@@ -88,7 +88,7 @@ public class Joueur implements Serializable {
      * Retourne la date d'inscription
      * @return date
      */
-    public String getDateInscription() {
+    public LocalDate getDateInscription() {
         return dateInscription;
     }
 
@@ -157,9 +157,8 @@ public class Joueur implements Serializable {
      * Met à jour la date d'inscription
      */
     public void setDateInscription() {
-        Locale locale = new Locale("fr", "FR");
-        DateFormat dateFormat = DateFormat.getTimeInstance(DateFormat.DEFAULT, locale);
-        dateInscription = dateFormat.format(new Date());
+        //Set inscription date to current date
+        this.dateInscription = LocalDate.now();
     }
     //endregion
 
