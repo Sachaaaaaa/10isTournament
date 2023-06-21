@@ -1,19 +1,27 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Optional;
 
 public class ListeArbitresControleur extends AbstractControleur {
 
@@ -22,22 +30,45 @@ public class ListeArbitresControleur extends AbstractControleur {
 
     //region contenu
     @FXML TextField tfMail;
-    @FXML TextField tfNomArbitre;
-    @FXML TextField tfPrenomArbitre;
-    @FXML Button btnModifierArbitre;
+    @FXML TextField tfNom;
+    @FXML TextField tfPrenom;
+    @FXML Button btnAdd;
     //endregion
 
+    @FXML
+    VBox vbListeArbitres;
     // Si on est dans le cadre d'un tournoi spécifique
     private Tournoi tournoiSpecifique = null;
+
+    @FXML
+    private void initialize() {
+        afficherArbitres();
+    }
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         this.tournoiSpecifique = tournoi;
     }
 
     @FXML
-    private void addArbitre(){
-        if (!Objects.equals(tfNomArbitre.getText(), "") && !Objects.equals(tfPrenomArbitre.getText(), "") && !Objects.equals(tfMail.getText(), "")){
-            getGenEvent().creerArbitre(tfNomArbitre.getText(), tfPrenomArbitre.getText(), tfMail.getText());
+    private void btnAdd(){
+        if (correctInput()) {
+            getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
+            afficherArbitres();
+            tfNom.setText("");
+            tfPrenom.setText("");
+            tfMail.setText("");
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Arbitre ajouté");
+            alert.setHeaderText("L'arbitre a bien été ajouté");
+            alert.showAndWait();
+
+        } else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erreur");
+            alert.setHeaderText("Erreur dans le formulaire");
+            alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
+            alert.showAndWait();
         }
     }
 
@@ -55,8 +86,95 @@ public class ListeArbitresControleur extends AbstractControleur {
         stage.show();
     }
 
+    private boolean correctInput() {
+        boolean correct = true;
+        if (tfPrenom.getText().isEmpty()) {
+            tfPrenom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
+            correct = false;
+        } else {
+            tfPrenom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+        }
+
+        if (tfNom.getText().isEmpty()) {
+            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
+            correct = false;
+        } else {
+            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+        }
+
+        EmailValidator validator = EmailValidator.getInstance(false, false);
+        if (tfMail.getText().isEmpty() || !validator.isValid(tfMail.getText())) {
+            tfMail.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
+            correct = false;
+        } else {
+            tfMail.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+        }
+        return correct;
+    }
+
+    private void afficherArbitres() {
+        vbListeArbitres.getChildren().clear();
+
+
+        for (Arbitre a : getControleurMenuBar().getGenEvent().getArbitres()) {
+            GridPane ligne = new GridPane();
+            ligne.setId(String.valueOf(a.getIdArbitre()));
+
+            Label prenom = new Label(a.getPrenom());
+            Label nom = new Label(a.getNom());
+
+
+            Label mail = new Label(a.getMail());
+
+            ligne.addColumn(0, prenom);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.addColumn(1, nom);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.addColumn(2, mail);
+            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+
+            Button edit = PropsUtils.createEditButton();
+            edit.setOnAction(event -> {
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Arbitre.fxml"));
+                PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
+                fxmlLoader.setController(ctrl);
+                ctrl.init(getControleurMenuBar(), a.getIdArbitre());
+
+                Stage stage = new Stage();
+                Scene scene = null;
+                try {
+                    scene = new Scene(fxmlLoader.load());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                stage.setScene(scene);
+                stage.show();
+            });
+
+            Button remove = PropsUtils.createSupprimerButton();
+            remove.setOnAction(event -> {
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Confirmation de suppression");
+                alert.setHeaderText("Voulez-vous vraiment supprimer cet arbitre ?");
+                alert.setContentText("Cette action est irréversible");
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.get() == ButtonType.OK) {
+                    getGenEvent().supprimerJoueur(a.getIdArbitre());
+                    afficherArbitres();
+                }
+
+
+            });
+
+            ligne.addColumn(5, edit);
+            ligne.addColumn(6, remove);
 
 
 
+            ligne.getStyleClass().add("ligne");
+
+            vbListeArbitres.getChildren().add(ligne);
+        }
+    }
 
 }

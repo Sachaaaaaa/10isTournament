@@ -65,7 +65,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
      */
     @FXML
     private void BtnAddJoueur(ActionEvent event) {
-        if (CorrectInput()) {
+        if (correctInput()) {
             getGenEvent().creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
             afficherJoueurs();
             tfNomJoueur.setText("");
@@ -91,7 +91,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
      *
      * @return bool
      */
-    private boolean CorrectInput() {
+    private boolean correctInput() {
         boolean correct = true;
         if (tfPrenomJoueur.getText().isEmpty()) {
             tfPrenomJoueur.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");

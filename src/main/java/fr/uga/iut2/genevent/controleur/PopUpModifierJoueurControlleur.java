@@ -39,7 +39,6 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     @FXML
     private void initialize(){
         tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
-        tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
         tfNom.setText(getGenEvent().getJoueur(idJoueur).getNom());
         tfMail.setText(getGenEvent().getJoueur(idJoueur).getMail());
 

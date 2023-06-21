@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="150.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="150.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox fx:id="contenuPane" alignment="TOP_CENTER" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="0.0" prefWidth="150.0" styleClass="menu" stylesheets="@../css/style.css">
          <children>
@@ -16,15 +17,19 @@
             </ImageView>
             <VBox prefHeight="200.0" prefWidth="150.0" stylesheets="@../css/style.css">
                <children>
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onAccueilButtonClicked" prefHeight="50.0" styleClass="btn_menu_active" stylesheets="@../css/style.css" text="Accueil" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onPlanningButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Planning" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onTournoiButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Tournois" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onJoueurButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Joueurs" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onArbitresButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Arbitres" />
-                  <Button maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onTerrainsButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Terrains" />
+                  <Button fx:id="accueil" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onAccueilButtonClicked" prefHeight="50.0" styleClass="btn_menu_active" stylesheets="@../css/style.css" text="Accueil" />
+                  <Button fx:id="planning" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onPlanningButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Planning" />
+                  <Button fx:id="tournois" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onTournoiButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Tournois" />
+                  <Button fx:id="joueurs" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onJoueurButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Joueurs" />
+                  <Button fx:id="arbitres" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onArbitresButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Arbitres" />
+                  <Button fx:id="terrains" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" onAction="#onTerrainsButtonClicked" prefHeight="50.0" styleClass="btn-menu" stylesheets="@../css/style.css" text="Terrains" />
                </children>
             </VBox>
          </children>
       </VBox>
    </children>
+   <styleClass>
+      <String fx:value="main" />
+      <String fx:value="nav_bar" />
+   </styleClass>
 </VBox>
