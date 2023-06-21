@@ -65,7 +65,7 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
         recap.setText(recap.getText()+"\nLes terrains : "+etape1.getTournoi().getTerrains().size()+"\n");
         for (Terrain terrain: etape1.getTournoi().getTerrains()
         ) {
-            recap.setText(recap.getText()+"-"+terrain.getNom()+" : "+terrain.getNbSpectateur()+"\n");
+            recap.setText(recap.getText()+"-"+terrain.getNom()+" : "+terrain.getNbSpectateur()+" places\n");
         }
 
     }
