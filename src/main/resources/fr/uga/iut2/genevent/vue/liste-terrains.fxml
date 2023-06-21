@@ -10,7 +10,7 @@
    <children>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="804.0" stylesheets="@../css/style.css">
          <children>
-            <Label stylesheets="@../css/style.css" text="fil d'ariane" />
+            <Label stylesheets="@../css/style.css" text="Terrains" />
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
                <children>
                   <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Liste des terrains">
