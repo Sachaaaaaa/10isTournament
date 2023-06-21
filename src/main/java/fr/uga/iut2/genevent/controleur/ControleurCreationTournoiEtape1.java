@@ -9,10 +9,13 @@ import fr.uga.iut2.genevent.util.Utils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Control;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
@@ -25,10 +28,8 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     @FXML private TextField nomTournoi;
 
 
-    /**
-     * Getter du tournoi, permet la récupération du tournoi depuis d'autres controleurs
-     * @return
-     */
+    private ArrayList<AbstractControleur> controleurs = new ArrayList<>();
+
     public Tournoi getTournoi(){
         return this.tournoi;
     }
@@ -42,8 +43,27 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         super.init(controleur);
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
+
+        enrengistrerControleur(this);
     }
 
+    public void enrengistrerControleur(AbstractControleur controleur) {
+        this.controleurs.add(controleur);
+    }
+
+    public <T extends AbstractControleur> T getControleur(Class<T> tClass) {
+        for (AbstractControleur controleur : this.controleurs) {
+            if (controleur.getClass() == tClass) {
+                return (T)controleur ;
+            }
+        }
+        return null;
+    }
+    @FXML
+    public void initialize(){
+        // Créer un tournoi.
+        Utils.populateTournoi(getGenEvent(), Utils.generateRandomTournoi(getGenEvent()), 15, 4 ,2);
+    }
 
     /**
      * Méthode de validation de la création du tournoi
@@ -57,17 +77,73 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         //Créer le tournoi a partir des infos entrées par l'utilisateur
         this.tournoi = getGenEvent().creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
-        ControleurCreationTournoiEtape2 ctrl = new ControleurCreationTournoiEtape2();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
+        goToEtape2();
+    }
 
-        //Fait passer au controleur de l'étape suivante le controleur du menu latéral ainsi que ce controleur en tant que controleur precedent
-        ctrl.init(getControleurMenuBar(), this);
+    public void goToEtape2() throws IOException {
+        FXMLLoader etape2 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
 
-        fxmlLoader.setController(ctrl);
-        getControleurMenuBar().setContent(fxmlLoader.load());
+        ControleurCreationTournoiEtape2 controleur;
+        controleur = this.getControleur(ControleurCreationTournoiEtape2.class);
 
-        Utils.populateTournoi(this.getGenEvent(),this.tournoi,22,22,22);
+        if (controleur == null) {
+            // Créer un nouveau contoleur
+            controleur = new ControleurCreationTournoiEtape2();
+            controleur.init(getControleurMenuBar(), this);
+        }
+
+        etape2.setController(controleur);
+        getControleurMenuBar().setContent(etape2.load());
+    }
+
+    public void goToEtape3() throws IOException {
+        FXMLLoader etape3 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
+
+        ControleurCreationTournoiEtape3 controleur;
+        controleur = this.getControleur(ControleurCreationTournoiEtape3.class);
+
+        if (controleur == null) {
+            // Créer un nouveau contoleur
+            controleur = new ControleurCreationTournoiEtape3();
+            controleur.init(getControleurMenuBar(), this);
+        }
+
+        etape3.setController(controleur);
+        getControleurMenuBar().setContent(etape3.load());
+    }
+
+    public void goToEtape4() throws  IOException {
+        FXMLLoader etape4 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-4.fxml"));
+
+        ControleurCreationTournoiEtape4 controleur;
+        controleur = this.getControleur(ControleurCreationTournoiEtape4.class);
+
+        if (controleur == null) {
+            // Créer un nouveau contoleur
+            controleur = new ControleurCreationTournoiEtape4();
+            controleur.init(getControleurMenuBar(), this);
+        }
+
+        etape4.setController(controleur);
+        getControleurMenuBar().setContent(etape4.load());
+
     }
 
 
+    public void goToEtape5() throws IOException {
+        FXMLLoader etape5 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-5.fxml"));
+
+        ControleurCreationTournoiEtape5 controleur;
+        controleur = this.getControleur(ControleurCreationTournoiEtape5.class);
+
+        if (controleur == null) {
+            // Créer un nouveau contoleur
+            controleur = new ControleurCreationTournoiEtape5();
+            controleur.init(getControleurMenuBar(), this);
+        }
+
+        etape5.setController(controleur);
+        getControleurMenuBar().setContent(etape5.load());
+
+    }
 }

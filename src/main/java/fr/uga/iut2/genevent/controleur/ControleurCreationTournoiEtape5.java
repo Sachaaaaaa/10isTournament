@@ -10,28 +10,34 @@ import javafx.scene.control.TextArea;
 import java.io.IOException;
 
 public class ControleurCreationTournoiEtape5 extends AbstractControleur {
-
-    private Tournoi tournoi;
-
-
     @FXML private Button boutonValiderEtape5;
     @FXML private TextArea recap;
 
-    private ControleurCreationTournoiEtape4 controlleurPrecedent;
+    private ControleurCreationTournoiEtape1 etape1;
+
 
 
     @FXML
     private void validerEtape5(ActionEvent event) throws IOException {
-        if (this.controlleurPrecedent.getValiderEtape4() && this.controlleurPrecedent.getControlleurPrecedent().getValiderEtape3() && this.controlleurPrecedent.getControlleurPrecedent().getControlleurPrecedent().getValiderEtape2()){
+
+        // 4 --> Valider ?
+        // 3 --> Valider ?*
+        // 2 --> Valider ?
+
+        if (etape1.getControleur(ControleurCreationTournoiEtape4.class).getValiderEtape4() && etape1.getControleur(ControleurCreationTournoiEtape3.class).getValiderEtape3() && etape1.getControleur(ControleurCreationTournoiEtape2.class).getValiderEtape2()){
             getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/home-final.fxml",new HomeFinalControleur());
         } else {
             System.out.println("pas validay");
         }
+
     }
 
-    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape4 controlleurPrecedent){
+    public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
         super.init(controleur);
-        this.controlleurPrecedent=controlleurPrecedent;
+
+
+        this.etape1 = etape1;
+        etape1.enrengistrerControleur(this);
 
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
@@ -39,33 +45,42 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
 
     @FXML
     private void pagePrecedenteEtape5(ActionEvent event) throws IOException {
-        FXMLLoader etape4 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-4.fxml"));
-
-        etape4.setController(this.controlleurPrecedent);
-
-        getControleurMenuBar().setContent(etape4.load());
+        etape1.goToEtape4();
     }
 
     public void makeRecap(){
-        recap.setText("Recapitulatif du Tournois : \n \n"+"Nom : "+tournoi.getNom()+" \n"+ "Lieu : "+tournoi.getLieu()+" \n"+ "Date : "+tournoi.getDate()+"" +
-                "\n\nLes Joueurs : "+tournoi.getJoueurs().size()+"\n");
-        for (Joueur joueur: tournoi.getJoueurs()
+        recap.setText("Recapitulatif du Tournois : \n \n"+"Nom : "+etape1.getTournoi().getNom()+" \n"+ "Lieu : "+etape1.getTournoi().getLieu()+" \n"+ "Date : "+etape1.getTournoi().getDate()+"" +
+                "\n\nLes Joueurs : "+etape1.getTournoi().getJoueurs().size()+"\n");
+        for (Joueur joueur: etape1.getTournoi().getJoueurs()
              ) {
             recap.setText(recap.getText()+"-"+joueur.getPrenom()+" "+joueur.getNom()+"\n");
         }
 
-        recap.setText(recap.getText()+"\nLes arbitres : "+tournoi.getArbitres().size()+"\n");
-        for (Arbitre arbitre: tournoi.getArbitres()
+        recap.setText(recap.getText()+"\nLes arbitres : "+etape1.getTournoi().getArbitres().size()+"\n");
+        for (Arbitre arbitre: etape1.getTournoi().getArbitres()
         ) {
             recap.setText(recap.getText()+"-"+arbitre.getPrenom()+" "+arbitre.getNom()+"\n");
         }
 
-        recap.setText(recap.getText()+"\nLes terrains : "+tournoi.getTerrains().size()+"\n");
-        for (Terrain terrain: tournoi.getTerrains()
+        recap.setText(recap.getText()+"\nLes terrains : "+etape1.getTournoi().getTerrains().size()+"\n");
+        for (Terrain terrain: etape1.getTournoi().getTerrains()
         ) {
             recap.setText(recap.getText()+"-"+terrain.getNom()+" : "+terrain.getNbSpectateur()+"\n");
         }
 
+    }
+
+    @FXML
+    private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
+        etape1.goToEtape2();
+    }
+    @FXML
+    private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
+        etape1.goToEtape3();
+    }
+    @FXML
+    private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
+        etape1.goToEtape4();
     }
 
 }

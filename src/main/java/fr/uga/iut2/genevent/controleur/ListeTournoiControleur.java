@@ -4,12 +4,14 @@ import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 import java.io.IOException;
+import java.net.URL;
 
 
 public class ListeTournoiControleur extends AbstractControleur {
@@ -83,9 +85,28 @@ public class ListeTournoiControleur extends AbstractControleur {
                 BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
         root.setPadding(new Insets(10, 10, 10, 10));
 
+        // Ajoute de evenements sur les boutons.
+        btnVoirJoueurs.setOnAction(event -> {
+            ControleurListeJoueurs controleur = new ControleurListeJoueurs();
+            controleur.init(getControleurMenuBar(), tournoi);
+            OnButtonVoir("/fr/uga/iut2/genevent/vue/liste-joueurs.fxml", controleur);
+        });
+        btnVoirArbitres.setOnAction(event -> {
+            ListeArbitresControleur controleur = new ListeArbitresControleur();
+            controleur.init(getControleurMenuBar(), tournoi);
+            OnButtonVoir("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml", controleur);
+        });
+        btnVoirTerrains.setOnAction(event -> {
+            ListeTerrainsControleur controleur = new ListeTerrainsControleur();
+            controleur.init(getControleurMenuBar(), tournoi);
+            OnButtonVoir("/fr/uga/iut2/genevent/vue/liste-terrains.fxml", controleur);
+        });
+
 
         return root;
+
     }
+
 
     private void updateView() {
         for (Tournoi tournoi : getGenEvent().getTournois()) {
@@ -97,5 +118,18 @@ public class ListeTournoiControleur extends AbstractControleur {
     @FXML
     private void onButtonCreate(ActionEvent event) throws IOException {
         getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml", new ControleurCreationTournoiEtape1());
+    }
+
+
+    private void OnButtonVoir(String scene, AbstractControleur controleur) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(scene));
+        loader.setController(controleur);
+
+        try {
+            getControleurMenuBar().setContent(loader.load());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }
