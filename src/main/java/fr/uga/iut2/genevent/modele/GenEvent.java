@@ -16,6 +16,7 @@ public class GenEvent implements Serializable {
     private final Map<Integer, Arbitre> arbitres;
     private int idJoueur = 0;
     private int idArbitre = 0;
+    private int idTerrain = 0;
 
     public GenEvent() {
         this.terrains = new HashMap<>();
@@ -35,6 +36,9 @@ public class GenEvent implements Serializable {
     //region Getters
     public ArrayList<Terrain> getTerrains() {
         return new ArrayList<>(terrains.values());
+    }
+    public Terrain getTerrain(int idTerrain) {
+        return terrains.get(idTerrain);
     }
 
     public ArrayList<Joueur> getJoueurs() {
@@ -147,10 +151,10 @@ public class GenEvent implements Serializable {
         return joueur;
     }
 
-    public Terrain creerTerrain(String nom, int nbSpectateurs) {
-        int id = terrains.size();
-        Terrain terrain = new Terrain(id, nom, nbSpectateurs);
+    public Terrain creerTerrain(String nom, String adresse, int nbSpectateurs) {
+        Terrain terrain = new Terrain(idTerrain, nom, adresse ,nbSpectateurs);
         terrains.put(terrain.getIdTerrain(), terrain);
+        idTerrain++;
         return terrain;
     }
 
@@ -186,6 +190,9 @@ public class GenEvent implements Serializable {
      */
     public void supprimerJoueur(int idJoueur){
         this.joueurs.remove(idJoueur);
+    }
+    public void supprimetTerrain(int idTerrain){
+        this.terrains.remove(idTerrain);
     }
 
     /**

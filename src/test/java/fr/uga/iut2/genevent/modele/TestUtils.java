@@ -16,7 +16,7 @@ public class TestUtils {
         return genEvent.creerArbitre(noms.get((int)(Math.random() * noms.size())), "Prenom", "mail@mail.com"); // Pas très aléatoire pour l'instant
     }
     public static Terrain generateRandomTerrain(GenEvent genEvent) {
-        return genEvent.creerTerrain(noms.get((int)(Math.random() * noms.size())), 1500);
+        return genEvent.creerTerrain(noms.get((int)(Math.random() * noms.size())), "Adresse" , 1500);
     }
     public static Tournoi generateRandomTournoi(GenEvent genEvent) {
         return genEvent.creerTournoi("Tournoi", "Lieu", LocalDate.now());
