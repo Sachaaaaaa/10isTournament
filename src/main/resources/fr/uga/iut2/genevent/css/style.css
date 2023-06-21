@@ -40,11 +40,26 @@
 }
 .btn_valider{
     -fx-background-color: #1AAE9F;
-    -fx-text-fill: white
+    -fx-text-fill: white;
 }
+
+.btn_valider:hover{
+     -fx-background-color:white;
+     -fx-text-fill: #1AAE9F;
+     -fx-border-color: #1AAE9F;
+    -fx-border-radius: 3px;
+}
+
 .btn_annuler{
     -fx-background-color: #D3455B;
     -fx-text-fill: white;
+}
+
+.btn_annuler:hover{
+    -fx-background-color:white;
+    -fx-text-fill: #D3455B;
+    -fx-border-color: #D3455B;
+    -fx-border-radius: 3px;
 }
 .btn_etape{
     -fx-background-color: #6558F5;
@@ -111,7 +126,7 @@
 .btn_popup_valider{
     -fx-background-color:white;
     -fx-text-fill: #1AAE9F;
-    -fx-border-color: #1AAE9F
+    -fx-border-color: #1AAE9F;
 }
 
 .radiobtn_popup_sexe{
