@@ -77,6 +77,9 @@ public class ListeTerrainsControleur extends AbstractControleur {
                 }
                 stage.setScene(scene);
                 stage.show();
+                stage.setOnHiding(e -> {
+                    afficherTerrains();
+                });
             });
 
             Button remove = PropsUtils.createSupprimerButton();

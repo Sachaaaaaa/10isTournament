@@ -144,6 +144,9 @@ public class ListeArbitresControleur extends AbstractControleur {
                 }
                 stage.setScene(scene);
                 stage.show();
+                stage.setOnHiding(e -> {
+                    afficherArbitres();
+                });
             });
 
             Button remove = PropsUtils.createSupprimerButton();

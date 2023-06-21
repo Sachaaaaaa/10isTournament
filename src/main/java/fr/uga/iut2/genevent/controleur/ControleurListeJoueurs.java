@@ -191,6 +191,9 @@ public class ControleurListeJoueurs extends AbstractControleur {
                 }
                 stage.setScene(scene);
                 stage.show();
+                stage.setOnHidden(e -> {
+                    afficherJoueurs();
+                });
             });
 
             Button remove = PropsUtils.createSupprimerButton();
