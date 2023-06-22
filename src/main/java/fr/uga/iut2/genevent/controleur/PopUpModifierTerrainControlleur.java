@@ -1,6 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -54,12 +56,8 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
 
     @FXML
     private void btnValider(ActionEvent event) throws IOException {
-        if (correctInput()) {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Confirmation de changement");
-            alert.setHeaderText("Voulez-vous vraiment modifier ce terrain ?");
-            alert.setContentText("Cette action est irréversible");
-            Optional<ButtonType> result = alert.showAndWait();
+        if (Utils.correctInputTerrain(tfNom, tfLieu, tfNbPlace)) {
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce terrain ?").showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getTerrain(idTerrain).setNom(tfNom.getText());
                 getGenEvent().getTerrain(idTerrain).setAdresse(tfLieu.getText());
@@ -70,11 +68,7 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
             }
 
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs");
-            alert.showAndWait();
+            PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
     /**

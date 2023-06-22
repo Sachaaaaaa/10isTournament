@@ -2,6 +2,8 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -71,12 +73,8 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
 
     @FXML
     private void btnValider(ActionEvent event) throws IOException {
-        if (correctInput()) {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Confirmation de changement");
-            alert.setHeaderText("Voulez-vous vraiment modifier ce joueur ?");
-            alert.setContentText("Cette action est irréversible");
-            Optional<ButtonType> result = alert.showAndWait();
+        if (Utils.correctInputJoueur(toggleGroup, tfNom, tfPrenom, tfMail)) {
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce joueur ?").showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getJoueur(idJoueur).setPrenom(tfPrenom.getText());
                 getGenEvent().getJoueur(idJoueur).setNom(tfNom.getText());
@@ -99,11 +97,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
             }
 
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs");
-            alert.showAndWait();
+               PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
 
