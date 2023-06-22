@@ -92,10 +92,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
             Button remove = PropsUtils.createSupprimerButton();
             remove.setOnAction(event -> {
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Confirmation de suppression");
-                alert.setHeaderText("Voulez-vous vraiment supprimer ce terrain ?");
-                alert.setContentText("Cette action est irréversible");
+                Alert alert = PropsUtils.createSuppressionAlert();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
@@ -131,7 +128,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
             afficherTerrains();
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
-            PropsUtils.createAlertInfo("Terrain", "Le terrain a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();

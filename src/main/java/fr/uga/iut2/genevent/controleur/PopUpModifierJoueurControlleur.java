@@ -6,9 +6,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-import org.apache.commons.validator.routines.EmailValidator;
 
-import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
@@ -23,7 +21,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     @FXML private RadioButton rbFemme;
     @FXML private RadioButton rbAutre;
     //endregion
-    //region Composant bouton
+    //region Composant boutons
     @FXML private Button btnAnnuler;
     @FXML private Button btnValider;
     //endregion
@@ -33,10 +31,10 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     private int idJoueur;
 
     /**
-     * Initialise le controleur
+     * Initialise la fenêtre
      */
     @FXML
-    private void initialize(){
+    private void initialize() {
         tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
         tfNom.setText(getGenEvent().getJoueur(idJoueur).getNom());
         tfMail.setText(getGenEvent().getJoueur(idJoueur).getMail());
@@ -50,7 +48,12 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
         }
     }
 
-    public void init(ControleurMenuBar controleurMenuBar, int idJoueur){
+    /**
+     * Initialise le contrôleur
+     * @param controleurMenuBar Controleur de la barre de menu
+     * @param idJoueur Id du joueur à modifier
+     */
+    public void init(ControleurMenuBar controleurMenuBar, int idJoueur) {
         super.init(controleurMenuBar);
         this.idJoueur = idJoueur;
     }
@@ -59,7 +62,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
      * Gère le clique sur le bouton annuler
      */
     @FXML
-    private void btnAnnuler() throws IOException {
+    private void btnAnnuler() {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();
         stage.close();
     }
@@ -69,9 +72,9 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
      */
 
     @FXML
-    private void btnValider(ActionEvent event) throws IOException {
+    private void btnValider() {
         if (Utils.correctInputJoueur(toggleGroup, tfNom, tfPrenom, tfMail)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce joueur ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getJoueur(idJoueur).setPrenom(tfPrenom.getText());
                 getGenEvent().getJoueur(idJoueur).setNom(tfNom.getText());
@@ -94,38 +97,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
             }
 
         } else {
-               PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErrorForm().showAndWait();
         }
-    }
-
-    /**
-     * Vérifie si les champs pour ajouter un joueur sont correctement remplis
-     *
-     * @return bool
-     */
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfPrenom.getText().isEmpty()) {
-            tfPrenom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfPrenom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNom.getText().isEmpty()) {
-            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        EmailValidator validator = EmailValidator.getInstance(false, false);
-        if (tfMail.getText().isEmpty() || !validator.isValid(tfMail.getText())) {
-            tfMail.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfMail.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-        return correct;
     }
 }

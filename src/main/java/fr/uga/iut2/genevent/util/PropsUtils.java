@@ -33,23 +33,32 @@ public class PropsUtils {
         return btnS;
     }
 
-    public static Alert createAlertInfo(String type, String message) {
+    public static Alert createAlertInfo() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(type + " ajouté");
-        alert.setHeaderText(message);
+        alert.setTitle("Message");
+        alert.setHeaderText("Information");
+        alert.setContentText("Ajout effectué avec succès");
         return alert;
     }
     public static Alert createAlertErrorForm() {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Erreur");
+        alert.setTitle("Message");
         alert.setHeaderText("Erreur dans le formulaire");
         alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
         return alert;
     }
-    public static Alert createAlertConfirmModif(String message) {
+    public static Alert createAlertConfirmModif() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmation de changement");
-        alert.setContentText(message);
+        alert.setTitle("Message");
+        alert.setHeaderText("Confirmation de changement");
+        alert.setContentText("Voulez-vous vraiment procéder a cette modification ?");
+        return alert;
+    }
+    public static Alert createSuppressionAlert() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Message");
+        alert.setHeaderText("Confirmation de suppression");
+        alert.setContentText("Voulez-vous vraiment procéder a cette suppression ?");
         return alert;
     }
 

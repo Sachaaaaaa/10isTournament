@@ -24,11 +24,6 @@ import java.util.Optional;
 public class ControleurListeJoueurs extends AbstractControleur {
     //region Ajout joueur Composants
     @FXML Button btnAddJoueur;
-
-    @FXML RadioButton rbHomme;
-    @FXML RadioButton rbFemme;
-    @FXML RadioButton rbAutre;
-
     @FXML ToggleGroup toggleGroup;
 
     @FXML TextField tfMail;
@@ -38,47 +33,48 @@ public class ControleurListeJoueurs extends AbstractControleur {
     //region Liste joueur Composants
     @FXML
     VBox vbListeJoueur;
-
-    // Si on est dans le cadre d'un tournoi spécifique
+    //endregion
+    /**
+     * Si on est dans le cadre d'un tournoi spécifique
+     */
     private Tournoi tournoiSpecifique = null;
+
+    /**
+     * Initialise le controleur
+     * @param controleur le controleur de la barre de menu
+     * @param tournoi le tournoi spécifique
+     */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         this.tournoiSpecifique = tournoi;
     }
 
-
+    /**
+     * Initialise la fenêtre
+     */
     @FXML
     private void initialize() {
-        lancerAffichageJoueurs();
+        afficherJoueurs();
     }
 
 
 
     /**
      * Gère le clic sur le bouton addJoueur
-     * @param event
      */
     @FXML
-    private void BtnAddJoueur(ActionEvent event) {
+    private void BtnAddJoueur() {
         if (Utils.correctInputJoueur(toggleGroup, tfNomJoueur, tfPrenomJoueur, tfMail)) {
             getGenEvent().creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
             afficherJoueurs();
             Utils.wipeTextField(tfNomJoueur, tfPrenomJoueur, tfMail);
-            PropsUtils.createAlertInfo("Joueur", "Le joueur a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
 
-
-
-
-    private void lancerAffichageJoueurs() {
-        Platform.runLater(() -> {
-            afficherJoueurs();
-        });
-    }
     /**
      * Permet d'afficher les joueurs dans la liste
      */
@@ -124,6 +120,8 @@ public class ControleurListeJoueurs extends AbstractControleur {
             ligne.getColumnConstraints().add(new ColumnConstraints(80));
 
             Button edit = PropsUtils.createEditButton();
+
+            //Ajoute un listener sur le bouton edit
             edit.setOnAction(event -> {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_JOUEUR));
                 PopUpModifierJoueurControlleur ctrl = new PopUpModifierJoueurControlleur();
@@ -145,11 +143,9 @@ public class ControleurListeJoueurs extends AbstractControleur {
             });
 
             Button remove = PropsUtils.createSupprimerButton();
+            //Ajoute un listener sur le bouton remove
             remove.setOnAction(event -> {
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Confirmation de suppression");
-                alert.setHeaderText("Voulez-vous vraiment supprimer ce joueur ?");
-                alert.setContentText("Cette action est irréversible");
+                Alert alert = PropsUtils.createSuppressionAlert();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {

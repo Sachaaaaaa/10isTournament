@@ -8,24 +8,28 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
 import java.util.Optional;
 
 public class PopUpModifierArbitreControlleur extends AbstractControleur {
-
+    //region Composant modification arbitre
     @FXML private TextField tfPrenom;
     @FXML private TextField tfNom;
     @FXML private TextField tfMail;
+    //endregion
+    //region Boutons
     @FXML private Button btnAnnuler;
     @FXML private Button btnValider;
-
+    //endregion
+    /**
+     * Id de l'arbitre à modifier
+     */
     private int idArbitre;
 
 
     /**
-     * Initialise le controleur
+     * Initialise la fenêtre
      */
     @FXML
     private void initialize(){
@@ -33,10 +37,17 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
         tfNom.setText(getGenEvent().getArbitre(idArbitre).getNom());
         tfMail.setText(getGenEvent().getArbitre(idArbitre).getMail());
     }
+
+    /**
+     * Initialise le contrôleur
+     * @param controleurMenuBar Controleur de la barre de menu
+     * @param idArbitre Id de l'arbitre à modifier
+     */
     public void init(ControleurMenuBar controleurMenuBar, int idArbitre){
         super.init(controleurMenuBar);
         this.idArbitre = idArbitre;
     }
+
     /**
      * Gère le clique sur le bouton annuler
      */
@@ -45,10 +56,14 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();
         stage.close();
     }
+
+    /**
+     * Gère le clique sur le bouton valider
+     */
     @FXML
-    private void btnValider(ActionEvent event) throws IOException {
+    private void btnValider() {
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier cet arbitre ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getArbitre(idArbitre).setPrenom(tfPrenom.getText());
                 getGenEvent().getArbitre(idArbitre).setNom(tfNom.getText());
@@ -62,37 +77,4 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
-    /**
-     * Vérifie si les champs pour ajouter un arbitre sont correctement remplis
-     *
-     * @return bool
-     */
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfPrenom.getText().isEmpty()) {
-            tfPrenom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfPrenom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNom.getText().isEmpty()) {
-            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        EmailValidator validator = EmailValidator.getInstance(false, false);
-        if (tfMail.getText().isEmpty() || !validator.isValid(tfMail.getText())) {
-            tfMail.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfMail.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-        return correct;
-    }
-
-
-
 }

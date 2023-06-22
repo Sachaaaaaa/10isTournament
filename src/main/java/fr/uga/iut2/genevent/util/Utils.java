@@ -1,10 +1,7 @@
 package fr.uga.iut2.genevent.util;
 
 import fr.uga.iut2.genevent.modele.*;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Toggle;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import org.apache.commons.validator.routines.EmailValidator;
 
 import java.time.LocalDate;
@@ -143,6 +140,18 @@ public class Utils {
         }
         return correct;
     }
+    public static boolean correctDatePicker(DatePicker ...datePickers) {
+        boolean correct = true;
+        for (DatePicker datePicker : datePickers) {
+            if(datePicker.getValue() == null) {
+                datePicker.setStyle("-fx-color: red;");
+                correct = false;
+            } else {
+                datePicker.setStyle("-fx-color: gray");
+            }
+        }
+        return correct;
+    }
     /**
      * Vérifie si les champs pour ajouter un joueur sont correctement remplis
      *
@@ -150,22 +159,28 @@ public class Utils {
      */
     public static boolean correctInputJoueur(ToggleGroup toggleGroup, TextField tfNomJoueur, TextField tfPrenomJoueur, TextField tfMail) {
         boolean correct;
-        correct = Utils.correctTextField(tfNomJoueur, tfPrenomJoueur);
-        correct = Utils.correctToggleGroup(toggleGroup) && correct;
-        correct = Utils.correctTextFieldEmail(tfMail) && correct;
+        correct = correctTextField(tfNomJoueur, tfPrenomJoueur);
+        correct = correctToggleGroup(toggleGroup) && correct;
+        correct = correctTextFieldEmail(tfMail) && correct;
         return correct;
     }
 
     public static boolean correctInputArbitre(TextField tfNomArbitre, TextField tfPrenomArbitre, TextField tfMail) {
         boolean correct;
-        correct = Utils.correctTextField(tfNomArbitre, tfPrenomArbitre);
-        correct = Utils.correctTextFieldEmail(tfMail) && correct;
+        correct = correctTextField(tfNomArbitre, tfPrenomArbitre);
+        correct = correctTextFieldEmail(tfMail) && correct;
         return correct;
     }
     public static boolean correctInputTerrain(TextField tfNomTerrain, TextField tfAdresseTerrain, TextField tfNbPlaces) {
         boolean correct;
-        correct = Utils.correctTextField(tfNomTerrain, tfAdresseTerrain);
-        correct = Utils.correctTextFieldInt(tfNbPlaces) && correct;
+        correct = correctTextField(tfNomTerrain, tfAdresseTerrain);
+        correct = correctTextFieldInt(tfNbPlaces) && correct;
+        return correct;
+    }
+    public static boolean correctInputTournoi(TextField tfNomTournoi, TextField tfLieuTournoi, DatePicker dpDateTournoi) {
+        boolean correct;
+        correct = correctTextField(tfNomTournoi, tfLieuTournoi);
+        correct = correctDatePicker(dpDateTournoi) && correct;
         return correct;
     }
     public static void wipeTextField(TextField ...textFields) {

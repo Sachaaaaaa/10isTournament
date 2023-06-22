@@ -117,7 +117,7 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
             getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
             Utils.wipeTextField(tfNom, tfPrenom, tfMail);
 
-            PropsUtils.createAlertInfo("Arbitre", "L'arbitre a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
             afficherArbitres(getGenEvent().getArbitres(filtreNom.getText(), filtrePrenom.getText()));
 
         } else {

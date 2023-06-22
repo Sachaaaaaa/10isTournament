@@ -14,26 +14,36 @@ import java.util.Optional;
 
 public class PopUpModifierTerrainControlleur extends AbstractControleur {
 
-
+    //region Composant modification terrain
     @FXML private TextField tfNom;
     @FXML private TextField tfLieu;
     @FXML private TextField tfNbPlace;
+    //endregion
+    //region Boutons
     @FXML private Button btnAnnuler;
     @FXML private Button btnValider;
-
+    //endregion
+    /**
+     * Id du terrain à modifier
+     */
     private int idTerrain;
 
-    public void init(ControleurMenuBar controleurMenuBar, int idJoueur){
+    /**
+     * Initialise le contrôleur
+     * @param controleurMenuBar Controleur de la barre de menu
+     * @param idTerrain Id du joueur à modifier
+     */
+    public void init(ControleurMenuBar controleurMenuBar, int idTerrain) {
         super.init(controleurMenuBar);
-        this.idTerrain = idJoueur;
+        this.idTerrain = idTerrain;
     }
 
 
     /**
-     * Initialise le controleur
+     * Initialise la fenêtre
      */
     @FXML
-    private void initialize(){
+    private void initialize() {
         tfLieu.setText(getGenEvent().getTerrain(idTerrain).getAdresse());
         tfNom.setText(getGenEvent().getTerrain(idTerrain).getNom());
         tfNbPlace.setText(String.valueOf(getGenEvent().getTerrain(idTerrain).getNbSpectateur()));
@@ -42,18 +52,17 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
      * Gère le clique sur le bouton annuler
      */
     @FXML
-    private void btnAnnuler() throws IOException {
+    private void btnAnnuler() {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();
         stage.close();
     }
     /**
      * Gère le clique sur le bouton valider
      */
-
     @FXML
-    private void btnValider(ActionEvent event) throws IOException {
+    private void btnValider() {
         if (Utils.correctInputTerrain(tfNom, tfLieu, tfNbPlace)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce terrain ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getTerrain(idTerrain).setNom(tfNom.getText());
                 getGenEvent().getTerrain(idTerrain).setAdresse(tfLieu.getText());
@@ -66,34 +75,5 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
-    }
-    /**
-     * Vérifie si les champs pour ajouter un joueur sont correctement remplis
-     *
-     * @return bool
-     */
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfLieu.getText().isEmpty()) {
-            tfLieu.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfLieu.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNom.getText().isEmpty()) {
-            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNbPlace.getText().isEmpty() || !tfNbPlace.getText().matches("\\d+")) {
-            tfNbPlace.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNbPlace.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-        return correct;
     }
 }

@@ -51,7 +51,7 @@ public class ListeArbitresControleur extends AbstractControleur {
             afficherArbitres();
             Utils.wipeTextField(tfNom, tfPrenom, tfMail);
 
-            PropsUtils.createAlertInfo("Arbitre", "L'arbitre a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
@@ -121,10 +121,7 @@ public class ListeArbitresControleur extends AbstractControleur {
 
             Button remove = PropsUtils.createSupprimerButton();
             remove.setOnAction(event -> {
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Confirmation de suppression");
-                alert.setHeaderText("Voulez-vous vraiment supprimer cet arbitre ?");
-                alert.setContentText("Cette action est irréversible");
+                Alert alert = PropsUtils.createSuppressionAlert();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
