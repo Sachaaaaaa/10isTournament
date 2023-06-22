@@ -106,6 +106,11 @@ public class ListeTournoiControleur extends AbstractControleur {
             controleur.init(getControleurMenuBar(), tournoi);
             OnButtonVoir(CHEMIN_LISTE_TERRAINS, controleur);
         });
+        btnE.setOnAction(event -> {
+            ControleurModifierTournoiMain controleur = new ControleurModifierTournoiMain();
+            controleur.init(getControleurMenuBar(), tournoi);
+            OnButtonVoir(CHEMIN_MODIFIER_TOURNOI_MAIN, controleur);
+        });
 
 
         return root;
