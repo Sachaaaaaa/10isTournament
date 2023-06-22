@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="804.0" stylesheets="@../css/style.css">
          <children>
@@ -37,57 +30,32 @@
                <children>
                   <ScrollPane prefHeight="373.0" prefWidth="718.0" GridPane.rowIndex="1">
                      <content>
-                        <VBox fx:id="vbListeTerrains" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="0.0" prefWidth="790.0" spacing="5.0" stylesheets="@../css/liste.css" />
+                        <VBox fx:id="vbListeTerrains" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="0.0" prefWidth="780.0" spacing="5.0" stylesheets="@../css/liste.css" />
                      </content>
                   </ScrollPane>
                   <GridPane stylesheets="@../css/style.css">
                      <columnConstraints>
-                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="260.0" minWidth="-Infinity" prefWidth="36.0" />
-                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="364.0" minWidth="-Infinity" prefWidth="46.0" />
-                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="439.0" minWidth="-Infinity" prefWidth="225.0" />
-                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="314.0" minWidth="10.0" prefWidth="314.0" />
+                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="220.0" minWidth="140.0" prefWidth="36.0" />
+                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="220.0" minWidth="140.0" prefWidth="46.0" />
+                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="140.0" minWidth="120.0" prefWidth="225.0" />
+                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="140.0" minWidth="10.0" prefWidth="314.0" />
                      </columnConstraints>
                      <rowConstraints>
                         <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nom" />
-                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Lieu" GridPane.columnIndex="1" />
-                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nombre de place" GridPane.columnIndex="2" />
-                        <GridPane maxWidth="1.7976931348623157E308" prefHeight="143.0" prefWidth="793.0" stylesheets="@../css/style.css" vgap="5.0">
-                           <rowConstraints>
-                              <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
-                           </rowConstraints>
-                           <children>
-                              <GridPane stylesheets="@../css/style.css">
-                                 <columnConstraints>
-                                    <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="200.0" />
-                                    <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="200.0" />
-                                    <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
-                                    <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" maxWidth="100.0" minWidth="10.0" prefWidth="100.0" />
-                                 </columnConstraints>
-                                 <rowConstraints>
-                                    <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
-                                 </rowConstraints>
-                                 <children>
-                                    <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nom" />
-                                    <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Lieu" GridPane.columnIndex="1" />
-                                    <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nombre de place" GridPane.columnIndex="2" />
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                                 </padding>
-                              </GridPane>
-                           </children>
-                           <columnConstraints>
-                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="1.7976931348623157E308" prefWidth="630.0" />
-                           </columnConstraints>
+                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nom">
                            <padding>
-                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                           </padding>
-                        </GridPane>
+                              <Insets left="15.0" />
+                           </padding></Label>
+                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Lieu" GridPane.columnIndex="1">
+                           <padding>
+                              <Insets left="8.0" />
+                           </padding></Label>
+                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nombre de place" GridPane.columnIndex="2">
+                           <padding>
+                              <Insets left="7.0" />
+                           </padding></Label>
                      </children>
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
