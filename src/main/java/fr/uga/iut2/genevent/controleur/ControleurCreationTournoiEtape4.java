@@ -1,18 +1,11 @@
 package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Arbitre;
-import fr.uga.iut2.genevent.modele.Terrain;
-import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.event.ActionEvent;
-import javafx.event.Event;
-import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -31,13 +24,17 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
     @FXML private TextField tfMail;
     //endregion
 
-    boolean validerEtape4 = false;
+    @FXML private Button btnAjouterJoueurs;
+    @FXML private Button btnAjouterTerrains;
+    @FXML private Button btnAjouterArbitres;
+
+    boolean validerEtape = false;
 
     @FXML
     private VBox conteneurJoueurEtape4;
 
     public boolean getValiderEtape4(){
-        return this.validerEtape4;
+        return this.validerEtape;
     }
 
 
@@ -55,6 +52,7 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
     @FXML
     private void initialize(){
         afficherArbitres(getGenEvent().getArbitres());
+        etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
     @FXML
     private void OnClickRechercher(Event e) {
@@ -87,12 +85,13 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
 
     @FXML
     private void validerEtape4EtpageSuivanteEtape4(ActionEvent event) throws IOException {
-        this.validerEtape4=true;
+        this.validerEtape =true;
 
         etape1.goToEtape5();
 
-        // TODO Verifier
         etape1.getControleur(ControleurCreationTournoiEtape5.class).makeRecap();
+
+        etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
 
     @FXML

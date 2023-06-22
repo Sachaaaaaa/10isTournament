@@ -13,8 +13,6 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.apache.commons.validator.routines.EmailValidator;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
