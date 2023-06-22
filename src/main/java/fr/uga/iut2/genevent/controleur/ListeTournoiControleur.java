@@ -112,6 +112,11 @@ public class ListeTournoiControleur extends AbstractControleur {
             OnButtonVoir(CHEMIN_MODIFIER_TOURNOI_MAIN, controleur);
         });
 
+        btnArborescence.setOnAction(event -> {
+            ControleurArborescence controleur = new ControleurArborescence();
+            controleur.init(getControleurMenuBar(), tournoi);
+            OnButtonVoir(CHEMIN_LISTE_ARBORESCENCE, controleur);
+        });
 
         return root;
 
