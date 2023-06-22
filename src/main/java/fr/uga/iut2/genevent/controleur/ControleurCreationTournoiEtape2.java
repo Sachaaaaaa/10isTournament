@@ -2,15 +2,14 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -22,6 +21,12 @@ import java.util.Map;
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML private TextField filtrePrenom;
     @FXML private TextField filtreNom;
+    //region addJoueur
+    @FXML private TextField tfNom;
+    @FXML private TextField tfPrenom;
+    @FXML private TextField tfMail;
+    @FXML private ToggleGroup toggleGroup;
+    //endregion
 
     boolean validerEtape2 = false;
 
@@ -119,6 +124,22 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML
     private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
         etape1.goToEtape4();
+    }
+
+    @FXML
+    private void btnAdd(ActionEvent event) {
+        if (Utils.correctInputJoueur(toggleGroup, tfNom, tfPrenom, tfMail)) {
+            getGenEvent().creerJoueur(tfNom.getText(), tfPrenom.getText(), 0, tfMail.getText());
+            Utils.wipeTextField(tfNom, tfPrenom, tfMail);
+            Utils.wipeToggleGroup(toggleGroup);
+
+            PropsUtils.createAlertInfo("Joueur", "Le joueur a bien été ajouté").showAndWait();
+            afficherJoueurs(getGenEvent().getJoueurs(filtreNom.getText(), filtrePrenom.getText()));
+
+
+        } else {
+            PropsUtils.createAlertErrorForm().showAndWait();
+        }
     }
 
 }

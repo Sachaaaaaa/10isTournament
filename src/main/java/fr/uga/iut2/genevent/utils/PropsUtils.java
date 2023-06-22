@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.utils;
 
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
@@ -30,5 +31,19 @@ public class PropsUtils {
         supprimer.fitHeightProperty().set(20);
 
         return btnS;
+    }
+
+    public static Alert createAlertInfo(String type, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(type + " ajouté");
+        alert.setHeaderText(message);
+        return alert;
+    }
+    public static Alert createAlertErrorForm() {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText("Erreur dans le formulaire");
+        alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
+        return alert;
     }
 }

@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -45,24 +46,15 @@ public class ListeArbitresControleur extends AbstractControleur {
 
     @FXML
     private void btnAdd(){
-        if (correctInput()) {
+        if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
             getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
             afficherArbitres();
-            tfNom.setText("");
-            tfPrenom.setText("");
-            tfMail.setText("");
+            Utils.wipeTextField(tfNom, tfPrenom, tfMail);
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Arbitre ajouté");
-            alert.setHeaderText("L'arbitre a bien été ajouté");
-            alert.showAndWait();
+            PropsUtils.createAlertInfo("Arbitre", "L'arbitre a bien été ajouté").showAndWait();
 
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
-            alert.showAndWait();
+            PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
 
@@ -80,31 +72,6 @@ public class ListeArbitresControleur extends AbstractControleur {
         stage.show();
     }
 
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfPrenom.getText().isEmpty()) {
-            tfPrenom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfPrenom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNom.getText().isEmpty()) {
-            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        EmailValidator validator = EmailValidator.getInstance(false, false);
-        if (tfMail.getText().isEmpty() || !validator.isValid(tfMail.getText())) {
-            tfMail.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfMail.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-        return correct;
-    }
 
     private void afficherArbitres() {
         vbListeArbitres.getChildren().clear();

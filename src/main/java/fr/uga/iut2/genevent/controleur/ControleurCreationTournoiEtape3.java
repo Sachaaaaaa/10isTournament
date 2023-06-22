@@ -3,10 +3,13 @@ package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
@@ -17,6 +20,11 @@ import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     @FXML private TextField filtreNom;
+    //region Terrain
+    @FXML TextField tfNom;
+    @FXML TextField tfAdresse;
+    @FXML TextField tfNbPlaces;
+    //endregion
     boolean validerEtape3 = false;
 
     private ControleurCreationTournoiEtape1 etape1;
@@ -96,5 +104,17 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
         etape1.goToEtape4();
     }
+    @FXML
+    private void btnAdd(){
+        if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
+            getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
+            Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
+            PropsUtils.createAlertInfo("Terrain", "Le terrain a bien été ajouté").showAndWait();
+            afficherTerrains(getGenEvent().getTerrains(filtreNom.getText()));
+
+        } else {
+            PropsUtils.createAlertErrorForm().showAndWait();
+        }
+    }
 }

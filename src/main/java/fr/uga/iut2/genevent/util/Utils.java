@@ -1,6 +1,11 @@
 package fr.uga.iut2.genevent.util;
 
 import fr.uga.iut2.genevent.modele.*;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Toggle;
+import javafx.scene.control.ToggleGroup;
+import org.apache.commons.validator.routines.EmailValidator;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -83,4 +88,95 @@ public class Utils {
             match.setScore(scoreA, scoreB);
         }
     }
+    public static boolean correctTextField(TextField ...textFields) {
+        boolean correct = true;
+        for (TextField textField : textFields) {
+            if(textField.getText().isEmpty()) {
+                textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
+                correct = false;
+            } else {
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+            }
+        }
+        return correct;
+    }
+    public static boolean correctTextFieldEmail(TextField ...textFields) {
+        EmailValidator validator = EmailValidator.getInstance(false, false);
+        boolean correct = true;
+        for (TextField textField : textFields) {
+            if(textField.getText().isEmpty() || !validator.isValid(textField.getText())) {
+                textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
+                correct = false;
+            } else {
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+            }
+        }
+        return correct;
+    }
+    public static boolean correctToggleGroup(ToggleGroup ...toggleGroups) {
+        boolean correct = true;
+        for (ToggleGroup toggleGroup : toggleGroups) {
+            if(toggleGroup.getSelectedToggle() == null) {
+                toggleGroup.getToggles().forEach(toggle -> {
+                    RadioButton rb = (RadioButton) toggle;
+                    rb.setStyle("-fx-color: red");
+                });
+                correct = false;
+            } else {
+                toggleGroup.getToggles().forEach(toggle -> {
+                    RadioButton rb = (RadioButton) toggle;
+                    rb.setStyle("-fx-color: white");
+                });
+            }
+        }
+        return correct;
+    }
+    public static boolean correctTextFieldInt(TextField ...textFields) {
+        boolean correct = true;
+        for (TextField textField : textFields) {
+            if(textField.getText().isEmpty() || !textField.getText().matches("\\d+")) {
+                textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
+                correct = false;
+            } else {
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+            }
+        }
+        return correct;
+    }
+    /**
+     * Vérifie si les champs pour ajouter un joueur sont correctement remplis
+     *
+     * @return bool
+     */
+    public static boolean correctInputJoueur(ToggleGroup toggleGroup, TextField tfNomJoueur, TextField tfPrenomJoueur, TextField tfMail) {
+        boolean correct;
+        correct = Utils.correctTextField(tfNomJoueur, tfPrenomJoueur);
+        correct = Utils.correctToggleGroup(toggleGroup) && correct;
+        correct = Utils.correctTextFieldEmail(tfMail) && correct;
+        return correct;
+    }
+
+    public static boolean correctInputArbitre(TextField tfNomArbitre, TextField tfPrenomArbitre, TextField tfMail) {
+        boolean correct;
+        correct = Utils.correctTextField(tfNomArbitre, tfPrenomArbitre);
+        correct = Utils.correctTextFieldEmail(tfMail) && correct;
+        return correct;
+    }
+    public static boolean correctInputTerrain(TextField tfNomTerrain, TextField tfAdresseTerrain, TextField tfNbPlaces) {
+        boolean correct;
+        correct = Utils.correctTextField(tfNomTerrain, tfAdresseTerrain);
+        correct = Utils.correctTextFieldInt(tfNbPlaces) && correct;
+        return correct;
+    }
+    public static void wipeTextField(TextField ...textFields) {
+        for (TextField textField : textFields) {
+            textField.setText("");
+        }
+    }
+    public static void wipeToggleGroup(ToggleGroup ...toggleGroups) {
+        for (ToggleGroup toggleGroup : toggleGroups) {
+            toggleGroup.selectToggle(null);
+        }
+    }
 }
+

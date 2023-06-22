@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -109,48 +110,16 @@ public class ListeTerrainsControleur extends AbstractControleur {
     }
     @FXML
     private void btnAdd(){
-        if (correctInput()) {
+        if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
             getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
             afficherTerrains();
-            tfNom.setText("");
-            tfAdresse.setText("");
-            tfNbPlaces.setText("");
+            Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Terrain ajouté");
-            alert.setHeaderText("Le terrain a bien été ajouté");
-            alert.showAndWait();
+            PropsUtils.createAlertInfo("Terrain", "Le terrain a bien été ajouté").showAndWait();
 
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
-            alert.showAndWait();
+            PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfNom.getText().isEmpty()) {
-            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
 
-        if (tfAdresse.getText().isEmpty()) {
-            tfAdresse.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfAdresse.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNbPlaces.getText().isEmpty() || !tfNbPlaces.getText().matches("\\d+")) {
-            tfNbPlaces.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNbPlaces.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-        return correct;
-    }
 }
