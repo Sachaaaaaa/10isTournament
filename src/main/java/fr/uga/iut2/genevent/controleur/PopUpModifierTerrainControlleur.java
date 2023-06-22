@@ -1,19 +1,15 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
-import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 public class PopUpModifierTerrainControlleur extends AbstractControleur {

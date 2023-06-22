@@ -1,7 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Tournoi;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,7 +11,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 import java.io.IOException;
-import java.net.URL;
 
 
 public class ListeTournoiControleur extends AbstractControleur {

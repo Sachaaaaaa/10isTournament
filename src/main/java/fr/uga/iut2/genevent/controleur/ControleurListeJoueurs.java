@@ -1,27 +1,20 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.stage.Popup;
-import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
-import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
 import java.util.ArrayList;

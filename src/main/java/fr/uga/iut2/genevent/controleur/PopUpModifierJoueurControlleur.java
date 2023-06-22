@@ -1,9 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
-import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -12,7 +10,6 @@ import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
-import java.util.EventListener;
 import java.util.Optional;
 
 public class PopUpModifierJoueurControlleur extends AbstractControleur {
