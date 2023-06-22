@@ -43,7 +43,9 @@ public class ListeTerrainsControleur extends AbstractControleur {
     private void afficherTerrains() {
         vbListeTerrains.getChildren().clear();
 
-        for (Terrain t : getControleurMenuBar().getGenEvent().getTerrains()) {
+        ArrayList<Terrain> terrains = tournoiSpecifique != null ? tournoiSpecifique.getTerrains() : getGenEvent().getTerrains();
+
+        for (Terrain t : terrains) {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(t.getIdTerrain()));
 

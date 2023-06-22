@@ -1,12 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Arbitre;
-import fr.uga.iut2.genevent.modele.GenEvent;
-import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.utils.PropsUtils;
-import fr.uga.iut2.genevent.vue.IHM;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -18,9 +14,7 @@ import javafx.stage.Stage;
 import org.apache.commons.validator.routines.EmailValidator;
 
 import java.io.IOException;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Optional;
 
 public class ListeArbitresControleur extends AbstractControleur {
@@ -115,8 +109,9 @@ public class ListeArbitresControleur extends AbstractControleur {
     private void afficherArbitres() {
         vbListeArbitres.getChildren().clear();
 
+        ArrayList<Arbitre> arbitres = tournoiSpecifique != null ? tournoiSpecifique.getArbitres() : getGenEvent().getArbitres();
 
-        for (Arbitre a : getControleurMenuBar().getGenEvent().getArbitres()) {
+        for (Arbitre a : arbitres) {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(a.getIdArbitre()));
 
@@ -159,7 +154,7 @@ public class ListeArbitresControleur extends AbstractControleur {
                 alert.setContentText("Cette action est irréversible");
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
-                    getGenEvent().supprimerJoueur(a.getIdArbitre());
+                    getGenEvent().supprimerArbitre(a.getIdArbitre());
                     afficherArbitres();
                 }
 
