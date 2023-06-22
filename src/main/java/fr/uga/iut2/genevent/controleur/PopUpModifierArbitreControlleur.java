@@ -67,37 +67,4 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
-    /**
-     * Vérifie si les champs pour ajouter un arbitre sont correctement remplis
-     *
-     * @return bool
-     */
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfPrenom.getText().isEmpty()) {
-            tfPrenom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfPrenom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNom.getText().isEmpty()) {
-            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        EmailValidator validator = EmailValidator.getInstance(false, false);
-        if (tfMail.getText().isEmpty() || !validator.isValid(tfMail.getText())) {
-            tfMail.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfMail.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-        return correct;
-    }
-
-
-
 }

@@ -71,33 +71,4 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
-    /**
-     * Vérifie si les champs pour ajouter un joueur sont correctement remplis
-     *
-     * @return bool
-     */
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfLieu.getText().isEmpty()) {
-            tfLieu.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfLieu.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNom.getText().isEmpty()) {
-            tfNom.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNom.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (tfNbPlace.getText().isEmpty() || !tfNbPlace.getText().matches("\\d+")) {
-            tfNbPlace.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNbPlace.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-        return correct;
-    }
 }
