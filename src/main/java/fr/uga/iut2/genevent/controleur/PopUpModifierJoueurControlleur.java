@@ -70,7 +70,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
      */
 
     @FXML
-    private void btnValider(ActionEvent event) {
+    private void btnValider(ActionEvent event) throws IOException {
         if (correctInput()) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Confirmation de changement");
@@ -83,7 +83,6 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
 
                 if (dpDateInscription.getValue() != null) {
                     getGenEvent().getJoueur(idJoueur).setDateInscription(dpDateInscription.getValue().format(DateTimeFormatter.ofPattern("dd MMMM yyyy")));
-
                 }
 
                 if (rbHomme.isSelected()) {
@@ -93,9 +92,11 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
                 } else {
                     getGenEvent().getJoueur(idJoueur).setSexe(2);
                 }
+                getGenEvent().getJoueur(idJoueur).setMail(tfMail.getText());
 
                 Stage stage = (Stage) btnAnnuler.getScene().getWindow();
                 stage.close();
+                getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/liste-joueurs.fxml", new ControleurListeJoueurs());
             }
 
         } else {
