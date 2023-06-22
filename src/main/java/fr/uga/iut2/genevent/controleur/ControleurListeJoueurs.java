@@ -71,6 +71,9 @@ public class ControleurListeJoueurs extends AbstractControleur {
             tfNomJoueur.setText("");
             tfPrenomJoueur.setText("");
             tfMail.setText("");
+            rbHomme.setSelected(false);
+            rbFemme.setSelected(false);
+            rbAutre.setSelected(false);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Joueur ajouté");
