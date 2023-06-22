@@ -110,6 +110,7 @@ public class ControleurMenuBar {
         setStyleButton();
         accueil.getStyleClass().add("btn_menu_active");
     }
+
     private void setStyleButton(){
         tournois.getStyleClass().remove("btn_menu_active");
         tournois.getStyleClass().add("btn-menu");
