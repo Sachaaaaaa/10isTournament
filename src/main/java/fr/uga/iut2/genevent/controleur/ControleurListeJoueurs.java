@@ -9,6 +9,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -150,6 +151,8 @@ public class ControleurListeJoueurs extends AbstractControleur {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(j.getIdJoueur()));
 
+            VBox.setMargin(ligne, new Insets(10,0,0,10)); // ajout margin a gauche gridpane
+
             Label prenom = new Label(j.getPrenom());
             Label nom = new Label(j.getNom());
 
@@ -168,15 +171,16 @@ public class ControleurListeJoueurs extends AbstractControleur {
                 sexe.setText("Autre");
             }
             ligne.addColumn(0, prenom);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(140));
+            GridPane.setMargin(prenom, new Insets(0, 0, 0, 10)); // ajout margin a gauche (évite que les données soient collées au bord)
             ligne.addColumn(1, nom);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(144));
             ligne.addColumn(2, dateInscription);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(180));
             ligne.addColumn(3, sexe);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(120));
             ligne.addColumn(4, mail);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(80));
 
             Button edit = PropsUtils.createEditButton();
             edit.setOnAction(event -> {
@@ -215,6 +219,10 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
             ligne.addColumn(5, edit);
             ligne.addColumn(6, remove);
+
+            // ajout style boutons edit et remove
+            GridPane.setMargin(edit, new Insets(0, 5, 0, 0));
+            GridPane.setMargin(remove, new Insets(0, 10, 0, 0));
 
 
 
