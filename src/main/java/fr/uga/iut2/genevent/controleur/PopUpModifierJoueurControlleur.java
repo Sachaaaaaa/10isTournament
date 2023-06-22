@@ -73,7 +73,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     @FXML
     private void btnValider() {
         if (Utils.correctInputJoueur(toggleGroup, tfNom, tfPrenom, tfMail)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce joueur ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getJoueur(idJoueur).setPrenom(tfPrenom.getText());
                 getGenEvent().getJoueur(idJoueur).setNom(tfNom.getText());

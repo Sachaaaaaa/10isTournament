@@ -62,7 +62,7 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
     @FXML
     private void btnValider() {
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier cet arbitre ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getArbitre(idArbitre).setPrenom(tfPrenom.getText());
                 getGenEvent().getArbitre(idArbitre).setNom(tfNom.getText());

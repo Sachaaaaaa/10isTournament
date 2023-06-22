@@ -139,7 +139,7 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
             Utils.wipeTextField(tfNom, tfPrenom, tfMail);
             Utils.wipeToggleGroup(toggleGroup);
 
-            PropsUtils.createAlertInfo("Joueur", "Le joueur a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
             afficherJoueurs(getGenEvent().getJoueurs(filtreNom.getText(), filtrePrenom.getText()));
 
 

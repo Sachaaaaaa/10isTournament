@@ -60,7 +60,7 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
     @FXML
     private void btnValider() {
         if (Utils.correctInputTerrain(tfNom, tfLieu, tfNbPlace)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce terrain ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getTerrain(idTerrain).setNom(tfNom.getText());
                 getGenEvent().getTerrain(idTerrain).setAdresse(tfLieu.getText());
