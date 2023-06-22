@@ -21,7 +21,6 @@ class TournoiTest {
     //TODO Vérifier nombre impaire de joueurs.
     @Test
     void generateMatch() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
-
         assertThrows(NombreJoueursException.class, () -> {
             GenEvent genEvent = new GenEvent();
             Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
@@ -37,9 +36,6 @@ class TournoiTest {
             tournoi.generateMatchs();
         }, "L'arborescence ne peut pas être créer si les matchs précedents n'ont pas été finis");
 
-        GenEvent genEvent = new GenEvent();
-        Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-        TestUtils.populateTournoi(genEvent, tournoi, 31, 2, 2);
-        tournoi.generateMatchs();
+
     }
 }

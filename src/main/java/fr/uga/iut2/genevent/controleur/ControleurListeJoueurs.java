@@ -71,6 +71,9 @@ public class ControleurListeJoueurs extends AbstractControleur {
             tfNomJoueur.setText("");
             tfPrenomJoueur.setText("");
             tfMail.setText("");
+            rbHomme.setSelected(false);
+            rbFemme.setSelected(false);
+            rbAutre.setSelected(false);
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Joueur ajouté");
@@ -201,11 +204,13 @@ public class ControleurListeJoueurs extends AbstractControleur {
                 alert.setContentText("Cette action est irréversible");
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
-                    getGenEvent().supprimerJoueur(j.getIdJoueur());
+                    if (tournoiSpecifique != null) {
+                        tournoiSpecifique.removeJoueur(j.getIdJoueur());
+                    } else {
+                        getGenEvent().supprimerJoueur(j.getIdJoueur());
+                    }
                     afficherJoueurs();
                 }
-
-
             });
 
             ligne.addColumn(5, edit);

@@ -96,7 +96,11 @@ public class ListeTerrainsControleur extends AbstractControleur {
                 alert.setContentText("Cette action est irréversible");
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
-                    getGenEvent().supprimetTerrain(t.getIdTerrain());
+                    if (tournoiSpecifique != null) {
+                        tournoiSpecifique.removeTerrain(t.getIdTerrain());
+                    } else {
+                        getGenEvent().supprimetTerrain(t.getIdTerrain());
+                    }
                     afficherTerrains();
                 }
 

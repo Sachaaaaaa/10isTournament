@@ -1,8 +1,12 @@
 package fr.uga.iut2.genevent.vue;
 
+import fr.uga.iut2.genevent.modele.Arbitre;
+import fr.uga.iut2.genevent.modele.Joueur;
+import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.Set;
 
 
@@ -25,6 +29,26 @@ public abstract class IHM {
             this.email = email;
             this.nom = nom;
             this.prenom = prenom;
+        }
+    }
+
+    public static class InfosTournoi {
+        public final String nom;
+        public final String lieu;
+        public final LocalDate dateDebut;
+
+        public final HashMap<Integer, Joueur> joueurs;
+        public final HashMap<Integer, Arbitre> arbitres;
+        public final HashMap<Integer, Terrain> terrains;
+
+        public InfosTournoi(String nom, String lieu, LocalDate dateDebut) {
+            this.nom = nom;
+            this.lieu = lieu;
+            this.dateDebut = dateDebut;
+
+            joueurs = new HashMap<>();
+            arbitres = new HashMap<>();
+            terrains = new HashMap<>();
         }
     }
 

@@ -1,5 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.vue.IHM;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -14,9 +16,11 @@ public class GenEvent implements Serializable {
     private final Map<Integer, Terrain> terrains;
     private final Map<Integer, Joueur> joueurs;
     private final Map<Integer, Arbitre> arbitres;
+
     private int idJoueur = 0;
     private int idArbitre = 0;
     private int idTerrain = 0;
+    private int idTournoi = 0;
 
     public GenEvent() {
         this.terrains = new HashMap<>();
@@ -117,8 +121,15 @@ public class GenEvent implements Serializable {
 
     //region Add
     public Tournoi creerTournoi(String nom, String lieu, LocalDate date) {
-        int id = tournois.size(); // Pas super mais fonctionne pour l'instant.
+        int id = idTournoi++;
         Tournoi tournoi = new Tournoi(this, nom, lieu, id, date);
+        tournois.put(id, tournoi);
+        return tournoi;
+    }
+
+    public Tournoi creerTournoi(IHM.InfosTournoi info) {
+        int id = idTournoi++;
+        Tournoi tournoi = new Tournoi(this, info);
         tournois.put(id, tournoi);
         return tournoi;
     }

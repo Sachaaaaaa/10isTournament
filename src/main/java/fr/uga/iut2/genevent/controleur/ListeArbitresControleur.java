@@ -154,7 +154,12 @@ public class ListeArbitresControleur extends AbstractControleur {
                 alert.setContentText("Cette action est irréversible");
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
-                    getGenEvent().supprimerArbitre(a.getIdArbitre());
+                    if (tournoiSpecifique != null) {
+                        tournoiSpecifique.removeArbitre(a.getIdArbitre());
+                    } else {
+                        getGenEvent().supprimerArbitre(a.getIdArbitre());
+                    }
+
                     afficherArbitres();
                 }
 
