@@ -75,10 +75,6 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
-
-
-
-
     }
 
     public void goToEtape2() throws IOException {

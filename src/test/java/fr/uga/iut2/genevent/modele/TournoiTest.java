@@ -4,6 +4,8 @@ import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
 import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
+import fr.uga.iut2.genevent.util.StopWatch;
+import jdk.jshell.execution.Util;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,8 +40,27 @@ class TournoiTest {
 
         GenEvent genEvent = new GenEvent();
         Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-        TestUtils.populateTournoi(genEvent, tournoi, 22, 22, 22);
-        tournoi.generateMatchs();
-        System.out.println(tournoi.getMatchs().size());
+        TestUtils.populateTournoi(genEvent, tournoi, 2048, 1, 1);
+        assertEquals(2048, tournoi.getJoueurs().size(), "Le nombre de joueurs doit être égal à 128");
+
+        StopWatch stopWatch = new StopWatch();
+
+
+        int total = 0;
+        for (int i = 2048; i > 1; i/=2) {
+            stopWatch.reset();
+            stopWatch.start();
+
+            tournoi.generateMatchs();
+            System.out.println("Temps de création pour " + i + " joueurs : " + stopWatch.getTime() + "ms");
+
+            assertEquals(i/2, tournoi.getMatchs().size() - total, "Le nombre de matchs doit être égal à " + i/2);
+            TestUtils.fillEmptyMatchs(tournoi);
+
+            total = tournoi.getMatchs().size();
+        }
+
+        System.out.println(total);
+
     }
 }

@@ -235,10 +235,7 @@ public class Tournoi implements Serializable {
 
     private Match creerMatch(Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
-        boolean r = matchs.add(match);
-
-        System.out.println("Match crée: " + joueurA.getNom() + " - " + joueurB.getNom() + " " + r);
-
+        matchs.add(match);
         return match;
     }
 
