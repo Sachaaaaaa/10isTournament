@@ -17,6 +17,7 @@
                         <Font size="40.0" />
                      </font>
                   </Label>
+                  <Button fx:id="btnAncien" mnemonicParsing="false" onAction="#updateAncien" prefHeight="24.0" prefWidth="97.0" text="+ Anciens" />
                </children>
             </HBox>
             <ScrollPane maxHeight="1.7976931348623157E308" minHeight="300.0" prefHeight="374.0" prefWidth="900.0">

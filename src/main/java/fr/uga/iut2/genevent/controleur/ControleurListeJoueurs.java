@@ -80,10 +80,14 @@ public class ControleurListeJoueurs extends AbstractControleur {
             afficherJoueurs();
             Utils.wipeTextField(tfNomJoueur, tfPrenomJoueur, tfMail);
             PropsUtils.createAlertInfo().showAndWait();
+            rbAutre.setSelected(false);
+            rbFemme.setSelected(false);
+            rbHomme.setSelected(false);
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
+
     }
 
     /**
