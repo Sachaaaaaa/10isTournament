@@ -64,7 +64,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
 
         //Créer une instance d'info tournoi à l'aide des informations données
-        infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
+        infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse(dateTournoi.getText()));
 
         goToEtape2();
     }
