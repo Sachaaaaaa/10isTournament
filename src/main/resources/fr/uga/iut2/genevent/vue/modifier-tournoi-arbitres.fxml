@@ -71,12 +71,12 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button mnemonicParsing="false" onAction="#validerEtape4EtpageSuivanteEtape4" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+                        <Button mnemonicParsing="false" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" onAction="#pagePrecedenteEtape4" styleClass="btn_etape" stylesheets="@../css/style.css" text="Retour">
+                        <Button mnemonicParsing="false" styleClass="btn_etape" stylesheets="@../css/style.css" text="Retour">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>

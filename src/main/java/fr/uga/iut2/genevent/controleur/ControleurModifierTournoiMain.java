@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.Tournoi;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
@@ -8,9 +9,11 @@ import java.io.IOException;
 
 public class ControleurModifierTournoiMain extends AbstractControleur{
 
+    private Tournoi tournoiSpecifique = null;
 
-    public void init(ControleurMenuBar controleur) {
+    public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
+        tournoiSpecifique = tournoi;
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
     }

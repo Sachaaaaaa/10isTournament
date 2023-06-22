@@ -1,10 +1,15 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.Tournoi;
+
 import java.io.IOException;
 
 public class ControleurModifierTournoiArbitres extends AbstractControleur{
-    public void init(ControleurMenuBar controleur) {
+    private Tournoi tournoiSpecifique = null;
+
+    public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
+        tournoiSpecifique = tournoi;
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
     }
