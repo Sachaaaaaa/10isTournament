@@ -25,6 +25,9 @@ public class ControleurListeJoueurs extends AbstractControleur {
     //region Ajout joueur Composants
     @FXML Button btnAddJoueur;
     @FXML ToggleGroup toggleGroup;
+    @FXML RadioButton rbHomme;
+    @FXML RadioButton rbFemme;
+    @FXML RadioButton rbAutre;
 
     @FXML TextField tfMail;
     @FXML TextField tfNomJoueur;
@@ -65,7 +68,15 @@ public class ControleurListeJoueurs extends AbstractControleur {
     @FXML
     private void BtnAddJoueur() {
         if (Utils.correctInputJoueur(toggleGroup, tfNomJoueur, tfPrenomJoueur, tfMail)) {
-            getGenEvent().creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
+            int sexe = -1;
+            if (rbHomme.isSelected()) {
+                sexe = 0;
+            } else if (rbFemme.isSelected()) {
+                sexe = 1;
+            } else {
+                sexe = 2;
+            }
+            getGenEvent().creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), sexe, tfMail.getText());
             afficherJoueurs();
             Utils.wipeTextField(tfNomJoueur, tfPrenomJoueur, tfMail);
             PropsUtils.createAlertInfo().showAndWait();
