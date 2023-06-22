@@ -13,14 +13,6 @@ import java.io.IOException;
 public class HomeFinalControleur extends AbstractControleur {
 
 
-    @FXML private Button btnTournois;
-    @FXML private Button btnPlanning;
-    @FXML private Button btnJoueur;
-    @FXML private Button btnArbitre;
-    @FXML private Button btnTerrain;
-
-    @FXML private Button creerTournois;
-
     @FXML
     private VBox contenuPane;
 
@@ -29,81 +21,4 @@ public class HomeFinalControleur extends AbstractControleur {
     }
 
 
-    @FXML
-    private void BtnCreerTournois() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
-
-        ControleurCreationTournoiEtape1 ctrl = new ControleurCreationTournoiEtape1();
-        fxmlLoader.setController(ctrl);
-        ctrl.init(getControleurMenuBar());
-
-        Stage stage = (Stage) btnTournois.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    private void BtnJoueur(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-joueurs.fxml"));
-
-        ControleurListeJoueurs ctrl = new ControleurListeJoueurs();
-        fxmlLoader.setController(ctrl);
-        ctrl.init(getControleurMenuBar());
-
-        Stage stage = (Stage) btnJoueur.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    private void BtnTournois(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml"));
-
-        ControleurCreationTournoiEtape1 ctrl = new ControleurCreationTournoiEtape1();
-        fxmlLoader.setController(ctrl);
-        ctrl.init(getControleurMenuBar());
-
-        Stage stage = (Stage) btnTournois.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    private void BtnArbitre(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml"));
-
-        ListeArbitresControleur ctrl = new ListeArbitresControleur();
-        fxmlLoader.setController(ctrl);
-        ctrl.init(getControleurMenuBar());
-
-        Stage stage = (Stage) btnArbitre.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    private void BtnTerrain(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/liste-terrains.fxml"));
-
-        Stage stage = (Stage) btnTerrain.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    private void btnPlanning(ActionEvent event) throws IOException {
-        ControleurPlanning ctrl = new ControleurPlanning();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/planning.fxml"));
-        ctrl.init(getControleurMenuBar());
-        fxmlLoader.setController(ctrl);
-        Stage stage = (Stage) btnPlanning.getScene().getWindow();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
 }

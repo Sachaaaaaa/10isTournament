@@ -89,17 +89,17 @@ public class ListeTournoiControleur extends AbstractControleur {
         btnVoirJoueurs.setOnAction(event -> {
             ControleurListeJoueurs controleur = new ControleurListeJoueurs();
             controleur.init(getControleurMenuBar(), tournoi);
-            OnButtonVoir("/fr/uga/iut2/genevent/vue/liste-joueurs.fxml", controleur);
+            OnButtonVoir(CHEMIN_LISTE_JOUEURS, controleur);
         });
         btnVoirArbitres.setOnAction(event -> {
             ListeArbitresControleur controleur = new ListeArbitresControleur();
             controleur.init(getControleurMenuBar(), tournoi);
-            OnButtonVoir("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml", controleur);
+            OnButtonVoir(CHEMIN_LISTE_ARBITRES, controleur);
         });
         btnVoirTerrains.setOnAction(event -> {
             ListeTerrainsControleur controleur = new ListeTerrainsControleur();
             controleur.init(getControleurMenuBar(), tournoi);
-            OnButtonVoir("/fr/uga/iut2/genevent/vue/liste-terrains.fxml", controleur);
+            OnButtonVoir(CHEMIN_LISTE_TERRAINS, controleur);
         });
 
 
@@ -117,7 +117,7 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     @FXML
     private void onButtonCreate(ActionEvent event) throws IOException {
-        getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-1.fxml", new ControleurCreationTournoiEtape1());
+        getControleurMenuBar().loadContent(CHEMIN_CREER_TOURNOI_ETAPE_1, new ControleurCreationTournoiEtape1());
     }
 
 

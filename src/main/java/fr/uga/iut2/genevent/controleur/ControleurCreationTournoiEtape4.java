@@ -1,5 +1,15 @@
 package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Arbitre;
+import fr.uga.iut2.genevent.modele.Terrain;
+import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
+import javafx.event.ActionEvent;
+import javafx.event.Event;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
@@ -14,6 +24,12 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
 
     @FXML private TextField filtrePrenom;
     @FXML private TextField filtreNom;
+
+    //region Arbitre
+    @FXML private TextField tfNom;
+    @FXML private TextField tfPrenom;
+    @FXML private TextField tfMail;
+    //endregion
 
     boolean validerEtape4 = false;
 
@@ -95,5 +111,18 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
     @FXML
     private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
         etape1.goToEtape4();
+    }
+    @FXML
+    private void btnAdd(){
+        if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
+            getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
+            Utils.wipeTextField(tfNom, tfPrenom, tfMail);
+
+            PropsUtils.createAlertInfo("Arbitre", "L'arbitre a bien été ajouté").showAndWait();
+            afficherArbitres(getGenEvent().getArbitres(filtreNom.getText(), filtrePrenom.getText()));
+
+        } else {
+            PropsUtils.createAlertErrorForm().showAndWait();
+        }
     }
 }

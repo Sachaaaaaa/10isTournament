@@ -29,7 +29,7 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
             // Créer le tournoi.
             getGenEvent().creerTournoi(etape1.getInfoTournoi());
 
-            getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/home-final.fxml",new HomeFinalControleur());
+            getControleurMenuBar().loadContent(CHEMIN_HOME_FINAL,new HomeFinalControleur());
         } else {
             System.out.println("pas validay");
             Alert alert = new Alert(Alert.AlertType.WARNING);

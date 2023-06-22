@@ -3,6 +3,7 @@ package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -66,72 +67,19 @@ public class ControleurListeJoueurs extends AbstractControleur {
      */
     @FXML
     private void BtnAddJoueur(ActionEvent event) {
-        if (correctInput()) {
+        if (Utils.correctInputJoueur(toggleGroup, tfNomJoueur, tfPrenomJoueur, tfMail)) {
             getGenEvent().creerJoueur(tfNomJoueur.getText(), tfPrenomJoueur.getText(), 0, tfMail.getText());
             afficherJoueurs();
-            tfNomJoueur.setText("");
-            tfPrenomJoueur.setText("");
-            tfMail.setText("");
-            rbHomme.setSelected(false);
-            rbFemme.setSelected(false);
-            rbAutre.setSelected(false);
-
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Joueur ajouté");
-            alert.setHeaderText("Le joueur a bien été ajouté");
-            alert.showAndWait();
+            Utils.wipeTextField(tfNomJoueur, tfPrenomJoueur, tfMail);
+            PropsUtils.createAlertInfo("Joueur", "Le joueur a bien été ajouté").showAndWait();
 
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
-            alert.showAndWait();
+            PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
 
-    /**
-     * Vérifie si les champs pour ajouter un joueur sont correctement remplis
-     *
-     * @return bool
-     */
-    private boolean correctInput() {
-        boolean correct = true;
-        if (tfPrenomJoueur.getText().isEmpty()) {
-            tfPrenomJoueur.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfPrenomJoueur.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
 
-        if (tfNomJoueur.getText().isEmpty()) {
-            tfNomJoueur.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfNomJoueur.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
 
-        EmailValidator validator = EmailValidator.getInstance(false, false);
-        if (tfMail.getText().isEmpty() || !validator.isValid(tfMail.getText())) {
-            tfMail.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
-            correct = false;
-        } else {
-            tfMail.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
-        }
-
-        if (toggleGroup.getSelectedToggle() == null) {
-            correct = false;
-            rbHomme.setStyle("-fx-color: red");
-            rbFemme.setStyle("-fx-color: red");
-            rbAutre.setStyle("-fx-color: red");
-        } else {
-            rbHomme.setStyle("-fx-color: white");
-            rbFemme.setStyle("-fx-color: white");
-            rbAutre.setStyle("-fx-color: white");
-        }
-
-        return correct;
-    }
 
     private void lancerAffichageJoueurs() {
         Platform.runLater(() -> {
@@ -184,7 +132,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
             Button edit = PropsUtils.createEditButton();
             edit.setOnAction(event -> {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Joueur.fxml"));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_JOUEUR));
                 PopUpModifierJoueurControlleur ctrl = new PopUpModifierJoueurControlleur();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), j.getIdJoueur());
@@ -198,6 +146,9 @@ public class ControleurListeJoueurs extends AbstractControleur {
                 }
                 stage.setScene(scene);
                 stage.show();
+                stage.setOnHidden(e -> {
+                    afficherJoueurs();
+                });
             });
 
             Button remove = PropsUtils.createSupprimerButton();
