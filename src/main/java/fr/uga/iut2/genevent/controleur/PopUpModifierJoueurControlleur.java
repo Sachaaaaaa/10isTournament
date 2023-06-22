@@ -1,18 +1,12 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
-import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-import org.apache.commons.validator.routines.EmailValidator;
 
-import java.io.IOException;
 import java.time.format.DateTimeFormatter;
-import java.util.EventListener;
 import java.util.Optional;
 
 public class PopUpModifierJoueurControlleur extends AbstractControleur {
@@ -26,7 +20,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     @FXML private RadioButton rbFemme;
     @FXML private RadioButton rbAutre;
     //endregion
-    //region Composant bouton
+    //region Composant boutons
     @FXML private Button btnAnnuler;
     @FXML private Button btnValider;
     //endregion
@@ -36,10 +30,10 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
     private int idJoueur;
 
     /**
-     * Initialise le controleur
+     * Initialise la fenêtre
      */
     @FXML
-    private void initialize(){
+    private void initialize() {
         tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
         tfNom.setText(getGenEvent().getJoueur(idJoueur).getNom());
         tfMail.setText(getGenEvent().getJoueur(idJoueur).getMail());
@@ -53,7 +47,12 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
         }
     }
 
-    public void init(ControleurMenuBar controleurMenuBar, int idJoueur){
+    /**
+     * Initialise le contrôleur
+     * @param controleurMenuBar Controleur de la barre de menu
+     * @param idJoueur Id du joueur à modifier
+     */
+    public void init(ControleurMenuBar controleurMenuBar, int idJoueur) {
         super.init(controleurMenuBar);
         this.idJoueur = idJoueur;
     }
@@ -62,7 +61,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
      * Gère le clique sur le bouton annuler
      */
     @FXML
-    private void btnAnnuler() throws IOException {
+    private void btnAnnuler() {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();
         stage.close();
     }
@@ -72,7 +71,7 @@ public class PopUpModifierJoueurControlleur extends AbstractControleur {
      */
 
     @FXML
-    private void btnValider(ActionEvent event) throws IOException {
+    private void btnValider() {
         if (Utils.correctInputJoueur(toggleGroup, tfNom, tfPrenom, tfMail)) {
             Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce joueur ?").showAndWait();
             if (result.get() == ButtonType.OK) {
