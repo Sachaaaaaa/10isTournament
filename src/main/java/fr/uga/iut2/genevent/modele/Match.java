@@ -2,6 +2,8 @@ package fr.uga.iut2.genevent.modele;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Objects;
 
 public class Match implements Comparable<Match>, Serializable {
     private static final long serialVersionUID = 1L;
@@ -226,5 +228,13 @@ public class Match implements Comparable<Match>, Serializable {
     @Override
     public int compareTo(Match o) {
         return this.date.compareTo(o.date);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Match match = (Match) o;
+        return idMatch == match.idMatch && Objects.equals(joueurA, match.joueurA) && Objects.equals(joueurB, match.joueurB) && Arrays.equals(score, match.score) && etape == match.etape && Objects.equals(date, match.date) && Objects.equals(arbitre, match.arbitre) && Objects.equals(terrain, match.terrain) && Objects.equals(tournoi, match.tournoi);
     }
 }

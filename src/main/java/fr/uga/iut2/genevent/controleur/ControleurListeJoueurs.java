@@ -205,7 +205,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
-                        tournoiSpecifique.removeJoueur(j);
+                        tournoiSpecifique.removeJoueur(j.getIdJoueur());
                     } else {
                         getGenEvent().supprimerJoueur(j.getIdJoueur());
                     }
