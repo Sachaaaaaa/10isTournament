@@ -59,7 +59,7 @@
                         <Label stylesheets="@../css/style.css" text="Date:" GridPane.rowIndex="2" />
                         <TextField fx:id="nomTournoi" promptText="Nom du tournoi" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
                         <TextField fx:id="lieuTournoi" promptText="Grenoble" styleClass="tf_a_remplir" stylesheets="@../css/style.css" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <DatePicker fx:id="dateTournoi" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                     </children>
                 </GridPane>
                 <GridPane stylesheets="@../css/style.css">
