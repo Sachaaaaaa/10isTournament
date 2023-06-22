@@ -108,13 +108,16 @@
             </VBox>
             <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" minHeight="-Infinity" prefHeight="50.0" spacing="5.0" stylesheets="@../css/style.css">
                <children>
-                  <TextField maxWidth="119.0" prefHeight="24.0" prefWidth="119.0" promptText="Prénom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
-                  <TextField layoutX="180.0" layoutY="39.0" prefHeight="24.0" prefWidth="117.0" promptText="Nom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
-                  <RadioButton mnemonicParsing="false" stylesheets="@../css/style.css" text="homme" />
-                  <RadioButton layoutX="360.0" layoutY="43.0" mnemonicParsing="false" stylesheets="@../css/style.css" text="femme" />
-                  <RadioButton layoutX="404.0" layoutY="43.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="67.0" stylesheets="@../css/style.css" text="autre" />
-                  <TextField layoutX="169.0" layoutY="39.0" prefWidth="150.0" promptText="Mail " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
-                  <Button mnemonicParsing="false" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter joueur à l'app." />
+                  <TextField fx:id="tfPrenom" maxWidth="119.0" prefHeight="24.0" prefWidth="119.0" promptText="Prénom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <TextField fx:id="tfNom" layoutX="180.0" layoutY="39.0" prefHeight="24.0" prefWidth="117.0" promptText="Nom joueur" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <RadioButton fx:id="rbHomme" mnemonicParsing="false" stylesheets="@../css/style.css" text="homme">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="toggleGroup" />
+                     </toggleGroup></RadioButton>
+                  <RadioButton fx:id="rbFemme" layoutX="360.0" layoutY="43.0" mnemonicParsing="false" stylesheets="@../css/style.css" text="femme" toggleGroup="$toggleGroup" />
+                  <RadioButton fx:id="rbAutre" layoutX="404.0" layoutY="43.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="67.0" stylesheets="@../css/style.css" text="autre" toggleGroup="$toggleGroup" />
+                  <TextField fx:id="tfMail" layoutX="169.0" layoutY="39.0" prefWidth="150.0" promptText="Mail " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter joueur à l'app." />
                </children>
             </HBox>
          </children>

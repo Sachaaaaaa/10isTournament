@@ -49,7 +49,7 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
         stage.close();
     }
     @FXML
-    private void btnValider(ActionEvent event) {
+    private void btnValider(ActionEvent event) throws IOException {
         if (correctInput()) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Confirmation de changement");
@@ -59,7 +59,7 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getArbitre(idArbitre).setPrenom(tfPrenom.getText());
                 getGenEvent().getArbitre(idArbitre).setNom(tfNom.getText());
-
+                getGenEvent().getArbitre(idArbitre).setMail(tfMail.getText());
 
                 Stage stage = (Stage) btnAnnuler.getScene().getWindow();
                 stage.close();

@@ -53,7 +53,7 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
      */
 
     @FXML
-    private void btnValider(ActionEvent event) {
+    private void btnValider(ActionEvent event) throws IOException {
         if (correctInput()) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Confirmation de changement");
