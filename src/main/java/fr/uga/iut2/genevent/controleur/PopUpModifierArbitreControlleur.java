@@ -1,7 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -62,7 +63,7 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
     @FXML
     private void btnValider() {
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier cet arbitre ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getArbitre(idArbitre).setPrenom(tfPrenom.getText());
                 getGenEvent().getArbitre(idArbitre).setNom(tfNom.getText());

@@ -1,13 +1,15 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class PopUpModifierTerrainControlleur extends AbstractControleur {
@@ -60,7 +62,7 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
     @FXML
     private void btnValider() {
         if (Utils.correctInputTerrain(tfNom, tfLieu, tfNbPlace)) {
-            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier ce terrain ?").showAndWait();
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif().showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getTerrain(idTerrain).setNom(tfNom.getText());
                 getGenEvent().getTerrain(idTerrain).setAdresse(tfLieu.getText());

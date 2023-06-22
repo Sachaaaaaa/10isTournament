@@ -3,7 +3,7 @@ package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -92,10 +92,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
             Button remove = PropsUtils.createSupprimerButton();
             remove.setOnAction(event -> {
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Confirmation de suppression");
-                alert.setHeaderText("Voulez-vous vraiment supprimer ce terrain ?");
-                alert.setContentText("Cette action est irréversible");
+                Alert alert = PropsUtils.createSuppressionAlert();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
@@ -131,7 +128,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
             afficherTerrains();
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
-            PropsUtils.createAlertInfo("Terrain", "Le terrain a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
