@@ -27,6 +27,10 @@ public abstract class AbstractControleur {
     public static final String CHEMIN_POPUP_ARBITRE = "/fr/uga/iut2/genevent/vue/Pop-up_modifier_Arbitre.fxml";
     public static final String CHEMIN_POPUP_JOUEUR = "/fr/uga/iut2/genevent/vue/Pop-up_modifier_Joueur.fxml";
     public static final String CHEMIN_POPUP_TERRAIN = "/fr/uga/iut2/genevent/vue/Pop-up_modifier_Terrain.fxml";
+    public static final String CHEMIN_MODIFIER_TOURNOI_MAIN = "/fr/uga/iut2/genevent/vue/modifier-tournoi-main.fxml";
+    public static final String CHEMIN_MODIFIER_TOURNOI_JOUEURS = "/fr/uga/iut2/genevent/vue/modifier-tournoi-joueurs.fxml";
+    public static final String CHEMIN_MODIFIER_TOURNOI_ARBITRES = "/fr/uga/iut2/genevent/vue/modifier-tournoi-arbitres.fxml";
+    public static final String CHEMIN_MODIFIER_TOURNOI_TERRAINS = "/fr/uga/iut2/genevent/vue/modifier-tournoi-terrains.fxml";
 
 
     private ControleurMenuBar controleurMenuBar;

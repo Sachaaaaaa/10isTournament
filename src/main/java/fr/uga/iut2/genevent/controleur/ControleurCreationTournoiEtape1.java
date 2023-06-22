@@ -37,7 +37,6 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         super.init(controleur);
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
-
         enrengistrerControleur(this);
     }
 
