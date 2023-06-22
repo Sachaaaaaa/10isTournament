@@ -19,6 +19,7 @@ public abstract class AbstractControleur {
     public static final String CHEMIN_CREER_TOURNOI_ETAPE_4 = "/fr/uga/iut2/genevent/vue/creer-tournoi-etape-4.fxml";
     public static final String CHEMIN_CREER_TOURNOI_ETAPE_5 = "/fr/uga/iut2/genevent/vue/creer-tournoi-etape-5.fxml";
     public static final String CHEMIN_LISTE_ARBITRES = "/fr/uga/iut2/genevent/vue/liste-arbitres.fxml";
+    public static final String CHEMIN_LISTE_ARBORESCENCE = "/fr/uga/iut2/genevent/vue/arborescence.fxml";
     public static final String CHEMIN_LISTE_JOUEURS = "/fr/uga/iut2/genevent/vue/liste-joueurs.fxml";
     public static final String CHEMIN_LISTE_TERRAINS = "/fr/uga/iut2/genevent/vue/liste-terrains.fxml";
     public static final String CHEMIN_LISTE_TOURNOI = "/fr/uga/iut2/genevent/vue/liste-tournoi.fxml";
