@@ -112,6 +112,7 @@ public class JavaFXGUI extends IHM {
 
         Scene mainScene = new Scene(root);
         primaryStage.setTitle("10IS TOURNAMENT MAKER");
+        primaryStage.setResizable(false);
         primaryStage.setScene(mainScene);
         primaryStage.show();
     }

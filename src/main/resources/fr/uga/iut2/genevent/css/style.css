@@ -94,6 +94,13 @@
     -fx-border-radius: 3px;
 }
 
+.btn_fonctionnel_valide {
+    -fx-background-color: #40cb29;
+    -fx-border-color:#40cb29;
+    -fx-text-fill: white;
+    -fx-border-radius: 3px;
+}
+
 
 .btn_fonctionnel:hover{
     -fx-background-color: white;
