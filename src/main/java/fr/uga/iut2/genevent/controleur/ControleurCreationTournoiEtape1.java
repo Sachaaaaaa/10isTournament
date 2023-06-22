@@ -8,11 +8,13 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
@@ -56,6 +58,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         }
         return null;
     }
+
 
     /**
      * Méthode de validation de la création du tournoi
@@ -142,6 +145,22 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
         etape5.setController(controleur);
         getControleurMenuBar().setContent(etape5.load());
+    }
 
+    public void setButtonValidation(Button btnAjouterJoueurs, Button btnAjouterTerrain, Button btnAjouterArbitre) {
+        // Vérifier les validations.
+        ControleurCreationTournoiEtape2 ajouterJoueur = getControleur(ControleurCreationTournoiEtape2.class);
+        ControleurCreationTournoiEtape3 ajouterTerrains = getControleur(ControleurCreationTournoiEtape3.class);
+        ControleurCreationTournoiEtape4 ajouterArbitres = getControleur(ControleurCreationTournoiEtape4.class);
+
+        if (ajouterJoueur != null && ajouterJoueur.validerEtape) {
+            btnAjouterJoueurs.getStyleClass().add("btn_fonctionnel_valide");
+        }
+        if (ajouterTerrains != null && ajouterTerrains.validerEtape) {
+            btnAjouterTerrain.getStyleClass().add("btn_fonctionnel_valide");
+        }
+        if (ajouterArbitres != null && ajouterArbitres.validerEtape) {
+            btnAjouterArbitre.getStyleClass().add("btn_fonctionnel_valide");
+        }
     }
 }

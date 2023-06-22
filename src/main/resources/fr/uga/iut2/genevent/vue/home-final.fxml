@@ -12,7 +12,7 @@
             <Label stylesheets="@../css/style.css" text="Accueil" />
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
                <children>
-                  <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Infos">
+                  <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="60.0" styleClass="title" stylesheets="@../css/style.css" text="Infos">
                      <font>
                         <Font size="40.0" />
                      </font>
@@ -44,46 +44,6 @@
                      </padding>
                   </GridPane>
                   <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
-                     <children>
-                        <GridPane styleClass="gridPn_tournoi" stylesheets="@../css/style.css">
-                           <columnConstraints>
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="50.0" />
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                           </columnConstraints>
-                           <rowConstraints>
-                              <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
-                           </rowConstraints>
-                           <children>
-                              <Label text="05/10/2030" />
-                              <Label text="tournoi1" GridPane.columnIndex="1" />
-                              <Label text="5" GridPane.columnIndex="2" />
-                              <Label text="18" GridPane.columnIndex="3" />
-                              <Label text="3" GridPane.columnIndex="4" />
-                           </children>
-                        </GridPane>
-                        <GridPane styleClass="gridPn_tournoi" stylesheets="@../css/style.css">
-                          <columnConstraints>
-                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="50.0" prefWidth="50.0" />
-                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                              <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                          </columnConstraints>
-                          <rowConstraints>
-                            <RowConstraints minHeight="20.0" prefHeight="20.0" valignment="CENTER" vgrow="SOMETIMES" />
-                          </rowConstraints>
-                           <children>
-                              <Label text="06/55/2063" />
-                              <Label text="test2" GridPane.columnIndex="1" />
-                              <Label text="50" GridPane.columnIndex="2" />
-                              <Label text="1" GridPane.columnIndex="3" />
-                              <Label layoutX="417.0" layoutY="21.0" text="6" GridPane.columnIndex="4" />
-                           </children>
-                        </GridPane>
-                     </children>
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>

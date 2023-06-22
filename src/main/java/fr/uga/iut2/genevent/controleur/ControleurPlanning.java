@@ -47,7 +47,7 @@ public class ControleurPlanning extends AbstractControleur {
             boxPlanning.getChildren().add(new HBox());
             HBox currentBoxa = (HBox) boxPlanning.getChildren().get(i);
             currentBoxa.setPrefHeight(40);
-            Label text = new Label("Terrain "+String.valueOf(t.getIdTerrain()));
+            Label text = new Label(t.getNom());
             text.setFont(Font.font("Arial", 14));
             text.setPadding(new Insets(13, 0, 13, 0));
             text.setMinWidth(100);

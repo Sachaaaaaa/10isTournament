@@ -6,6 +6,7 @@ import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.ColumnConstraints;
@@ -82,6 +83,8 @@ public class ListeArbitresControleur extends AbstractControleur {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(a.getIdArbitre()));
 
+            VBox.setMargin(ligne, new Insets(10,0,0,10)); // ajout margin a gauche gridpane
+
             Label prenom = new Label(a.getPrenom());
             Label nom = new Label(a.getNom());
 
@@ -89,11 +92,12 @@ public class ListeArbitresControleur extends AbstractControleur {
             Label mail = new Label(a.getMail());
 
             ligne.addColumn(0, prenom);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            GridPane.setMargin(prenom, new Insets(0, 0, 0, 10)); // ajout margin a gauche (évite que les données soient collées au bord)
+            ligne.getColumnConstraints().add(new ColumnConstraints(200));
             ligne.addColumn(1, nom);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(200));
             ligne.addColumn(2, mail);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(150));
 
             Button edit = PropsUtils.createEditButton();
             edit.setOnAction(event -> {
@@ -139,7 +143,9 @@ public class ListeArbitresControleur extends AbstractControleur {
             ligne.addColumn(5, edit);
             ligne.addColumn(6, remove);
 
-
+            // ajout style boutons edit et remove
+            GridPane.setMargin(edit, new Insets(0, 5, 0, 0));
+            GridPane.setMargin(remove, new Insets(0, 10, 0, 0));
 
             ligne.getStyleClass().add("ligne");
 

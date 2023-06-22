@@ -1,18 +1,12 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Terrain;
-import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.event.ActionEvent;
-import javafx.event.Event;
-import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -27,19 +21,24 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     @FXML TextField tfAdresse;
     @FXML TextField tfNbPlaces;
     //endregion
-    boolean validerEtape3 = false;
+
+    @FXML private Button btnAjouterJoueurs;
+    @FXML private Button btnAjouterTerrains;
+    @FXML private Button btnAjouterArbitres;
+    boolean validerEtape = false;
 
     private ControleurCreationTournoiEtape1 etape1;
 
-    public boolean getValiderEtape3(){
-        return validerEtape3;
+    public boolean getValiderEtape(){
+        return validerEtape;
     }
 
 
     @FXML
     private void validerEtape3(ActionEvent event) throws IOException {
-        this.validerEtape3=true;
-        System.out.println("etape3");
+        this.validerEtape =true;
+
+        etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
 
     public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
@@ -61,6 +60,8 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     @FXML
     private void initialize(){
         afficherTerrains(getGenEvent().getTerrains());
+
+        etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
     @FXML
     private void OnClickRechercher(Event e) {
