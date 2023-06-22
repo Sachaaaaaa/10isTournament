@@ -4,6 +4,7 @@ import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
 import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
+import fr.uga.iut2.genevent.vue.IHM;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -47,6 +48,22 @@ public class Tournoi implements Serializable {
         setLieu(lieu);
         setIdTournoi(idTournoi);
         setDate(date);
+    }
+
+    public Tournoi(GenEvent event, IHM.InfosTournoi info) {
+        this(event, info.nom, info.lieu, 0, info.dateDebut);
+
+        for (Joueur joueur : info.joueurs.values()) {
+            this.joueurs.put(joueur.getIdJoueur(), joueur);
+        }
+
+        for (Arbitre arbitre : info.arbitres.values()) {
+            this.arbitres.put(arbitre.getIdArbitre(), arbitre);
+        }
+
+        for (Terrain terrain : info.terrains.values()) {
+            this.terrains.put(terrain.getIdTerrain(), terrain);
+        }
     }
 
     //region Tournoi
