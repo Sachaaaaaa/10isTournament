@@ -36,6 +36,10 @@ class TournoiTest {
             tournoi.generateMatchs();
         }, "L'arborescence ne peut pas être créer si les matchs précedents n'ont pas été finis");
 
-
+        GenEvent genEvent = new GenEvent();
+        Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
+        TestUtils.populateTournoi(genEvent, tournoi, 22, 22, 22);
+        tournoi.generateMatchs();
+        System.out.println(tournoi.getMatchs().size());
     }
 }

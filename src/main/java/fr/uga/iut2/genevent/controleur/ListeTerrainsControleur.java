@@ -63,7 +63,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
             Button edit = PropsUtils.createEditButton();
             edit.setOnAction(event -> {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Terrain.fxml"));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_TERRAIN));
                 PopUpModifierTerrainControlleur ctrl = new PopUpModifierTerrainControlleur();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), t.getIdTerrain());

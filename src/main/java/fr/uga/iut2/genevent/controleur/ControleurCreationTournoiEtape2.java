@@ -14,6 +14,7 @@ import java.util.ArrayList;
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML private TextField filtrePrenom;
     @FXML private TextField filtreNom;
+    @FXML private VBox cadre;
 
     boolean validerEtape2 = false;
 
@@ -100,6 +101,9 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML
     private void validerEtape2(ActionEvent event) throws IOException {
         this.validerEtape2=true;
+
+        // Change le cadre en vert.
+        cadre.setStyle("-fx-background-color: #00ff00;");
     }
     @FXML
     private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{

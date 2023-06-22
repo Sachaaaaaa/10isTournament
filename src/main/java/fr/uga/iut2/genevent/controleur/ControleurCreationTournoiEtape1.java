@@ -70,7 +70,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     }
 
     public void goToEtape2() throws IOException {
-        FXMLLoader etape2 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-2.fxml"));
+        FXMLLoader etape2 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_2));
 
         ControleurCreationTournoiEtape2 controleur;
         controleur = this.getControleur(ControleurCreationTournoiEtape2.class);
@@ -86,7 +86,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     }
 
     public void goToEtape3() throws IOException {
-        FXMLLoader etape3 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-3.fxml"));
+        FXMLLoader etape3 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_3));
 
         ControleurCreationTournoiEtape3 controleur;
         controleur = this.getControleur(ControleurCreationTournoiEtape3.class);
@@ -102,7 +102,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     }
 
     public void goToEtape4() throws  IOException {
-        FXMLLoader etape4 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-4.fxml"));
+        FXMLLoader etape4 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_4));
 
         ControleurCreationTournoiEtape4 controleur;
         controleur = this.getControleur(ControleurCreationTournoiEtape4.class);
@@ -120,7 +120,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
 
     public void goToEtape5() throws IOException {
-        FXMLLoader etape5 = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/creer-tournoi-etape-5.fxml"));
+        FXMLLoader etape5 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_5));
 
         ControleurCreationTournoiEtape5 controleur;
         controleur = this.getControleur(ControleurCreationTournoiEtape5.class);
