@@ -1,10 +1,13 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
@@ -15,7 +18,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private IHM.InfosTournoi infosTournoi;
 
-    @FXML private TextField dateTournoi;
+    @FXML private DatePicker dateTournoi;
 
     @FXML private TextField lieuTournoi;
 
@@ -61,12 +64,18 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
      */
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
-        //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+        System.out.println(dateTournoi.getValue().getClass());
+        if (Utils.correctInputTournoi(nomTournoi, lieuTournoi, dateTournoi)) {
+            //Créer une instance d'info tournoi à l'aide des informations données
+            infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), dateTournoi.getValue());
+            goToEtape2();
+        } else {
+            PropsUtils.createAlertErrorForm().showAndWait();
+        }
 
-        //Créer une instance d'info tournoi à l'aide des informations données
-        infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
-        goToEtape2();
+
+
     }
 
     public void goToEtape2() throws IOException {
