@@ -63,7 +63,6 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
 
                 Stage stage = (Stage) btnAnnuler.getScene().getWindow();
                 stage.close();
-                getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml", new ListeArbitresControleur());
             }
 
         } else {

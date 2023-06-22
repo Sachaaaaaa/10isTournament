@@ -67,7 +67,6 @@ public class PopUpModifierTerrainControlleur extends AbstractControleur {
 
                 Stage stage = (Stage) btnAnnuler.getScene().getWindow();
                 stage.close();
-                getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/liste-terrains.fxml", new ListeTerrainsControleur());
             }
 
         } else {
