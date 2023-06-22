@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.util.StopWatch;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,19 +14,24 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Stop;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.HashMap;
 
 import static fr.uga.iut2.genevent.controleur.AbstractControleur.*;
 
 public class ControleurMenuBar {
+    private FXMLLoader loader;
+
     @FXML private Button accueil;
     @FXML private Button tournois;
     @FXML private Button joueurs;
     @FXML private Button terrains;
     @FXML private Button arbitres;
     @FXML private Button planning;
+
 
     private GenEvent genEvent;
     private Pane contenuPane;
@@ -36,6 +42,7 @@ public class ControleurMenuBar {
     public void init(GenEvent genEvent, Pane contenuPane){
         this.genEvent=genEvent;
         this.contenuPane = contenuPane;
+        loader = new FXMLLoader();
     }
 
     public GenEvent getGenEvent() {
@@ -59,12 +66,14 @@ public class ControleurMenuBar {
             }
         }
 
-        // Charger le fichier FXML inclus avec son contrôleur
-        FXMLLoader content = new FXMLLoader(getClass().getResource(chemin));
-        content.setController(controleur);
+        StopWatch stopWatch = new StopWatch();
+        stopWatch.start();
+        loader = new FXMLLoader(getClass().getResource(chemin));
+        loader.setController(controleur);
         controleur.init(this);
-
-        setContent(content.load());
+        setContent(loader.load());
+        stopWatch.stop();
+        System.out.println("Temps de chargement de la page " + chemin + " : " + stopWatch.getTime() + "ms");
     }
 
     public void loadContent(String chemin, AbstractControleur controleur) throws IOException {

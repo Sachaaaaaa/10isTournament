@@ -1,4 +1,4 @@
-package fr.uga.iut2.genevent.utils;
+package fr.uga.iut2.genevent.util;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;

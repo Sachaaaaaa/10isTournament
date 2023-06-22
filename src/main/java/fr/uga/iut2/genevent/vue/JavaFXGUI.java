@@ -79,6 +79,7 @@ public class JavaFXGUI extends IHM {
         // TODO : Désactiver les warnings de JavaFX
 
 
+        System.out.println("JavaFX version: " + System.getProperties().get("javafx.version"));
 
         /**
         FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("menubar.fxml"));

@@ -1,7 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
