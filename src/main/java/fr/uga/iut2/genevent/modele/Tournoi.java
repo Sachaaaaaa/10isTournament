@@ -4,6 +4,7 @@ import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
 import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
 import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
 import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
+import fr.uga.iut2.genevent.vue.IHM;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -49,7 +50,21 @@ public class Tournoi implements Serializable {
         setDate(date);
     }
 
-    //region Tournoi
+    public Tournoi(GenEvent event, IHM.InfosTournoi info) {
+        this(event, info.nom, info.lieu, 0, info.dateDebut);
+
+        for (Joueur joueur : info.joueurs.values()) {
+            this.joueurs.put(joueur.getIdJoueur(), joueur);
+        }
+
+        for (Arbitre arbitre : info.arbitres.values()) {
+            this.arbitres.put(arbitre.getIdArbitre(), arbitre);
+        }
+
+        for (Terrain terrain : info.terrains.values()) {
+            this.terrains.put(terrain.getIdTerrain(), terrain);
+        }
+    }
 
     /**
      * Permet de récupérer le nom du tournoi
@@ -166,40 +181,22 @@ public class Tournoi implements Serializable {
      * Permet de supprimer un arbitre du tournoi
      * @param arbitre arbitre
      */
-    public void removeArbitre(Arbitre arbitre) {
-        arbitres.remove(arbitre.getIdArbitre());
+    public void removeArbitre(int idArbitre) {
+        Arbitre arbitre = arbitres.get(idArbitre);
+
+        arbitres.remove(idArbitre);
         arbitre.removeTournoi(this);
+    }
+
+    public void removeJoueur(int idJoueur) {
+        Joueur joueur = joueurs.get(idJoueur);
+
+        joueurs.remove(idJoueur);
+        joueur.removeTournoi(this);
     }
 
 //endregion
 
-    //region Stock
-    /**
-     * Permet de récuperer les différents stocks du tournoi
-     * @return liste des stocks
-     */
-    public ArrayList<Stock> getStocks() {
-        return new ArrayList<>(stocks.values());
-    }
-
-    /**
-     * Permet de rajouter un stock au tournoi
-     * @param stock stock
-     */
-    public void addStock(Stock stock) {
-        stocks.put(stock.getNom(), stock);
-    }
-
-    /**
-     * Permet de supprimer un stock du tournoi
-     * @param stock stock
-     */
-    public void supprimerStock(Stock stock) {
-        stocks.remove(stock.getNom());
-    }
-    //endregion
-
-    //region Terrain
     /**
      * Permet de récupérer les terrains du tournoi
      * @return liste des terrains
@@ -216,12 +213,13 @@ public class Tournoi implements Serializable {
         terrains.put(terrain.getIdTerrain(), terrain);
     }
 
+
     /**
      * Permet de supprimer un terrain du tournoi
-     * @param terrain terrain
-     */
-    public void removeTerrain(Terrain terrain) {
-        terrains.remove(terrain.getIdTerrain());
+     * @param idTerrain id du terrain
+     *                  */
+    public void removeTerrain(int idTerrain) {
+        terrains.remove(idTerrain);
     }
     //endregion
 
@@ -237,7 +235,10 @@ public class Tournoi implements Serializable {
 
     private Match creerMatch(Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
-        matchs.add(match);
+        boolean r = matchs.add(match);
+
+        System.out.println("Match crée: " + joueurA.getNom() + " - " + joueurB.getNom() + " " + r);
+
         return match;
     }
 
@@ -283,10 +284,6 @@ public class Tournoi implements Serializable {
         if (terrains.isEmpty()) {
             throw new NombreTerrainsException("Il n'y a pas de terrains, le tournoi ne peut pas se lancer.");
         }
-
-        // Match qui seront générés
-        ArrayList<Match> matchsGenere = new ArrayList<>();
-
 
         // Prends tout les joueurs.
         ArrayList<Joueur> possible = getJoueurs();

@@ -10,6 +10,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.event.ActionEvent;
+import javafx.event.Event;
+import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -63,15 +66,15 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
         for (Arbitre arbitre : arbitres) {
             CheckBox checkBox = new CheckBox(arbitre.getNom() + " - " + arbitre.getPrenom());
 
-            if (etape1.getTournoi().getArbitres().contains(arbitre)) {
+            if (etape1.getInfoTournoi().arbitres.containsKey(arbitre.getIdArbitre())) {
                 checkBox.setSelected(true);
             }
             //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
             checkBox.setOnAction(event -> {
                 if (checkBox.isSelected()) {
-                    etape1.getTournoi().addArbitre(arbitre);
+                    etape1.getInfoTournoi().arbitres.put(arbitre.getIdArbitre(), arbitre);
                 } else {
-                    etape1.getTournoi().removeArbitre(arbitre);
+                    etape1.getInfoTournoi().arbitres.remove(arbitre.getIdArbitre());
                 }
             });
 

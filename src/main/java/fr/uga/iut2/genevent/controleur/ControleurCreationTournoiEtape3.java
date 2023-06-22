@@ -1,6 +1,5 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
@@ -11,6 +10,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.event.ActionEvent;
+import javafx.event.Event;
+import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -70,15 +72,15 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         for (Terrain terrain : terrains) {
             CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getNbSpectateur());
 
-            if (etape1.getTournoi().getTerrains().contains(terrain)) {
+            if (etape1.getInfoTournoi().terrains.containsKey(terrain.getIdTerrain())) {
                 checkBox.setSelected(true);
             }
             //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
             checkBox.setOnAction(event -> {
                 if (checkBox.isSelected()) {
-                    etape1.getTournoi().addTerrain(terrain);
+                    etape1.getInfoTournoi().terrains.put(terrain.getIdTerrain(), terrain);
                 } else {
-                    etape1.getTournoi().removeTerrain(terrain);
+                    etape1.getInfoTournoi().terrains.remove(terrain.getIdTerrain());
                 }
             });
 

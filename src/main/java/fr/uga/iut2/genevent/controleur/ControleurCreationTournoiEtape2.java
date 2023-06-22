@@ -10,13 +10,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.*;
+import javafx.event.ActionEvent;
+import javafx.event.Event;
+import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML private TextField filtrePrenom;
@@ -71,16 +73,17 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
         for (Joueur joueur : joueurs) {
             CheckBox checkBox = new CheckBox(joueur.getPrenom() + " " + joueur.getNom());
 
-            if (etape1.getTournoi().getJoueurs().contains(joueur)) {
+            // Coche la checkbox si le joueur est déjà inscrit
+            if (etape1.getInfoTournoi().joueurs.containsKey(joueur.getIdJoueur())) {
                 checkBox.setSelected(true);
             }
 
             //Assimile l'action du cochage/decochage de la checkbox a l'ajout/supression du joueur dans l'appli
             checkBox.setOnAction(event -> {
                 if (checkBox.isSelected()) {
-                    etape1.getTournoi().addJoueur(joueur);
+                    etape1.getInfoTournoi().joueurs.put(joueur.getIdJoueur(), joueur);
                 } else {
-                    etape1.getTournoi().removeJoueur(joueur);
+                    etape1.getInfoTournoi().joueurs.remove(joueur.getIdJoueur());
                 }
             });
 

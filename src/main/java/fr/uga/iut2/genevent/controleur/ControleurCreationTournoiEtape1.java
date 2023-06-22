@@ -1,25 +1,19 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
-import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
-import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 import fr.uga.iut2.genevent.modele.Tournoi;
-import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Control;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
-    private Tournoi tournoi;
+    private IHM.InfosTournoi infosTournoi;
 
     @FXML private TextField dateTournoi;
 
@@ -30,8 +24,8 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private ArrayList<AbstractControleur> controleurs = new ArrayList<>();
 
-    public Tournoi getTournoi(){
-        return this.tournoi;
+    public IHM.InfosTournoi getInfoTournoi(){
+        return this.infosTournoi;
     }
 
     /**
@@ -69,8 +63,8 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     private void validerCreationTournoi(ActionEvent event) throws IOException {
         //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
 
-        //Créer le tournoi a partir des infos entrées par l'utilisateur
-        this.tournoi = getGenEvent().creerTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
+        //Créer une instance d'info tournoi à l'aide des informations données
+        infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
         goToEtape2();
     }

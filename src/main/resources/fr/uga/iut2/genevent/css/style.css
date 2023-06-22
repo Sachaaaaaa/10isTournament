@@ -19,6 +19,9 @@
 
 
 /* 2/ -------------------------- MENU DE L'APPLICATION --------------------------*/
+.btn-menu{
+    -fx-background-color: #e28743;
+}
 
 .btn-menu:hover{
     -fx-background-color: #D56C14;
