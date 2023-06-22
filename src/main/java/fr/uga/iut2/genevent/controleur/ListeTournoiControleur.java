@@ -7,7 +7,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 import javafx.scene.layout.*;
 
 import java.io.IOException;
@@ -19,6 +21,8 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     @FXML
     private VBox listeTournoi;
+
+    private boolean ancien=false;
 
 
     @FXML
@@ -119,6 +123,20 @@ public class ListeTournoiControleur extends AbstractControleur {
     }
 
     @FXML
+    private void updateAncien(ActionEvent event) throws IOException {
+        if (!ancien){
+            ancien=true;
+            for (Tournoi tournoi : getGenEvent().getTournois()) {
+                if (LocalDate.now().compareTo(tournoi.getDate()) > 0) {
+                    GridPane pane = createTournoiElement(tournoi);
+                    listeTournoi.getChildren().add(pane);
+                }
+            }
+        }
+
+    }
+
+    @FXML
     private void onButtonCreate(ActionEvent event) throws IOException {
         getControleurMenuBar().loadContent(CHEMIN_CREER_TOURNOI_ETAPE_1, new ControleurCreationTournoiEtape1());
     }
@@ -134,4 +152,6 @@ public class ListeTournoiControleur extends AbstractControleur {
         }
 
     }
+
+
 }
