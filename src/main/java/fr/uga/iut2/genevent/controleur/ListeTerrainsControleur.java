@@ -5,6 +5,7 @@ import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.ColumnConstraints;
@@ -47,18 +48,23 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
         for (Terrain t : terrains) {
             GridPane ligne = new GridPane();
+            VBox.setMargin(ligne, new Insets(10,0,0,10)); // ajout margin a gauche gridpane
+            ligne.setMaxWidth(510);
             ligne.setId(String.valueOf(t.getIdTerrain()));
 
             Label nom = new Label(t.getNom());
             Label adresse = new Label(t.getAdresse());
             Label places = new Label(String.valueOf(t.getNbSpectateur()));
 
+
             ligne.addColumn(0, nom);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            GridPane.setMargin(nom, new Insets(0, 0, 0, 10)); // ajout margin a gauche (évite que les données soient collées au bord)
+            ligne.getColumnConstraints().add(new ColumnConstraints(220));
             ligne.addColumn(1, adresse);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(220));
             ligne.addColumn(2, places);
-            ligne.getColumnConstraints().add(new ColumnConstraints(100));
+            ligne.getColumnConstraints().add(new ColumnConstraints(140));
+
 
 
             Button edit = PropsUtils.createEditButton();
@@ -78,6 +84,9 @@ public class ListeTerrainsControleur extends AbstractControleur {
                 stage.setScene(scene);
                 stage.show();
             });
+
+
+
 
             Button remove = PropsUtils.createSupprimerButton();
             remove.setOnAction(event -> {
@@ -100,6 +109,11 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
             ligne.addColumn(5, edit);
             ligne.addColumn(6, remove);
+
+            // ajout style boutons edit et remove
+            GridPane.setMargin(edit, new Insets(0, 5, 0, 0));
+            GridPane.setMargin(remove, new Insets(0, 10, 0, 0));
+
 
 
 

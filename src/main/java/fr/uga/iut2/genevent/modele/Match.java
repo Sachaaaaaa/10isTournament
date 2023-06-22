@@ -227,14 +227,9 @@ public class Match implements Comparable<Match>, Serializable {
 
     @Override
     public int compareTo(Match o) {
-        return this.date.compareTo(o.date);
+        int comp = this.date.compareTo(o.date);
+        if (comp != 0) return comp;
+        return Integer.compare(this.idMatch, o.idMatch);
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Match match = (Match) o;
-        return idMatch == match.idMatch && Objects.equals(joueurA, match.joueurA) && Objects.equals(joueurB, match.joueurB) && Arrays.equals(score, match.score) && etape == match.etape && Objects.equals(date, match.date) && Objects.equals(arbitre, match.arbitre) && Objects.equals(terrain, match.terrain) && Objects.equals(tournoi, match.tournoi);
-    }
 }
