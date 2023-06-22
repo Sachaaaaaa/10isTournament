@@ -12,6 +12,7 @@ import javafx.scene.layout.*;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
 
 
 public class ListeTournoiControleur extends AbstractControleur {
@@ -110,8 +111,10 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     private void updateView() {
         for (Tournoi tournoi : getGenEvent().getTournois()) {
-            GridPane pane = createTournoiElement(tournoi);
-            listeTournoi.getChildren().add(pane);
+            if (LocalDate.now().compareTo(tournoi.getDate())<0){
+                GridPane pane = createTournoiElement(tournoi);
+                listeTournoi.getChildren().add(pane);
+            }
         }
     }
 

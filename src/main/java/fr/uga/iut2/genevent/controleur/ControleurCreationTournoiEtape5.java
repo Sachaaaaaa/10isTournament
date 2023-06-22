@@ -3,7 +3,6 @@ package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -25,7 +24,7 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
         // 3 --> Valider ?*
         // 2 --> Valider ?
 
-        if (etape1.getControleur(ControleurCreationTournoiEtape4.class).getValiderEtape4() && etape1.getControleur(ControleurCreationTournoiEtape3.class).getValiderEtape3() && etape1.getControleur(ControleurCreationTournoiEtape2.class).getValiderEtape2()){
+        if (etape1.getControleur(ControleurCreationTournoiEtape4.class).getValiderEtape4() && etape1.getControleur(ControleurCreationTournoiEtape3.class).getValiderEtape() && etape1.getControleur(ControleurCreationTournoiEtape2.class).getValiderEtape()){
             // Créer le tournoi.
             getGenEvent().creerTournoi(etape1.getInfoTournoi());
 

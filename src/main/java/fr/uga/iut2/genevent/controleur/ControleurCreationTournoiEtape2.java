@@ -1,18 +1,12 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Joueur;
-import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.event.ActionEvent;
-import javafx.event.Event;
-import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -23,7 +17,6 @@ import java.util.ArrayList;
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML private TextField filtrePrenom;
     @FXML private TextField filtreNom;
-    @FXML private VBox cadre;
     //region addJoueur
     @FXML private TextField tfNom;
     @FXML private TextField tfPrenom;
@@ -31,11 +24,15 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML private ToggleGroup toggleGroup;
     //endregion
 
-    boolean validerEtape2 = false;
+    @FXML private Button btnAjouterJoueurs;
+    @FXML private Button btnAjouterTerrains;
+    @FXML private Button btnAjouterArbitres;
+
+    boolean validerEtape = false;
 
 
-    public boolean getValiderEtape2(){
-        return validerEtape2;
+    public boolean getValiderEtape(){
+        return validerEtape;
     }
 
     @FXML
@@ -62,6 +59,9 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML
     private void initialize(){
         afficherJoueurs(getGenEvent().getJoueurs());
+
+
+        etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
 
     @FXML
@@ -115,10 +115,9 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
      */
     @FXML
     private void validerEtape2(ActionEvent event) throws IOException {
-        this.validerEtape2=true;
+        this.validerEtape =true;
 
-        // Change le cadre en vert.
-        cadre.setStyle("-fx-background-color: #00ff00;");
+        etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
     @FXML
     private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{

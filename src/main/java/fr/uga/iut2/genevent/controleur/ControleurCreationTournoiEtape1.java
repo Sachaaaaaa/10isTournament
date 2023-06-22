@@ -1,21 +1,26 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private IHM.InfosTournoi infosTournoi;
 
-    @FXML private TextField dateTournoi;
+    @FXML private DatePicker dateTournoi;
 
     @FXML private TextField lieuTournoi;
 
@@ -53,6 +58,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         return null;
     }
 
+
     /**
      * Méthode de validation de la création du tournoi
      * @param event
@@ -60,12 +66,18 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
      */
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
-        //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+        System.out.println(dateTournoi.getValue().getClass());
+        if (Utils.correctInputTournoi(nomTournoi, lieuTournoi, dateTournoi)) {
+            //Créer une instance d'info tournoi à l'aide des informations données
+            infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), dateTournoi.getValue());
+            goToEtape2();
+        } else {
+            PropsUtils.createAlertErrorForm().showAndWait();
+        }
 
-        //Créer une instance d'info tournoi à l'aide des informations données
-        infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), LocalDate.parse("2001-01-01"));
 
-        goToEtape2();
+
+
     }
 
     public void goToEtape2() throws IOException {
@@ -132,6 +144,22 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
         etape5.setController(controleur);
         getControleurMenuBar().setContent(etape5.load());
+    }
 
+    public void setButtonValidation(Button btnAjouterJoueurs, Button btnAjouterTerrain, Button btnAjouterArbitre) {
+        // Vérifier les validations.
+        ControleurCreationTournoiEtape2 ajouterJoueur = getControleur(ControleurCreationTournoiEtape2.class);
+        ControleurCreationTournoiEtape3 ajouterTerrains = getControleur(ControleurCreationTournoiEtape3.class);
+        ControleurCreationTournoiEtape4 ajouterArbitres = getControleur(ControleurCreationTournoiEtape4.class);
+
+        if (ajouterJoueur != null && ajouterJoueur.validerEtape) {
+            btnAjouterJoueurs.getStyleClass().add("btn_fonctionnel_valide");
+        }
+        if (ajouterTerrains != null && ajouterTerrains.validerEtape) {
+            btnAjouterTerrain.getStyleClass().add("btn_fonctionnel_valide");
+        }
+        if (ajouterArbitres != null && ajouterArbitres.validerEtape) {
+            btnAjouterArbitre.getStyleClass().add("btn_fonctionnel_valide");
+        }
     }
 }

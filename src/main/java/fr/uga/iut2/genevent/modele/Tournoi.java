@@ -179,7 +179,7 @@ public class Tournoi implements Serializable {
 
     /**
      * Permet de supprimer un arbitre du tournoi
-     * @param arbitre arbitre
+     * @param idArbitre arbitre
      */
     public void removeArbitre(int idArbitre) {
         Arbitre arbitre = arbitres.get(idArbitre);
