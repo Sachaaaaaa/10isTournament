@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.vue;
 
 import fr.uga.iut2.genevent.Main;
+import fr.uga.iut2.genevent.controleur.AbstractControleur;
 import fr.uga.iut2.genevent.controleur.Controleur;
 import java.io.IOException;
 import java.util.Set;
@@ -29,6 +30,8 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import org.apache.commons.validator.routines.EmailValidator;
+
+import static fr.uga.iut2.genevent.controleur.AbstractControleur.*;
 
 
 /**
@@ -90,13 +93,13 @@ public class JavaFXGUI extends IHM {
         primaryStage.setScene(mainScene);
         primaryStage.show();
         */
-        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/menubar.fxml"));
+        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource(CHEMIN_MENU_BAR));
         ControleurMenuBar ctrl = new ControleurMenuBar();
         mainViewLoader.setController(ctrl);
 
 
         // Charger le fichier FXML inclus avec son contrôleur
-        FXMLLoader homeFinalLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/home-final.fxml"));
+        FXMLLoader homeFinalLoader = new FXMLLoader(getClass().getResource(CHEMIN_HOME_FINAL));
         HomeFinalControleur ctrlHomeFinal = new HomeFinalControleur();
         homeFinalLoader.setController(ctrlHomeFinal);
 

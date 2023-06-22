@@ -132,7 +132,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
             Button edit = PropsUtils.createEditButton();
             edit.setOnAction(event -> {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Joueur.fxml"));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_JOUEUR));
                 PopUpModifierJoueurControlleur ctrl = new PopUpModifierJoueurControlleur();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), j.getIdJoueur());

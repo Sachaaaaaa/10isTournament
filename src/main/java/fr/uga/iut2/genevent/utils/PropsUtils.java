@@ -46,4 +46,11 @@ public class PropsUtils {
         alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
         return alert;
     }
+    public static Alert createAlertConfirmModif(String message) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmation de changement");
+        alert.setContentText(message);
+        return alert;
+    }
+
 }

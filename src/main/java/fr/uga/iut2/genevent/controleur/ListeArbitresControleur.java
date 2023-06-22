@@ -60,7 +60,7 @@ public class ListeArbitresControleur extends AbstractControleur {
 
     @FXML
     private void modifierArbitre() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Arbitre.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_ARBITRE));
         System.out.println("la");
         PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
         fxmlLoader.setController(ctrl);
@@ -97,7 +97,7 @@ public class ListeArbitresControleur extends AbstractControleur {
 
             Button edit = PropsUtils.createEditButton();
             edit.setOnAction(event -> {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_modifier_Arbitre.fxml"));
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_ARBITRE));
                 PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), a.getIdArbitre());

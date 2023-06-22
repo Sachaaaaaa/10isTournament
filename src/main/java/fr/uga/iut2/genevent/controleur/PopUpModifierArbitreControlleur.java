@@ -1,6 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.util.Utils;
+import fr.uga.iut2.genevent.utils.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -50,12 +52,8 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
     }
     @FXML
     private void btnValider(ActionEvent event) throws IOException {
-        if (correctInput()) {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Confirmation de changement");
-            alert.setHeaderText("Voulez-vous vraiment modifier cet arbitre ?");
-            alert.setContentText("Cette action est irréversible");
-            Optional<ButtonType> result = alert.showAndWait();
+        if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
+            Optional<ButtonType> result = PropsUtils.createAlertConfirmModif("Voulez-vous vraiment modifier cet arbitre ?").showAndWait();
             if (result.get() == ButtonType.OK) {
                 getGenEvent().getArbitre(idArbitre).setPrenom(tfPrenom.getText());
                 getGenEvent().getArbitre(idArbitre).setNom(tfNom.getText());
@@ -63,15 +61,10 @@ public class PopUpModifierArbitreControlleur extends AbstractControleur {
 
                 Stage stage = (Stage) btnAnnuler.getScene().getWindow();
                 stage.close();
-                getControleurMenuBar().loadContent("/fr/uga/iut2/genevent/vue/liste-arbitres.fxml", new ListeArbitresControleur());
             }
 
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Erreur");
-            alert.setHeaderText("Erreur dans le formulaire");
-            alert.setContentText("Veuillez remplir correctement tous les champs");
-            alert.showAndWait();
+            PropsUtils.createAlertErrorForm().showAndWait();
         }
     }
     /**
