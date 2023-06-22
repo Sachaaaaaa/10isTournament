@@ -2,7 +2,7 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
@@ -113,7 +113,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
             getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
-            PropsUtils.createAlertInfo("Terrain", "Le terrain a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
             afficherTerrains(getGenEvent().getTerrains(filtreNom.getText()));
 
         } else {

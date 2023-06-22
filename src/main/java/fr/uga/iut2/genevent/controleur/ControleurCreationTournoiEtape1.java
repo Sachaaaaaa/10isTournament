@@ -1,8 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
 import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,7 +15,6 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
-
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private IHM.InfosTournoi infosTournoi;
@@ -50,6 +49,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     }
 
     public <T extends AbstractControleur> T getControleur(Class<T> tClass) {
+
         for (AbstractControleur controleur : this.controleurs) {
             if (controleur.getClass() == tClass) {
                 return (T)controleur ;

@@ -1,7 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.util.Utils;
-import fr.uga.iut2.genevent.utils.PropsUtils;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXML;
@@ -117,7 +117,7 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
             getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
             Utils.wipeTextField(tfNom, tfPrenom, tfMail);
 
-            PropsUtils.createAlertInfo("Arbitre", "L'arbitre a bien été ajouté").showAndWait();
+            PropsUtils.createAlertInfo().showAndWait();
             afficherArbitres(getGenEvent().getArbitres(filtreNom.getText(), filtrePrenom.getText()));
 
         } else {
