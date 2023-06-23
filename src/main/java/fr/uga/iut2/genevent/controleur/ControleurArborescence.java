@@ -25,6 +25,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.security.Key;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -57,26 +58,41 @@ public class ControleurArborescence extends AbstractControleur {
         }
     }
 
-    /**
-     * Génère l'arborescence du tournoi pour un tour
-     * @param matchs matchs
-     */
-    public void generateRound(TreeSet<Match> matchs) {
+    public void generateRound(TreeSet<Match> matchs, boolean fill,  int k) {
         VBox mainVBox = new VBox(); // VBox principale
+        if(fill){
+            mainVBox.setSpacing(400/k);
+        } else {
+            mainVBox.setSpacing(10);
+        }
         for (Match m : matchs) {
             Rectangle rA = new Rectangle(100, 40);
-            rA.setFill(Color.web("#d1efec"));
+            rA.setFill(Color.web("#cdd3d8"));
             rA.setStroke(Color.web("#76cfc5"));
             rA.setStrokeWidth(1.0);
 
             Rectangle rB = new Rectangle(100, 40);
 
-            rB.setFill(Color.web("#d1efec"));
+            rB.setFill(Color.web("#cdd3d8"));
             rB.setStroke(Color.web("#76cfc5"));
             rB.setStrokeWidth(1.0);
 
-            Label jA = new Label(m.getJoueurA().getNom());
-            Label jB = new Label(m.getJoueurB().getNom());
+            Label jA;
+            Label jB;
+            if(m.getScore()[0]<-1 && m.getScore()[1]<-1){
+                jA = new Label(m.getJoueurA().getNom());
+                jB = new Label(m.getJoueurB().getNom());
+            } else{
+                jA = new Label(m.getJoueurA().getNom()+" "+m.getScore()[0]);
+                jB = new Label(m.getJoueurB().getNom()+" "+m.getScore()[1]);
+                if(m.getScore()[0]<m.getScore()[1]){
+                    rA.setFill(Color.web("#f6dade"));
+                    rB.setFill(Color.web("#d1efec"));
+                } else {
+                    rA.setFill(Color.web("#d1efec"));
+                    rB.setFill(Color.web("#f6dade"));
+                }
+            }
 
             StackPane stackA = new StackPane(rA, jA);
             StackPane stackB = new StackPane(rB, jB);
@@ -100,12 +116,14 @@ public class ControleurArborescence extends AbstractControleur {
             });
 
             VBox vbox = new VBox(stackA, stackB); // VBox pour chaque paire de StackPanes
-            vbox.setSpacing(10);
+            mainVBox.setAlignment(Pos.CENTER);
             mainVBox.getChildren().add(vbox);
         }
 
         conteneur.getChildren().add(mainVBox); // Ajout de la VBox principale au conteneur
     }
+
+
 
 
     /**
@@ -125,8 +143,11 @@ public class ControleurArborescence extends AbstractControleur {
 
         for (Integer key : keysList) {
             TreeSet<Match> matchs = matchsParEtape.get(key);
-
-            generateRound(matchs);
+            if(key==keysList.get(0)) {
+                generateRound(matchs, false, key);
+            } else {
+                generateRound(matchs, true, key);
+            }
         }
     }
 
