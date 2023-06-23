@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
 
+/**
+ * Classe utilitaire contenant des méthodes utiles
+ */
 public class Utils {
     //region Texte
     /**
@@ -116,7 +119,7 @@ public class Utils {
     }
 
     /**
-     * Remplit les matchs vides avec des scores aléatoires
+     * Remplis les matchs vides avec des scores aléatoires
      * @param tournoi tournoi
      */
     public static void fillEmptyMatchs(Tournoi tournoi) {
