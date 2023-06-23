@@ -15,6 +15,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+/**
+ * Controleur de la première étape de la création d'un tournoi
+ */
 public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private IHM.InfosTournoi infosTournoi;
@@ -28,6 +31,10 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     private ArrayList<AbstractControleur> controleurs = new ArrayList<>();
 
+    /**
+     * Permet
+     * @return
+     */
     public IHM.InfosTournoi getInfoTournoi(){
         return this.infosTournoi;
     }
@@ -57,10 +64,20 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         //desactive les dates antérieures au jour d'aujourd'hui du datepicker
     }
 
+    /**
+     * Enrengistre un controleur dans la liste des controleurs
+     * @param controleur controleur à enrengistrer
+     */
     public void enrengistrerControleur(AbstractControleur controleur) {
         this.controleurs.add(controleur);
     }
 
+    /**
+     * Retourne un controleur de la liste des controleurs
+     * @param tClass classe du controleur à retourner
+     * @return le controleur de la classe tClass
+     * @param <T> classe du controleur à retourner
+     */
     public <T extends AbstractControleur> T getControleur(Class<T> tClass) {
 
         for (AbstractControleur controleur : this.controleurs) {
@@ -74,8 +91,8 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
 
     /**
      * Méthode de validation de la création du tournoi
-     * @param event
-     * @throws IOException
+     * @param event évènement de validation
+     * @throws IOException exception
      */
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
@@ -88,11 +105,21 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
             PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
+
+    /**
+     * Méthode d'annulation de la création du tournoi
+     * @param event event
+     * @throws IOException exception
+     */
     @FXML
-    private void annulerCreationTournoi(ActionEvent event) throws IOException{
+    private void onClickAnnuler(ActionEvent event) throws IOException{
         getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
     }
 
+    /**
+     * Permet de passer à l'étape 2 de la création du tournoi
+     * @throws IOException exception
+     */
     public void goToEtape2() throws IOException {
         FXMLLoader etape2 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_2));
 
@@ -109,6 +136,10 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         getControleurMenuBar().setContent(etape2.load());
     }
 
+    /**
+     * Permet de passer à l'étape 3 de la création du tournoi
+     * @throws IOException exception
+     */
     public void goToEtape3() throws IOException {
         FXMLLoader etape3 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_3));
 
@@ -125,6 +156,10 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         getControleurMenuBar().setContent(etape3.load());
     }
 
+    /**
+     * Permet de passer à l'étape 4 de la création du tournoi
+     * @throws IOException
+     */
     public void goToEtape4() throws  IOException {
         FXMLLoader etape4 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_4));
 
@@ -143,6 +178,10 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     }
 
 
+    /**
+     * Permet de passer à l'étape 5 de la création du tournoi
+     * @throws IOException exception
+     */
     public void goToEtape5() throws IOException {
         FXMLLoader etape5 = new FXMLLoader(getClass().getResource(CHEMIN_CREER_TOURNOI_ETAPE_5));
 
@@ -159,8 +198,14 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         getControleurMenuBar().setContent(etape5.load());
     }
 
+
+    /**
+     * Met les boutons de navigations de la bonne couleur (bleu/vert) si l'étape est validée
+     * @param btnAjouterJoueurs bouton ajouter joueurs
+     * @param btnAjouterTerrain bouton ajouter terrain
+     * @param btnAjouterArbitre bouton ajouter arbitre
+     */
     public void setButtonValidation(Button btnAjouterJoueurs, Button btnAjouterTerrain, Button btnAjouterArbitre) {
-        // Vérifier les validations.
         ControleurCreationTournoiEtape2 ajouterJoueur = getControleur(ControleurCreationTournoiEtape2.class);
         ControleurCreationTournoiEtape3 ajouterTerrains = getControleur(ControleurCreationTournoiEtape3.class);
         ControleurCreationTournoiEtape4 ajouterArbitres = getControleur(ControleurCreationTournoiEtape4.class);

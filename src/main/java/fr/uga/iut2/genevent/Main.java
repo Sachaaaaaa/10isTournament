@@ -1,17 +1,9 @@
 package fr.uga.iut2.genevent;
 
 import fr.uga.iut2.genevent.controleur.Controleur;
-import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
-import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
-import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
-import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.modele.GenEvent;
-import fr.uga.iut2.genevent.modele.Terrain;
-import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Persisteur;
 import java.io.IOException;
-import java.time.LocalDate;
 
 public class Main {
 

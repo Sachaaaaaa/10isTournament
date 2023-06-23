@@ -14,34 +14,49 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Contrôleur de la vue CreationTournoiEtape2
+ */
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
+    private ControleurCreationTournoiEtape1 etape1;
+
+    // Filtres
     @FXML private TextField tfFiltrePrenom;
     @FXML private TextField tfFiltreNom;
-    //region addJoueur
+
+    // Ajouter joueur
     @FXML private TextField tfNom;
     @FXML private TextField tfPrenom;
     @FXML private TextField tfMail;
     @FXML private ToggleGroup toggleGroup;
-    //endregion
 
+    // Navigation
     @FXML private Button btnAjouterJoueurs;
     @FXML private Button btnAjouterTerrains;
     @FXML private Button btnAjouterArbitres;
 
+
+    // Contient les joueurs
+    @FXML
+    private VBox conteneurJoueurs;
+
+    // Si l'étape est validée
     boolean validerEtape = false;
 
-
+    /**
+     * Permet de récupérer la valeur de validerEtape
+     * @return validerEtape
+     */
     public boolean getValiderEtape(){
         return validerEtape;
     }
 
-    @FXML
-    private VBox conteneurJoueurs;
 
-    private ControleurCreationTournoiEtape1 etape1;
-
-
-
+    /**
+     * Intialise le controleur
+     * @param controleur controleur principal
+     * @param etape1 controleur de l'étape 1
+     */
     public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1) {
         super.init(controleur);
         this.etape1=etape1;
@@ -58,15 +73,26 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
      */
     @FXML
     private void initialize(){
-        afficherJoueurs(getGenEvent().getJoueurs());
+        afficherJoueurs();
+
+        // Met les boutons de navigation de la bonne couleur.
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
 
+    /**
+     * Applique le filtre sur les joueurs
+     * @param e event
+     */
     @FXML
     private void onClickRechercher(Event e) {
-        afficherJoueurs(getGenEvent().getJoueurs(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
+        afficherJoueurs();
     }
-    private void afficherJoueurs(ArrayList<Joueur> joueurs) {
+
+    /**
+     * Affiche les joueurs dans la liste des joueurs
+     */
+    private void afficherJoueurs() {
+        ArrayList<Joueur> joueurs = new ArrayList<>(getGenEvent().getJoueurs(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
         conteneurJoueurs.getChildren().clear();
 
         for (Joueur joueur : joueurs) {
@@ -93,7 +119,7 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
 
     /**
-     * Fonction permettant le passage a l'étape suivante, elle est appelé lors de l'appuie sur le boutoin page suivante
+     * Fonction permettant le passage à l'étape suivante, elle est appelé lors de l'appuie sur le bouton page suivante
      * @param event
      * @throws IOException
      */
@@ -107,37 +133,60 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
 
     /**
-     * Fonction appelé lors de la validation de l'etape 2, elle valide cette etape a travers une variable booléenne
-     * @param event
-     * @throws IOException
+     * Fonction appelé lors de la validation de l'étape 2, elle valide cette étape à travers une variable booléenne
+     * @param event event
+     * @throws IOException exception
      */
     @FXML
     private void validerEtape(ActionEvent event) throws IOException {
         this.validerEtape =true;
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
+
+    /**
+     * Permet de passer à l'étape 2
+     * @param event event
+     * @throws IOException exception
+     */
     @FXML
     private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
         etape1.goToEtape2();
     }
+
+    /**
+     * Permet de passer à l'étape 3
+     * @param event event
+     * @throws IOException exception
+     */
     @FXML
     private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
         etape1.goToEtape3();
     }
+
+    /**
+     * Permet de passer à l'étape 4
+     * @param event event
+     * @throws IOException exception
+     */
     @FXML
     private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
         etape1.goToEtape4();
     }
 
+
+    /**
+     * Permet d'ajouter un jouoeur à l'application lorsque l'utilisateur appuie sur le bouton ajouter
+     * @param event event
+     */
     @FXML
-    private void btnAdd(ActionEvent event) {
+    private void onClickAjouter(ActionEvent event) {
         if (Utils.correctInputJoueur(toggleGroup, tfNom, tfPrenom, tfMail)) {
             getGenEvent().creerJoueur(tfNom.getText(), tfPrenom.getText(), 0, tfMail.getText());
             Utils.wipeTextField(tfNom, tfPrenom, tfMail);
             Utils.wipeToggleGroup(toggleGroup);
 
             PropsUtils.createAlertInfo().showAndWait();
-            afficherJoueurs(getGenEvent().getJoueurs(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
+            afficherJoueurs();
 
 
         } else {

@@ -122,7 +122,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
         }
     }
     @FXML
-    private void btnAdd(){
+    private void onClickAjouter(){
         if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
             getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
             afficherTerrains();

@@ -119,7 +119,7 @@
                   <TextField fx:id="tfPrenom" maxWidth="120.0" promptText="Prénom arbitre" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
                   <TextField fx:id="tfNom" layoutX="180.0" layoutY="39.0" prefWidth="120.0" promptText="Nom arbitre" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
                   <TextField fx:id="tfMail" layoutX="169.0" layoutY="39.0" prefWidth="150.0" promptText="Mail " styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
-                  <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter joueur à l'app." />
+                  <Button fx:id="onClickAjouter" mnemonicParsing="false" onAction="#onClickAjouter" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter joueur à l'app." />
                </children>
             </HBox>
          </children>
