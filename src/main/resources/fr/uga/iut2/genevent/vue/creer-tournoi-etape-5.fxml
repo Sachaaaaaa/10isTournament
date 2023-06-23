@@ -62,7 +62,7 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button fx:id="boutonValiderEtape5" mnemonicParsing="false" onAction="#validerEtape5" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+                        <Button fx:id="boutonvaliderEtape" mnemonicParsing="false" onAction="#validerEtape" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>

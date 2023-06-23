@@ -84,7 +84,7 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
 
 
     @FXML
-    private void validerEtape4EtpageSuivanteEtape4(ActionEvent event) throws IOException {
+    private void validerEtape(ActionEvent event) throws IOException {
         this.validerEtape =true;
 
         etape1.goToEtape5();

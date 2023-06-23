@@ -38,7 +38,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
 
 
     @FXML
-    private void validerEtape3(ActionEvent event) throws IOException {
+    private void validerEtape(ActionEvent event) throws IOException {
         this.validerEtape =true;
 
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);

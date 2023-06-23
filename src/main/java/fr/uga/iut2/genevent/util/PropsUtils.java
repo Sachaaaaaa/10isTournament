@@ -5,6 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 
 public class PropsUtils {
+
+    public static int errorInt = 0;
     public static Button createEditButton() {
         Button btnE = new Button();
         ImageView edit = new ImageView();
@@ -37,7 +39,15 @@ public class PropsUtils {
         return createAlert(Alert.AlertType.INFORMATION, "Message", "Information", "Ajout effectué avec succès");
     }
     public static Alert createAlertErrorForm() {
-        return createAlert(Alert.AlertType.ERROR, "Message", "Erreur dans le formulaire", "Veuillez remplir correctement tous les champs en rouge");
+        errorInt++;
+
+        String message = "Veuillez remplir correctement tous les champs en rouge";
+        if (errorInt > 5) {
+            message = "Espèce d'autiste va remplie les champs";
+        } else if (errorInt > 6) {
+            message = "Oh sale fils de pute je a";
+        }
+        return createAlert(Alert.AlertType.ERROR, "Message", "Erreur dans le formulaire", message);
     }
     public static Alert createAlertConfirmModif() {
         return createAlert(Alert.AlertType.CONFIRMATION, "Message", "Confirmation de changement", "Voulez-vous vraiment procéder a cette modification ?");
