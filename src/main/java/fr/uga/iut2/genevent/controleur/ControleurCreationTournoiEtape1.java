@@ -38,7 +38,6 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
             public void updateItem(LocalDate date, boolean empty) {
                 super.updateItem(date, empty);
                 LocalDate today = LocalDate.now();
-
                 setDisable(empty || date.compareTo(today) < 0 );
             }
         });
@@ -83,6 +82,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         if (Utils.correctInputTournoi(nomTournoi, lieuTournoi, dateTournoi)) {
             //Créer une instance d'info tournoi à l'aide des informations données
             infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), dateTournoi.getValue());
+
             goToEtape2();
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
