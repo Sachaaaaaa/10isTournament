@@ -17,7 +17,7 @@
         <Label stylesheets="@../css/style.css" text="Tournois &gt; Modifier Tournoi " />
         <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
             <children>
-                <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Créer un tournoi">
+                <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Modifier un tournoi">
                     <font>
                         <Font size="40.0" />
                     </font>
@@ -59,22 +59,22 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                     <children>
-                        <Button mnemonicParsing="false" onAction="#validerCreationTournoi" stylesheets="@../css/style.css" text="Modifier Arbitres" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Button mnemonicParsing="false" onAction="#onbtnModifierArbitres" stylesheets="@../css/style.css" text="Modifier Arbitres" GridPane.columnIndex="1" GridPane.rowIndex="2">
                             <GridPane.margin>
                                 <Insets right="10.0" />
                             </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" stylesheets="@../css/style.css" text="Retour" GridPane.rowIndex="2">
+                        <Button mnemonicParsing="false" onAction="#onbtnRetour" stylesheets="@../css/style.css" text="Retour" GridPane.rowIndex="2">
                             <GridPane.margin>
                                 <Insets left="10.0" />
                             </GridPane.margin>
                         </Button>
-                  <Button layoutX="644.0" layoutY="104.0" mnemonicParsing="false" onAction="#validerCreationTournoi" stylesheets="@../css/style.css" text="Modifier  Terrains" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Button layoutX="644.0" layoutY="104.0" mnemonicParsing="false" onAction="#onbtnModifierTerrains" stylesheets="@../css/style.css" text="Modifier  Terrains" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <GridPane.margin>
                         <Insets right="10.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button layoutX="359.0" layoutY="73.0" mnemonicParsing="false" onAction="#validerCreationTournoi" stylesheets="@../css/style.css" text="Modifier Joueurs" GridPane.columnIndex="1">
+                  <Button layoutX="359.0" layoutY="73.0" mnemonicParsing="false" onAction="#onbtnModifierJoueurs" stylesheets="@../css/style.css" text="Modifier Joueurs" GridPane.columnIndex="1">
                      <GridPane.margin>
                         <Insets right="10.0" />
                      </GridPane.margin>
