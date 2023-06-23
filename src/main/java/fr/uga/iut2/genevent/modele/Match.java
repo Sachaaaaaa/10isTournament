@@ -12,7 +12,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     private int[] score;
 
-    private EnumNom etape;
+    private int etape;
 
     private LocalDate date;
 
@@ -32,9 +32,7 @@ public class Match implements Comparable<Match>, Serializable {
      * @param date date du tournoi ex: 10/11/2018
      * @param arbitre arbitre du tournoi
      */
-
-    //ajout de tournoi et terrain dans le constructeur, a ajouter dans l'UML
-    Match(Joueur joueurA, Joueur joueurB, EnumNom nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
+    public Match(Joueur joueurA, Joueur joueurB, EnumNom nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setEtape(nom);
@@ -48,6 +46,21 @@ public class Match implements Comparable<Match>, Serializable {
         score[0] = -1;
         score[1] = -1;
     }
+    public Match(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
+        setJoueurA(joueurA);
+        setJoueurB(joueurB);
+        setEtape(etape);
+        setDate(date);
+        setArbitre(arbitre);
+        setTerrain(terrain);
+        setTournoi(tournoi);
+        setIdMatch(idMatch);
+
+        score = new int[2];
+        score[0] = -1;
+        score[1] = -1;
+    }
+
 
     // Gagnant
 
@@ -97,6 +110,10 @@ public class Match implements Comparable<Match>, Serializable {
      * @return le nom du Match ex: final, demi-final, etc...
      */
     public EnumNom getEtape() {
+        return EnumNom.getNom(etape);
+    }
+
+    public int getEtapeInt() {
         return etape;
     }
 
@@ -105,6 +122,10 @@ public class Match implements Comparable<Match>, Serializable {
      * @param etape nom a définir au Match ex: final, demi-final, etc...
      */
     public void setEtape(EnumNom etape) {
+        this.etape = etape.ordinal();
+    }
+
+    public void setEtape(int etape) {
         this.etape = etape;
     }
 

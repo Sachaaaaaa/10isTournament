@@ -108,10 +108,10 @@ public class GenEvent implements Serializable {
      * @param nomContient nom contient
      * @return liste de terrains
      */
-    public ArrayList<Terrain> getTerrains(String nomContient) {
+    public ArrayList<Terrain> getTerrains(String nomContient, String lieuContient) {
         ArrayList<Terrain> terrains = new ArrayList<>();
         for (Terrain terrain : getTerrains()) {
-            if (Utils.containsIgnoreCase(terrain.getNom(), nomContient)) {
+            if (Utils.containsIgnoreCase(terrain.getNom(), nomContient)&& Utils.containsIgnoreCase(terrain.getAdresse(), lieuContient)){
                 terrains.add(terrain);
             }
         }
@@ -135,7 +135,7 @@ public class GenEvent implements Serializable {
         return tournoi;
     }
 
-    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         int id = tournoi.getIdTournoi() * 10000 + tournoi.getMatchs().size();
         Match match = new Match(joueurA, joueurB, etape, date, arbitre, terrain, tournoi, id);
 

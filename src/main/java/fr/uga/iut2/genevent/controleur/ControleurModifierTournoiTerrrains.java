@@ -19,6 +19,8 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
 
     @FXML
     private TextField tfFiltreNom;
+    @FXML
+    private TextField tfAdresse;
 
 
 
@@ -37,7 +39,7 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
         lancerAffichageJoueurs();
     }
     private void lancerAffichageJoueurs() {
-        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText()));
+        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
     }
     @FXML
     private void onClickValider() throws IOException {
@@ -49,7 +51,7 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
         vbConteneurTerrain.getChildren().clear();
 
         for (Terrain terrain : terrains) {
-            CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getNbSpectateur());
+            CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getAdresse());
 
             if (tournoiSpecifique.getTerrains().contains(terrain)) {
                 checkBox.setSelected(true);

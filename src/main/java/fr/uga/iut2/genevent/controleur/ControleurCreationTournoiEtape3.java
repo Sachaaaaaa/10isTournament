@@ -66,13 +66,13 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     }
     @FXML
     private void onClickRechercher(Event e) {
-        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText()));
+        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
     }
     private void afficherTerrains(ArrayList<Terrain> terrains) {
         conteneurJoueurEtape3.getChildren().clear();
 
         for (Terrain terrain : terrains) {
-            CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getNbSpectateur());
+            CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getAdresse());
 
             if (etape1.getInfoTournoi().terrains.containsKey(terrain.getIdTerrain())) {
                 checkBox.setSelected(true);
@@ -115,7 +115,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
             PropsUtils.createAlertInfo().showAndWait();
-            afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText()));
+            afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
