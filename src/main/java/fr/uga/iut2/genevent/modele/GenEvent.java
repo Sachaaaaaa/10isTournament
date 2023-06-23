@@ -1,5 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.vue.IHM;
 
 import java.io.Serializable;
@@ -74,7 +75,7 @@ public class GenEvent implements Serializable {
     public ArrayList<Joueur> getJoueurs(String nomContient, String prenomContient) {
         ArrayList<Joueur> joueurs = new ArrayList<>();
         for (Joueur joueur : getJoueurs()) {
-            if (joueur.getNom().contains(nomContient) && joueur.getPrenom().contains(prenomContient)) {
+            if (Utils.containsIgnoreCase(joueur.getNom(), nomContient) && Utils.containsIgnoreCase(joueur.getPrenom(), prenomContient)) {
                 joueurs.add(joueur);
             }
         }
@@ -90,7 +91,7 @@ public class GenEvent implements Serializable {
     public ArrayList<Arbitre> getArbitres(String nomContient, String prenomContient) {
         ArrayList<Arbitre> arbitres = new ArrayList<>();
         for (Arbitre arbitre : getArbitres()) {
-            if (arbitre.getNom().contains(nomContient) && arbitre.getPrenom().contains(prenomContient)) {
+            if (Utils.containsIgnoreCase(arbitre.getNom(), nomContient) && Utils.containsIgnoreCase(arbitre.getPrenom(), prenomContient)) {
                 arbitres.add(arbitre);
             }
         }
@@ -107,10 +108,10 @@ public class GenEvent implements Serializable {
      * @param nomContient nom contient
      * @return liste de terrains
      */
-    public ArrayList<Terrain> getTerrains(String nomContient) {
+    public ArrayList<Terrain> getTerrains(String nomContient, String lieuContient) {
         ArrayList<Terrain> terrains = new ArrayList<>();
         for (Terrain terrain : getTerrains()) {
-            if (terrain.getNom().contains(nomContient)) {
+            if (Utils.containsIgnoreCase(terrain.getNom(), nomContient)&& Utils.containsIgnoreCase(terrain.getAdresse(), lieuContient)){
                 terrains.add(terrain);
             }
         }
@@ -134,7 +135,7 @@ public class GenEvent implements Serializable {
         return tournoi;
     }
 
-    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         int id = tournoi.getIdTournoi() * 10000 + tournoi.getMatchs().size();
         Match match = new Match(joueurA, joueurB, etape, date, arbitre, terrain, tournoi, id);
 

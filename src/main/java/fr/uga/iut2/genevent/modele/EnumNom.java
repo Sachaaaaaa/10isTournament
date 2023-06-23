@@ -6,9 +6,9 @@ package fr.uga.iut2.genevent.modele;
 public enum EnumNom {
     FINAL(1),
     DEMI(2),
-    QUART(3),
-    HUITIEME(4),
-    TOUR(5);
+    QUART(4),
+    HUITIEME(8),
+    TOUR(16);
 
     private final int nomIndex;
 

@@ -15,7 +15,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape3 extends AbstractControleur {
-    @FXML private TextField filtreNom;
+    @FXML private TextField tfFiltreNom;
+    @FXML private TextField tfFiltreAdresse;
     //region Terrain
     @FXML TextField tfNom;
     @FXML TextField tfAdresse;
@@ -25,6 +26,8 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     @FXML private Button btnAjouterJoueurs;
     @FXML private Button btnAjouterTerrains;
     @FXML private Button btnAjouterArbitres;
+    @FXML
+    private VBox conteneurJoueurEtape3;
     boolean validerEtape = false;
 
     private ControleurCreationTournoiEtape1 etape1;
@@ -50,8 +53,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         controleur.setConfirmation(true);
     }
 
-    @FXML
-    private VBox conteneurJoueurEtape3;
+
 
     @FXML
     private void pageSuivanteEtape3(ActionEvent event) throws IOException {
@@ -64,14 +66,14 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
     @FXML
-    private void OnClickRechercher(Event e) {
-        afficherTerrains(getGenEvent().getTerrains(filtreNom.getText()));
+    private void onClickRechercher(Event e) {
+        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
     }
     private void afficherTerrains(ArrayList<Terrain> terrains) {
         conteneurJoueurEtape3.getChildren().clear();
 
         for (Terrain terrain : terrains) {
-            CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getNbSpectateur());
+            CheckBox checkBox = new CheckBox(terrain.getNom() + " - " + terrain.getAdresse());
 
             if (etape1.getInfoTournoi().terrains.containsKey(terrain.getIdTerrain())) {
                 checkBox.setSelected(true);
@@ -114,7 +116,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
             PropsUtils.createAlertInfo().showAndWait();
-            afficherTerrains(getGenEvent().getTerrains(filtreNom.getText()));
+            afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();

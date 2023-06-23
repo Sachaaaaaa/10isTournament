@@ -231,13 +231,23 @@ public class Tournoi implements Serializable {
     public TreeSet<Match> getMatchs() {
         return matchs;
     }
+
+    public HashMap<Integer, TreeSet<Match>> getMatchsParEtape() {
+        HashMap<Integer, TreeSet<Match>> matchsParEtape = new HashMap<>();
+
+        for (Match match : getMatchs()) {
+            if (!matchsParEtape.containsKey(match.getEtapeInt())) {
+                matchsParEtape.put(match.getEtapeInt(), new TreeSet<>());
+            }
+
+            matchsParEtape.get(match.getEtapeInt()).add(match);
+        }
+
+        return matchsParEtape;
+    }
     //endregion
 
-    private Match creerMatch(Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
-        Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
-        matchs.add(match);
-        return match;
-    }
+
 
 
     // region getDispo
@@ -270,6 +280,12 @@ public class Tournoi implements Serializable {
 
     //endregion
 
+    private Match creerMatch(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+        Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
+        matchs.add(match);
+        return match;
+    }
+
     public void generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
@@ -300,7 +316,7 @@ public class Tournoi implements Serializable {
 
         int numMatchs = (int)(possible.size() / 2);
 
-        EnumNom etape = EnumNom.getNom(possible.size() % 2 == 0 ? numMatchs : numMatchs + 1);
+        int etape = possible.size() % 2 == 0 ? numMatchs : numMatchs + 1;
 
 
         ArrayList<Terrain> listTerrains = getTerrains();

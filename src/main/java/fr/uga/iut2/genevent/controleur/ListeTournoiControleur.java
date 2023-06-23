@@ -160,7 +160,6 @@ public class ListeTournoiControleur extends AbstractControleur {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
 
