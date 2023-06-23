@@ -103,7 +103,7 @@ public class JavaFXGUI extends IHM {
         FXMLLoader homeFinalLoader = new FXMLLoader(getClass().getResource(CHEMIN_HOME_FINAL));
         HomeFinalControleur ctrlHomeFinal = new HomeFinalControleur();
         homeFinalLoader.setController(ctrlHomeFinal);
-
+        ctrlHomeFinal.init(ctrl);
         Pane contenuPane = homeFinalLoader.load();
         ctrl.init(this.controleur.getGenevent(), contenuPane);
 

@@ -90,7 +90,6 @@ public class Utils {
         }
     }
 
-    public static int errorInt = 0;
     public static boolean correctTextField(TextField ...textFields) {
         boolean correct = true;
         for (TextField textField : textFields) {
@@ -98,7 +97,7 @@ public class Utils {
                 textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
                 correct = false;
             } else {
-                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: black");
             }
         }
         return correct;
@@ -111,7 +110,7 @@ public class Utils {
                 textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
                 correct = false;
             } else {
-                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: black");
             }
         }
         return correct;
@@ -143,7 +142,7 @@ public class Utils {
                 textField.setPromptText("entrer un nombre");
                 correct = false;
             } else {
-                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: black");
             }
         }
         return correct;

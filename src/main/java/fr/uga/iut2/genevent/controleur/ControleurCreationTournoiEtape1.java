@@ -34,11 +34,12 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     }
 
     @FXML public void initialize() {
+
+        dateTournoi.setValue(LocalDate.now());
         dateTournoi.setDayCellFactory(picker -> new DateCell() {
             public void updateItem(LocalDate date, boolean empty) {
                 super.updateItem(date, empty);
                 LocalDate today = LocalDate.now();
-
                 setDisable(empty || date.compareTo(today) < 0 );
             }
         });
@@ -87,6 +88,10 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
+    }
+    @FXML
+    private void annulerCreationTournoi(ActionEvent event) throws IOException{
+        getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
     }
 
     public void goToEtape2() throws IOException {

@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="855.0" stylesheets="@../css/style.css">
          <children>
@@ -30,7 +30,7 @@
                <children>
                   <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="20.0" spacing="10.0" stylesheets="@../css/style.css">
                      <children>
-                        <Label stylesheets="@../css/style.css" text="Etape 4/5" textFill="#000000c7" />
+                        <Label stylesheets="@../css/style.css" text="Etape 4/4" textFill="#000000c7" />
                         <Button fx:id="btnAjouterJoueurs" mnemonicParsing="false" onAction="#onButtonVoirAddJoueurs" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des joueurs" />
                         <Button fx:id="btnAjouterTerrains" mnemonicParsing="false" onAction="#onButtonVoirAddTerrains" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des terrains" />
                         <Button fx:id="btnAjouterArbitres" mnemonicParsing="false" onAction="#onButtonVoirAddArbitres" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des arbitres" />
@@ -88,7 +88,7 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button mnemonicParsing="false" onAction="#validerEtape4EtpageSuivanteEtape4" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+                        <Button mnemonicParsing="false" onAction="#validerEtape" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>

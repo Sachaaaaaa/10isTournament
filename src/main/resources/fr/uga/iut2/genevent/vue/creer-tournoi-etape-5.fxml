@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="865.0" stylesheets="@../css/style.css">
          <children>
@@ -27,14 +27,6 @@
             </HBox>
             <VBox maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="330.0" spacing="5.0" style="-fx-border-color: black;" stylesheets="@../css/style.css">
                <children>
-                  <HBox maxWidth="1.7976931348623157E308" prefHeight="20.0" spacing="10.0" stylesheets="@../css/style.css">
-                     <children>
-                        <Label stylesheets="@../css/style.css" text="Etape 5/5" />
-                     </children>
-                     <VBox.margin>
-                        <Insets left="10.0" right="10.0" top="10.0" />
-                     </VBox.margin>
-                  </HBox>
                   <HBox prefHeight="22.0" prefWidth="200.0">
                      <children>
                         <Label text="Récapitulatif">
@@ -43,10 +35,13 @@
                            </font>
                         </Label>
                      </children>
+                     <VBox.margin>
+                        <Insets left="10.0" right="10.0" top="10.0" />
+                     </VBox.margin>
                   </HBox>
                   <VBox prefHeight="200.0" prefWidth="100.0" stylesheets="@../css/style.css">
                      <children>
-                        <TextArea fx:id="recap" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="510.0" prefHeight="208.0" stylesheets="@../css/style.css">
+                        <TextArea fx:id="recap" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="510.0" prefHeight="232.0" stylesheets="@../css/style.css">
                            <VBox.margin>
                               <Insets bottom="5.0" top="5.0" />
                            </VBox.margin>
@@ -62,7 +57,7 @@
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Button fx:id="boutonValiderEtape5" mnemonicParsing="false" onAction="#validerEtape5" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+                        <Button fx:id="boutonvaliderEtape" mnemonicParsing="false" onAction="#validerEtape" styleClass="btn_valider" stylesheets="@../css/style.css" text="Valider" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets />
                            </GridPane.margin>
