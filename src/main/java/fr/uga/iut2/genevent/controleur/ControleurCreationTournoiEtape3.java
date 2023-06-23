@@ -120,7 +120,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
             afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
 
         } else {
-            PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
     @FXML

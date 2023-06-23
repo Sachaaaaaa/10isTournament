@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 
 /**
- * Cette classe représente un objet Arbitre qui possede un nom, prenom, mail.
+ * Représente un Arbitre
  */
 public class Arbitre implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -35,20 +35,14 @@ public class Arbitre implements Serializable {
         matches = new HashMap<>();
     }
 
+    //region Getters
+
     /**
      * Permet d'obtenir le nom de l'arbitre
      * @return nom de l'arbitre
      */
     public String getNom() {
         return nom;
-    }
-
-    /**
-     * Permet de modifier le nom de l'arbitre
-     * @param nom de l'arbitre
-     */
-    public void setNom(String nom) {
-        this.nom = Utils.toMajuscule(nom);
     }
 
     /**
@@ -60,19 +54,37 @@ public class Arbitre implements Serializable {
     }
 
     /**
-     * Permet de modifier le prenom de l'arbitre
-     * @param prenom de l'arbitre
-     */
-    public void setPrenom(String prenom) {
-        this.prenom = Utils.toMajuscule(prenom);
-    }
-
-    /**
      * Permet d'obtenir le mail de l'arbitre
      * @return mail de l'arbitre
      */
     public String getMail() {
         return mail;
+    }
+
+    /**
+     * Permet d'obtenir l'id de l'arbitre
+     * @return id de l'arbitre
+     */
+    public int getIdArbitre() {
+        return idArbitre;
+    }
+    //endregion
+
+    //region Getters
+    /**
+     * Permet de modifier le nom de l'arbitre
+     * @param nom de l'arbitre
+     */
+    public void setNom(String nom) {
+        this.nom = Utils.toMajuscule(nom);
+    }
+
+    /**
+     * Permet de modifier le prenom de l'arbitre
+     * @param prenom de l'arbitre
+     */
+    public void setPrenom(String prenom) {
+        this.prenom = Utils.toMajuscule(prenom);
     }
 
     /**
@@ -84,46 +96,40 @@ public class Arbitre implements Serializable {
     }
 
     /**
-     * Permet d'obtenir l'id de l'arbitre
-     * @return id de l'arbitre
-     */
-    public int getIdArbitre() {
-        return idArbitre;
-    }
-
-    /**
      * Permet de modifier l'id de l'arbitre
      * @param idArbitre id
      */
     public void setIdArbitre(int idArbitre) {
         this.idArbitre=idArbitre;
     }
+    //endregion
 
+    //region Add
     /**
      * Permet d'ajouter un tournoi auquel l'arbitre participe
      * @param tournoi tournoi
      */
 
-    public void ajouterTournoi(Tournoi tournoi) {
+    public void addTournoi(Tournoi tournoi) {
         tournois.put(tournoi.getIdTournoi(), tournoi);
-    }
-
-    /**
-     * Permet de supprimer un tournoi auquel l'arbitre participe
-     * @param tournoi tournoi
-     */
-
-    public void removeTournoi(Tournoi tournoi) {
-        tournois.remove(tournoi.getIdTournoi());
     }
 
     /**
      * Permet d'ajouter un match auquel l'arbitre participe
      * @param match match
      */
-
     public void addMatch(Match match) {
         matches.put(match.getIdMatch(), match);
+    }
+    //endregion
+
+    //region Remove
+    /**
+     * Permet de supprimer un tournoi auquel l'arbitre participe
+     * @param tournoi tournoi
+     */
+    public void removeTournoi(Tournoi tournoi) {
+        tournois.remove(tournoi.getIdTournoi());
     }
 
     /**
@@ -133,7 +139,9 @@ public class Arbitre implements Serializable {
     public void removeMatch(Match match) {
         matches.remove(match.getIdMatch());
     }
+    //endregion
 
+    //region Utils
     /**
      * Permet de savoir si l'arbitre est disponible à une date donnée
      * @param date date
@@ -147,4 +155,5 @@ public class Arbitre implements Serializable {
         }
         return true;
     }
+    //endregion
 }

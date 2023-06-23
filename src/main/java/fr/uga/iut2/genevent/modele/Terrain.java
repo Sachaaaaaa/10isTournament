@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.TreeSet;
 
 /**
- * Cette classe représente un objet Terrain qui contient des informations sur un terrain de jeu.
+ * Représente un terrain
  */
 public class Terrain implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -17,7 +17,7 @@ public class Terrain implements Serializable {
     private HashMap<Integer, Match> matchs; // Liste des Matchs qui se déroulent sur le terrain
 
     /**
-     * Constructeur de la classe Terrain.
+     * Constructeur de la classe Terrain
      *
      * @param idTerrain    L'identifiant unique du terrain.
      * @param nom          Le nom du terrain.
@@ -31,26 +31,18 @@ public class Terrain implements Serializable {
         matchs = new HashMap<>();
     }
 
+    //region Getters
     /**
-     * Retourne le nombre de spectateurs que le terrain peut accueillir.
+     * Permet d'obtenir l'id du terrain
      *
-     * @return Le nombre de spectateurs que le terrain peut accueillir.
-     */
-    public int getNbSpectateur() {
-        return nbSpectateur;
-    }
-
-    /**
-     * Retourne l'identifiant unique du terrain.
-     *
-     * @return L'identifiant unique du terrain.
+     * @return L'id du terrain
      */
     public int getIdTerrain() {
         return idTerrain;
     }
 
     /**
-     * Retourne le nom du terrain.
+     * Permet d'obtenir le nom du terrain
      *
      * @return Le nom du terrain.
      */
@@ -59,7 +51,7 @@ public class Terrain implements Serializable {
     }
 
     /**
-     * Retourne l'adresse du terrain.
+     * Retourne Permet d'obtenir l'adresse du terrain
      * @return L'adresse du terrain.
      */
     public String getAdresse() {
@@ -67,7 +59,16 @@ public class Terrain implements Serializable {
     }
 
     /**
-     * Retourne la liste des matchs qui se déroulent sur le terrain.
+     * Permet d'obtenir le nombre de spectateurs que le terrain peut accueillir.
+     *
+     * @return Le nombre de spectateurs que le terrain peut accueillir.
+     */
+    public int getNbSpectateur() {
+        return nbSpectateur;
+    }
+
+    /**
+     * Permet d'obtenir la liste des matchs sur le terrain.
      *
      * @return La liste des matchs sur le terrain.
      */
@@ -75,12 +76,8 @@ public class Terrain implements Serializable {
         return matchs;
     }
 
-    public TreeSet<Match> getMatchsOrdonnes() {
-        return new TreeSet<>(matchs.values());
-    }
-
     /**
-     * Retourne le match correspondant à l'identifiant spécifié.
+     * Permet d'obtenir un match en fonction de son identifiant.
      *
      * @param idMatch L'identifiant du match.
      * @return Le match correspondant à l'identifiant spécifié, ou null si aucun match n'est trouvé.
@@ -89,27 +86,18 @@ public class Terrain implements Serializable {
         return matchs.get(idMatch);
     }
 
-
     /**
-     * Définit le nombre de spectateurs que le terrain peut accueillir.
-     *
-     * @param nbSpectateur Le nombre de spectateurs que le terrain peut accueillir.
+     * Permet d'obtenir la liste des matchs sur le terrain, triés par date et l'id.
+     * @return La liste des matchs sur le terrain, triés par date et l'id.
      */
-    public void setNbSpectateur(int nbSpectateur) {
-        this.nbSpectateur = nbSpectateur;
+    public TreeSet<Match> getMatchsOrdonnes() {
+        return new TreeSet<>(matchs.values());
     }
+    //endregion
 
+    //region Setters
     /**
-     * Définit le nom du terrain.
-     *
-     * @param nom Le nom du terrain.
-     */
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    /**
-     * Définit l'identifiant unique du terrain.
+     * Permets de modifier l'id du terrain
      *
      * @param idTerrain L'identifiant unique du terrain.
      */
@@ -118,7 +106,16 @@ public class Terrain implements Serializable {
     }
 
     /**
-     * Définit l'adresse du terrain.
+     * Permet de modifier le nom du terrain.
+     *
+     * @param nom Le nom du terrain.
+     */
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    /**
+     * Permet de modifier l'adresse du terrain.
      * @param adresse L'adresse du terrain.
      */
     public void setAdresse(String adresse) {
@@ -126,14 +123,31 @@ public class Terrain implements Serializable {
     }
 
     /**
-     * Ajoute un match à la liste des matchs sur le terrain.
+     * Permet de modifier le nombre de spectateurs que le terrain peut accueillir.
+     *
+     * @param nbSpectateur Le nombre de spectateurs que le terrain peut accueillir.
+     */
+    public void setNbSpectateur(int nbSpectateur) {
+        this.nbSpectateur = nbSpectateur;
+    }
+
+    /**
+     * Permet d'ajouter la liste des matchs sur le terrain.
      *
      * @param match Le match à ajouter.
      */
     public void addMatch(Match match) {
         matchs.put(match.getIdMatch(), match);
     }
+    //endregion
 
+    //region Utils
+
+    /**
+     * Permet de savoir si le terrain est disponible à une date donnée
+     * @param date La date à laquelle on veut savoir si le terrain est disponible
+     * @return true si le terrain est disponible à la date donnée, false sinon
+     */
     public boolean isDisponible(LocalDate date) {
         for (Match match : matchs.values()) {
             if (match.getDate().equals(date)) {
@@ -142,4 +156,5 @@ public class Terrain implements Serializable {
         }
         return true;
     }
+    //endregion
 }

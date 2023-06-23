@@ -259,7 +259,7 @@ public class GenEvent implements Serializable {
      * Supprime un arbitre de la liste des arbitres
      * @param idArbitre id de l'arbitre
      */
-    public void supprimerArbitre(int idArbitre){
+    public void removeArbitre(int idArbitre){
         this.arbitres.remove(idArbitre);
     }
 
@@ -268,10 +268,10 @@ public class GenEvent implements Serializable {
      * Supprime un joueur de la liste des joueurs
      * @param idJoueur id du joueur
      */
-    public void supprimerJoueur(int idJoueur){
+    public void removeJoueur(int idJoueur){
         this.joueurs.remove(idJoueur);
     }
-    public void supprimetTerrain(int idTerrain){
+    public void removeTerrain(int idTerrain){
         this.terrains.remove(idTerrain);
     }
 
@@ -279,7 +279,7 @@ public class GenEvent implements Serializable {
      * Supprime un tournoi de la liste des tournois
      * @param idTournoi id du tournoi
      */
-    public void supprimerTournoi(Integer idTournoi){
+    public void removeTounoi(Integer idTournoi){
         tournois.remove(idTournoi);
     }
     //endregion

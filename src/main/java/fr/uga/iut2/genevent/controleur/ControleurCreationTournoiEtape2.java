@@ -1,7 +1,6 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Joueur;
-import fr.uga.iut2.genevent.util.StopWatch;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
 import javafx.event.ActionEvent;
@@ -142,7 +141,7 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
 
 
         } else {
-            PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
 
