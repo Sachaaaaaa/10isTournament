@@ -10,7 +10,7 @@ import javafx.scene.control.TextArea;
 import java.io.IOException;
 
 public class ControleurCreationTournoiEtape5 extends AbstractControleur {
-    @FXML private Button boutonValiderEtape5;
+    @FXML private Button boutonvaliderEtape;
     @FXML private TextArea recap;
 
     private ControleurCreationTournoiEtape1 etape1;
@@ -18,12 +18,7 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
 
 
     @FXML
-    private void validerEtape5(ActionEvent event) throws IOException {
-
-        // 4 --> Valider ?
-        // 3 --> Valider ?*
-        // 2 --> Valider ?
-
+    private void validerEtape(ActionEvent event) throws IOException {
         if (etape1.getControleur(ControleurCreationTournoiEtape4.class).getValiderEtape4() && etape1.getControleur(ControleurCreationTournoiEtape3.class).getValiderEtape() && etape1.getControleur(ControleurCreationTournoiEtape2.class).getValiderEtape()){
             // Créer le tournoi.
             getGenEvent().creerTournoi(etape1.getInfoTournoi());
