@@ -99,21 +99,46 @@ public class Arbitre implements Serializable {
         this.idArbitre=idArbitre;
     }
 
+    /**
+     * Permet d'ajouter un tournoi auquel l'arbitre participe
+     * @param tournoi tournoi
+     */
+
     public void ajouterTournoi(Tournoi tournoi) {
         tournois.put(tournoi.getIdTournoi(), tournoi);
     }
+
+    /**
+     * Permet de supprimer un tournoi auquel l'arbitre participe
+     * @param tournoi tournoi
+     */
 
     public void removeTournoi(Tournoi tournoi) {
         tournois.remove(tournoi.getIdTournoi());
     }
 
+    /**
+     * Permet d'ajouter un match auquel l'arbitre participe
+     * @param match match
+     */
+
     public void addMatch(Match match) {
         matches.put(match.getIdMatch(), match);
     }
+
+    /**
+     * Permet de supprimer un match auquel l'arbitre participe
+     * @param match match
+     */
     public void removeMatch(Match match) {
         matches.remove(match.getIdMatch());
     }
 
+    /**
+     * Permet de savoir si l'arbitre est disponible à une date donnée
+     * @param date date
+     * @return true si l'arbitre est disponible, false sinon
+     */
     public boolean isDisponible(LocalDate date) {
         for (Match match : matches.values()) {
             if (match.getDate().equals(date)) {
