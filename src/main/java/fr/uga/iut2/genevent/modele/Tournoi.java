@@ -1,9 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
-import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
-import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
+import fr.uga.iut2.genevent.exceptions.*;
 import fr.uga.iut2.genevent.vue.IHM;
 
 import java.io.Serializable;
@@ -319,7 +316,7 @@ public class Tournoi implements Serializable {
      * @throws NombreTerrainsException s'il n'y a pas assez de terrains
      * @throws NombreArbitresException s'il n'y a pas assez d'arbitres
      */
-    public void generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
+    public TreeSet<Match> generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException, TournoiFiniException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
         }
@@ -330,6 +327,8 @@ public class Tournoi implements Serializable {
         if (terrains.isEmpty()) {
             throw new NombreTerrainsException("Il n'y a pas de terrains, le tournoi ne peut pas se lancer.");
         }
+
+        TreeSet<Match> matchs = new TreeSet<>();
 
         // Prends tous les joueurs.
         ArrayList<Joueur> possible = getJoueurs();
@@ -344,7 +343,7 @@ public class Tournoi implements Serializable {
         }
 
         if (possible.size() <= 1) {
-            throw new NombreJoueursException("Le tournoi est fini, il n'est pas possible de générer des matchs.");
+            throw new TournoiFiniException("Le tournoi est fini, il n'est pas possible de générer des matchs.");
         }
 
         int numMatchs = (int)(possible.size() / 2);
@@ -375,8 +374,10 @@ public class Tournoi implements Serializable {
             possible.remove(joueurA);
             possible.remove(joueurB);
 
-            creerMatch(joueurA, joueurB, etape, date, arbitre, terrain);
+            matchs.add(creerMatch(joueurA, joueurB, etape, date, arbitre, terrain));
         }
+
+        return matchs;
     }
 
 }
