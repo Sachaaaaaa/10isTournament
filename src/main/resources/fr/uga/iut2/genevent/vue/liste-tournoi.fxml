@@ -22,9 +22,9 @@
             <GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                <columnConstraints>
                   <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="120.0" />
+                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="120.0" />
+                  <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="120.0" prefWidth="120.0" />
                   <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                   <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="50.0" />
                   <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="200.0" prefWidth="50.0" />
@@ -34,9 +34,9 @@
                </rowConstraints>
                <children>
                   <Label styleClass="en_tete_list" text="Nom" />
-                  <Label layoutX="69.0" layoutY="27.0" styleClass="en_tete_list" text="Nb Joueurs" GridPane.columnIndex="1" />
-                  <Label layoutX="196.0" layoutY="27.0" styleClass="en_tete_list" text="Nb Arbitres" GridPane.columnIndex="2" />
-                  <Label layoutX="69.0" layoutY="27.0" styleClass="en_tete_list" text="Nb Terrains" GridPane.columnIndex="3" />
+                  <Label layoutX="69.0" layoutY="27.0" styleClass="en_tete_list" text="Nombre  de  joueurs" GridPane.columnIndex="1" />
+                  <Label layoutX="196.0" layoutY="27.0" styleClass="en_tete_list" text="Nombre d'arbitres" GridPane.columnIndex="2" />
+                  <Label layoutX="69.0" layoutY="27.0" styleClass="en_tete_list" text="Nombre de terrains" GridPane.columnIndex="3" />
                   <Button fx:id="btnAncien" minWidth="180.0" mnemonicParsing="false" onAction="#updateAncien" prefHeight="28.0" prefWidth="78.0" styleClass="btn_fonctionnel" text="Afficher anciens tournois" GridPane.columnIndex="6">
                      <GridPane.margin>
                         <Insets bottom="5.0" />
