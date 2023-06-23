@@ -44,29 +44,12 @@ public class Joueur implements Serializable {
     }
 
     //region Getters
-
     /**
-     * Permet d'obtenir le mail
-     * @return mail du joueur
+     * Permet d'obtenir l'id
+     * @return id du joueur
      */
-    public String getMail() {
-        return mail;
-    }
-
-    /**
-     * Permet d'obtenir le sexe
-     * @return sexe du joueur
-     */
-    public int getSexe() {
-        return sexe;
-    }
-
-    /**
-     * Permet d'obtenir le prénom
-     * @return prénom du joueur
-     */
-    public String getPrenom() {
-        return prenom;
+    public int getIdJoueur() {
+        return idJoueur;
     }
 
     /**
@@ -78,11 +61,27 @@ public class Joueur implements Serializable {
     }
 
     /**
-     * Permet d'obtenir l'id
-     * @return id du joueur
+     * Permet d'obtenir le prénom
+     * @return prénom du joueur
      */
-    public int getIdJoueur() {
-        return idJoueur;
+    public String getPrenom() {
+        return prenom;
+    }
+
+    /**
+     * Permet d'obtenir le sexe
+     * @return sexe du joueur
+     */
+    public int getSexe() {
+        return sexe;
+    }
+
+    /**
+     * Permet d'obtenir le mail
+     * @return mail du joueur
+     */
+    public String getMail() {
+        return mail;
     }
 
     /**
@@ -97,16 +96,8 @@ public class Joueur implements Serializable {
      * Permet d'obtenir les matchs auxquels le joueur participe/a participé
      * @return matches du joueur
      */
-    public ArrayList<Match> getMatches() {
+    public ArrayList<Match> getMatchs() {
         return new ArrayList<>(matches.values());
-    }
-
-    /**
-     * Permet d'obtenir les tournois auxquels le joueur participe/a participé
-     * @return tournois du joueur
-     */
-    public ArrayList<Tournoi> getTournois() {
-        return new ArrayList<>(tournois.values());
     }
 
     //endregion
@@ -175,6 +166,7 @@ public class Joueur implements Serializable {
     }
     //endregion
 
+    //region Add
     /**
      * Ajoute un match auquel le joueur participe
      * @param match match
@@ -182,33 +174,8 @@ public class Joueur implements Serializable {
     public void addMatch(Match match) {
         matches.put(match.getIdMatch(), match);
     }
+    //endregion
 
-    /**
-     * Ajoute un tournoi auquel le joueur participe
-     * @param tournoi tournoi
-     */
-    public void addTournoi(Tournoi tournoi) {
-        tournois.put(tournoi.getIdTournoi(), tournoi);
-    }
-
-    /**
-     * Supprime un tournoi auquel le joueur participe
-     * @param tournoi tournoi
-     */
-    public void removeTournoi(Tournoi tournoi) {
-        tournois.remove(tournoi.getIdTournoi());
-    }
-
-    @Override
-    public String toString() {
-        return "Joueur{" +
-                "idJoueur=" + idJoueur +
-                ", nom='" + nom + '\'' +
-                ", prenom='" + prenom + '\'' +
-                ", sexe=" + sexe +
-                ", mail='" + mail + '\'' +
-                '}';
-    }
 
     /**
      * Permet de savoir si le joueur est disponible à la date donnée
@@ -223,4 +190,17 @@ public class Joueur implements Serializable {
         }
         return true;
     }
+
+    @Override
+    public String toString() {
+        return "Joueur{" +
+                "idJoueur=" + idJoueur +
+                ", nom='" + nom + '\'' +
+                ", prenom='" + prenom + '\'' +
+                ", sexe=" + sexe +
+                ", mail='" + mail + '\'' +
+                '}';
+    }
+
+
 }

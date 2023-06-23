@@ -11,10 +11,11 @@ import java.util.HashMap;
  */
 public class Arbitre implements Serializable {
     private static final long serialVersionUID = 1L;
+    private int idArbitre;
     private String nom;
     private String prenom;
     private String mail;
-    private int idArbitre;
+
     private final HashMap<Integer, Tournoi> tournois;
     private final HashMap<Integer, Match> matches;
 
@@ -36,6 +37,14 @@ public class Arbitre implements Serializable {
     }
 
     //region Getters
+
+    /**
+     * Permet d'obtenir l'id de l'arbitre
+     * @return id de l'arbitre
+     */
+    public int getIdArbitre() {
+        return idArbitre;
+    }
 
     /**
      * Permet d'obtenir le nom de l'arbitre
@@ -61,16 +70,10 @@ public class Arbitre implements Serializable {
         return mail;
     }
 
-    /**
-     * Permet d'obtenir l'id de l'arbitre
-     * @return id de l'arbitre
-     */
-    public int getIdArbitre() {
-        return idArbitre;
-    }
+
     //endregion
 
-    //region Getters
+    //region Setters
     /**
      * Permet de modifier le nom de l'arbitre
      * @param nom de l'arbitre
@@ -106,15 +109,6 @@ public class Arbitre implements Serializable {
 
     //region Add
     /**
-     * Permet d'ajouter un tournoi auquel l'arbitre participe
-     * @param tournoi tournoi
-     */
-
-    public void addTournoi(Tournoi tournoi) {
-        tournois.put(tournoi.getIdTournoi(), tournoi);
-    }
-
-    /**
      * Permet d'ajouter un match auquel l'arbitre participe
      * @param match match
      */
@@ -125,19 +119,11 @@ public class Arbitre implements Serializable {
 
     //region Remove
     /**
-     * Permet de supprimer un tournoi auquel l'arbitre participe
-     * @param tournoi tournoi
-     */
-    public void removeTournoi(Tournoi tournoi) {
-        tournois.remove(tournoi.getIdTournoi());
-    }
-
-    /**
      * Permet de supprimer un match auquel l'arbitre participe
-     * @param match match
+     * @param idMatch id du match
      */
-    public void removeMatch(Match match) {
-        matches.remove(match.getIdMatch());
+    public void removeMatch(int idMatch) {
+        matches.remove(idMatch);
     }
     //endregion
 

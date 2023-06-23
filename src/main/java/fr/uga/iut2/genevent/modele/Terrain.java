@@ -2,6 +2,7 @@ package fr.uga.iut2.genevent.modele;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.TreeSet;
 
@@ -10,10 +11,11 @@ import java.util.TreeSet;
  */
 public class Terrain implements Serializable {
     private static final long serialVersionUID = 1L;
-    private int nbSpectateur; // nombre de spectateur pouvant être accueilli sur le terrain
+    private int idTerrain; // identifiant du terrain
     private String nom; // nom du terrain
     private String adresse; // adresse du terrain
-    private int idTerrain; // identifiant du terrain
+    private int nbSpectateur; // nombre de spectateurs pouvant être accueilli sur le terrain
+
     private HashMap<Integer, Match> matchs; // Liste des Matchs qui se déroulent sur le terrain
 
     /**
@@ -72,19 +74,10 @@ public class Terrain implements Serializable {
      *
      * @return La liste des matchs sur le terrain.
      */
-    public HashMap<Integer, Match> getListeMatchs() {
-        return matchs;
+    public ArrayList<Match> getListeMatchs() {
+        return new ArrayList<>(matchs.values());
     }
 
-    /**
-     * Permet d'obtenir un match en fonction de son identifiant.
-     *
-     * @param idMatch L'identifiant du match.
-     * @return Le match correspondant à l'identifiant spécifié, ou null si aucun match n'est trouvé.
-     */
-    public Match getMatch(int idMatch) {
-        return matchs.get(idMatch);
-    }
 
     /**
      * Permet d'obtenir la liste des matchs sur le terrain, triés par date et l'id.

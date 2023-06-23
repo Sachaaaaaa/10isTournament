@@ -20,10 +20,10 @@ public class GenEvent implements Serializable {
     private final Map<Integer, Joueur> joueurs;
     private final Map<Integer, Arbitre> arbitres;
 
-    private int idJoueur = 0;
-    private int idArbitre = 0;
-    private int idTerrain = 0;
-    private int idTournoi = 0;
+    private int counterIdJoueur = 0;
+    private int counterIdArbitre = 0;
+    private int counterIdTerrain = 0;
+    private int counterIdTournoi = 0;
 
     public GenEvent() {
         this.terrains = new HashMap<>();
@@ -168,7 +168,7 @@ public class GenEvent implements Serializable {
      * @return tournoi créé
      */
     public Tournoi creerTournoi(String nom, String lieu, LocalDate date) {
-        int id = idTournoi++;
+        int id = counterIdTournoi++;
         Tournoi tournoi = new Tournoi(this, nom, lieu, id, date);
         tournois.put(id, tournoi);
         return tournoi;
@@ -180,7 +180,7 @@ public class GenEvent implements Serializable {
      * @return tournoi créé
      */
     public Tournoi creerTournoi(IHM.InfosTournoi info) {
-        int id = idTournoi++;
+        int id = counterIdTournoi++;
         Tournoi tournoi = new Tournoi(this, info);
         tournois.put(id, tournoi);
         return tournoi;
@@ -205,7 +205,7 @@ public class GenEvent implements Serializable {
         joueurB.addMatch(match);
         terrain.addMatch(match);
         arbitre.addMatch(match);
-        // tournoi ajoute le match lui même.
+        // tournoi ajoute le match lui-même.
 
         return match;
     }
@@ -219,9 +219,9 @@ public class GenEvent implements Serializable {
      * @return joueur créé
      */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
-        Joueur joueur = new Joueur(idJoueur, nom, prenom, sexe, mail);
-        joueurs.put(idJoueur, joueur);
-        idJoueur++;
+        Joueur joueur = new Joueur(counterIdJoueur, nom, prenom, sexe, mail);
+        joueurs.put(counterIdJoueur, joueur);
+        counterIdJoueur++;
         return joueur;
     }
 
@@ -233,9 +233,9 @@ public class GenEvent implements Serializable {
      * @return terrain créé
      */
     public Terrain creerTerrain(String nom, String adresse, int nbSpectateurs) {
-        Terrain terrain = new Terrain(idTerrain, nom, adresse ,nbSpectateurs);
+        Terrain terrain = new Terrain(counterIdTerrain, nom, adresse ,nbSpectateurs);
         terrains.put(terrain.getIdTerrain(), terrain);
-        idTerrain++;
+        counterIdTerrain++;
         return terrain;
     }
 
@@ -247,9 +247,9 @@ public class GenEvent implements Serializable {
      * @return arbitre créé
      */
     public Arbitre creerArbitre(String nom, String prenom, String mail) {
-        Arbitre arbitre = new Arbitre(idArbitre, nom, prenom, mail);
-        arbitres.put(idArbitre, arbitre);
-        idArbitre++;
+        Arbitre arbitre = new Arbitre(counterIdArbitre, nom, prenom, mail);
+        arbitres.put(counterIdArbitre, arbitre);
+        counterIdArbitre++;
         return arbitre;
     }
     //endregion
@@ -279,7 +279,7 @@ public class GenEvent implements Serializable {
      * Supprime un tournoi de la liste des tournois
      * @param idTournoi id du tournoi
      */
-    public void removeTounoi(Integer idTournoi){
+    public void removeTounoi(int idTournoi){
         this.tournois.remove(idTournoi);
     }
     //endregion
