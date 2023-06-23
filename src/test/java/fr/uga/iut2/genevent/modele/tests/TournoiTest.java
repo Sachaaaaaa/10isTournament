@@ -47,21 +47,21 @@ class TournoiTest {
                 tournoi.generateMatchs();
             }
 
-        }, "L'arborescence ne peut pas être créer s'il n'y a pas assez de joueurs");
+        }, "L'arborescence ne peut pas être créée s'il n'y a pas assez de joueurs");
 
         assertThrows(NombreArbitresException.class, () ->{
             GenEvent genEvent = new GenEvent();
             Tournoi tournoi = Utils.generateRandomTournoi(genEvent);
             Utils.populateTournoi(genEvent, tournoi, 16, 0, 1);
             tournoi.generateMatchs();
-        }, "L'arborescence ne peut pas être créer s'il n'y a pas assez d'arbitres");
+        }, "L'arborescence ne peut pas être créée s'il n'y a pas assez d'arbitres");
 
         assertThrows(NombreTerrainsException.class, () -> {
             GenEvent genEvent = new GenEvent();
             Tournoi tournoi = Utils.generateRandomTournoi(genEvent);
             Utils.populateTournoi(genEvent, tournoi, 16, 1, 0);
             tournoi.generateMatchs();
-        }, "L'arborescence ne peut pas être créer s'il n'y a pas assez de terrains");
+        }, "L'arborescence ne peut pas être créée s'il n'y a pas assez de terrains");
 
 
         assertThrows(MatchPasFiniException.class, () -> {
@@ -70,7 +70,7 @@ class TournoiTest {
             Utils.populateTournoi(genEvent, tournoi, 16, 1, 1);
             tournoi.generateMatchs();
             tournoi.generateMatchs();
-        }, "L'arborescence ne peut pas être créer si les matchs précedents n'ont pas été finis");
+        }, "L'arborescence ne peut pas être créée si les matchs précédents n'ont pas été finis");
 
         TestNombreMatch(8, 4, 2, 1);
         TestNombreMatch(9, 4, 2, 1, 1);
