@@ -253,7 +253,7 @@ public class Tournoi implements Serializable {
      */
     public void addArbitre(Arbitre arbitre) {
         arbitres.put(arbitre.getIdArbitre(), arbitre);
-        arbitre.ajouterTournoi(this);
+        arbitre.addTournoi(this);
     }
 
     /**

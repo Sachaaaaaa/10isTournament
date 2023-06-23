@@ -259,16 +259,15 @@ public class Match implements Comparable<Match>, Serializable {
         score[1] = scoreJoueurB;
     }
 
-
-    //endregion
-
-    //region Utils
     /**
      * Permet de modifier l'id du Match
      */
     public void setIdMatch(int idMatch) {
         this.idMatch = idMatch;
     }
+
+    //endregion
+    //region Utils
 
     @Override
     public int compareTo(Match o) {

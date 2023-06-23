@@ -121,7 +121,7 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
             afficherArbitres(getGenEvent().getArbitres(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
 
         } else {
-            PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
 }

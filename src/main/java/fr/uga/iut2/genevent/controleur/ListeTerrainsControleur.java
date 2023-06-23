@@ -4,11 +4,13 @@ import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -16,6 +18,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
+import java.util.function.UnaryOperator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ListeTerrainsControleur extends AbstractControleur {
 
@@ -66,7 +71,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
 
 
-            Button edit = PropsUtils.createEditButton();
+            Button edit = PropsUtils.createEditBoutton();
             edit.setOnAction(event -> {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_TERRAIN));
                 PopUpModifierTerrainControlleur ctrl = new PopUpModifierTerrainControlleur();
@@ -90,15 +95,15 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
 
 
-            Button remove = PropsUtils.createSupprimerButton();
+            Button remove = PropsUtils.createSupprimerBoutton();
             remove.setOnAction(event -> {
-                Alert alert = PropsUtils.createSuppressionAlert();
+                Alert alert = PropsUtils.createAlertSupression();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
                         tournoiSpecifique.removeTerrain(t.getIdTerrain());
                     } else {
-                        getGenEvent().supprimetTerrain(t.getIdTerrain());
+                        getGenEvent().removeTerrain(t.getIdTerrain());
                     }
                     afficherTerrains();
                 }
@@ -131,8 +136,18 @@ public class ListeTerrainsControleur extends AbstractControleur {
             PropsUtils.createAlertInfo().showAndWait();
 
         } else {
-            PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
+    }
+    @FXML
+    private void onKeyPressedNbPlaces(KeyEvent event) {
+        // Enregistrer la position du curseur
+        int caretPosition = tfNbPlaces.getCaretPosition();
+        // Appliquer la modification du texte
+        String result = tfNbPlaces.getText().replaceAll("\\D+", "");
+        tfNbPlaces.setText(result);
+        // Restaurer la position du curseur
+        tfNbPlaces.positionCaret(caretPosition);
     }
 
 }

@@ -54,7 +54,7 @@ public class ListeArbitresControleur extends AbstractControleur {
             PropsUtils.createAlertInfo().showAndWait();
 
         } else {
-            PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
 
@@ -98,7 +98,7 @@ public class ListeArbitresControleur extends AbstractControleur {
             ligne.addColumn(2, mail);
             ligne.getColumnConstraints().add(new ColumnConstraints(150));
 
-            Button edit = PropsUtils.createEditButton();
+            Button edit = PropsUtils.createEditBoutton();
             edit.setOnAction(event -> {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_ARBITRE));
                 PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
@@ -119,15 +119,15 @@ public class ListeArbitresControleur extends AbstractControleur {
                 });
             });
 
-            Button remove = PropsUtils.createSupprimerButton();
+            Button remove = PropsUtils.createSupprimerBoutton();
             remove.setOnAction(event -> {
-                Alert alert = PropsUtils.createSuppressionAlert();
+                Alert alert = PropsUtils.createAlertSupression();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
                         tournoiSpecifique.removeArbitre(a.getIdArbitre());
                     } else {
-                        getGenEvent().supprimerArbitre(a.getIdArbitre());
+                        getGenEvent().removeArbitre(a.getIdArbitre());
                     }
 
                     afficherArbitres();
