@@ -76,7 +76,7 @@
                                 <Insets right="10.0" />
                             </GridPane.margin>
                         </Button>
-                        <Button mnemonicParsing="false" styleClass="btn_annuler" stylesheets="@../css/style.css" text="Annuler">
+                        <Button mnemonicParsing="false" onAction="#annulerCreationTournoi" styleClass="btn_annuler" stylesheets="@../css/style.css" text="Annuler">
                             <GridPane.margin>
                                 <Insets left="10.0" />
                             </GridPane.margin>

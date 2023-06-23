@@ -82,11 +82,14 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         if (Utils.correctInputTournoi(nomTournoi, lieuTournoi, dateTournoi)) {
             //Créer une instance d'info tournoi à l'aide des informations données
             infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), dateTournoi.getValue());
-
             goToEtape2();
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
         }
+    }
+    @FXML
+    private void annulerCreationTournoi(ActionEvent event) throws IOException{
+        getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
     }
 
     public void goToEtape2() throws IOException {

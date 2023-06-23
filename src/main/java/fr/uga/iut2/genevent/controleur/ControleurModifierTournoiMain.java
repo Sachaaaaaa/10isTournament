@@ -30,7 +30,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
         super.init(controleur);
         tournoiSpecifique = tournoi;
         // Active la confirmation de changement de fenêtre
-        controleur.setConfirmation(true);
+        controleur.setConfirmation(false);
     }
 
     @FXML

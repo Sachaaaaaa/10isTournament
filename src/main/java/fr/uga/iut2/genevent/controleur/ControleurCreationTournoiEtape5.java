@@ -27,8 +27,7 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
         if (etape1.getControleur(ControleurCreationTournoiEtape4.class).getValiderEtape4() && etape1.getControleur(ControleurCreationTournoiEtape3.class).getValiderEtape() && etape1.getControleur(ControleurCreationTournoiEtape2.class).getValiderEtape()){
             // Créer le tournoi.
             getGenEvent().creerTournoi(etape1.getInfoTournoi());
-
-            getControleurMenuBar().loadContent(CHEMIN_HOME_FINAL,new HomeFinalControleur());
+            getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI,new ListeTournoiControleur());
         } else {
             System.out.println("pas validay");
             Alert alert = new Alert(Alert.AlertType.WARNING);
