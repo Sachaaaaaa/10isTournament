@@ -48,7 +48,7 @@
                      <padding>
                         <Insets left="10.0" />
                      </padding></Label>
-                  <Label layoutX="310.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="mail" GridPane.columnIndex="2">
+                  <Label layoutX="310.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="Mail" GridPane.columnIndex="2">
                      <padding>
                         <Insets left="10.0" />
                      </padding></Label>
