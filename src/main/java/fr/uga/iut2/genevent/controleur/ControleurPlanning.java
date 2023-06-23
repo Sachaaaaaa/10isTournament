@@ -35,8 +35,9 @@ public class ControleurPlanning extends AbstractControleur {
     private StackPane conteneurPlanning;
 
 
-
-
+    /**
+     * Permet de charger la scene et de créer un planning pour chaque terrain
+     */
     @FXML
     public void initialize(){
         Border border = new Border(new BorderStroke(Color.web("#e3e8ed"), BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT));

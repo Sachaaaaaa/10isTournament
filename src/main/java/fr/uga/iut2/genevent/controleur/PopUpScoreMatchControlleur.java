@@ -24,7 +24,7 @@ public class PopUpScoreMatchControlleur extends AbstractControleur {
 
 
     /**
-     * Initialise le controleur
+     * initialise la fenêtre
      */
     @FXML
     private void initialize(){
@@ -32,6 +32,12 @@ public class PopUpScoreMatchControlleur extends AbstractControleur {
         //tfNom.setText(getGenEvent().getArbitre(idArbitre).getNom());
         //tfMail.setText(getGenEvent().getArbitre(idArbitre).getMail());
     }
+
+    /**
+     * Initialise le contrôleur
+     * @param controleurMenuBar Controleur principal
+     * @param match Match à modifier
+     */
     public void init(ControleurMenuBar controleurMenuBar, Match match){
         super.init(controleurMenuBar);
         this.match=match;
@@ -44,6 +50,11 @@ public class PopUpScoreMatchControlleur extends AbstractControleur {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();
         stage.close();
     }
+
+    /**
+     * Gère le clique sur le bouton valider
+     * @param event
+     */
     @FXML
     private void btnValider(ActionEvent event) {
         match.setScore(Integer.parseInt(tfJoueurA.getText()), Integer.parseInt(tfJoueurB.getText()));

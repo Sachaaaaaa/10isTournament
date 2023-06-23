@@ -35,15 +35,27 @@ public class ListeArbitresControleur extends AbstractControleur {
     // Si on est dans le cadre d'un tournoi spécifique
     private Tournoi tournoiSpecifique = null;
 
+    /**
+     * permet de charger la scene de la liste des arbitres
+     */
     @FXML
     private void initialize() {
         afficherArbitres();
     }
+
+    /**
+     * Initialise le controleur
+     * @param controleur le contrôleur principal
+     * @param tournoi le tournoi spécifique
+     */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         this.tournoiSpecifique = tournoi;
     }
 
+    /**
+     * Fonction qui permet d'ajouter un arbitre à l'application
+     */
     @FXML
     private void onClickAjouter(){
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
@@ -58,21 +70,9 @@ public class ListeArbitresControleur extends AbstractControleur {
         }
     }
 
-    @FXML
-    private void modifierArbitre() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_ARBITRE));
-        System.out.println("la");
-        PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
-        fxmlLoader.setController(ctrl);
-        ctrl.init(getControleurMenuBar());
-
-        Stage stage = new Stage();
-        Scene scene = new Scene(fxmlLoader.load());
-        stage.setScene(scene);
-        stage.show();
-    }
-
-
+    /**
+     * Permet d'afficher la liste des arbitres dans le conteneur vbListeArbitres
+     */
     private void afficherArbitres() {
         vbListeArbitres.getChildren().clear();
 
@@ -104,7 +104,6 @@ public class ListeArbitresControleur extends AbstractControleur {
                 PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), a.getIdArbitre());
-
                 Stage stage = new Stage();
                 Scene scene = null;
                 try {
