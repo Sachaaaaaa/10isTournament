@@ -66,7 +66,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
 
 
-            Button edit = PropsUtils.createEditButton();
+            Button edit = PropsUtils.createEditBoutton();
             edit.setOnAction(event -> {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_TERRAIN));
                 PopUpModifierTerrainControlleur ctrl = new PopUpModifierTerrainControlleur();
@@ -90,15 +90,15 @@ public class ListeTerrainsControleur extends AbstractControleur {
 
 
 
-            Button remove = PropsUtils.createSupprimerButton();
+            Button remove = PropsUtils.createSupprimerBoutton();
             remove.setOnAction(event -> {
-                Alert alert = PropsUtils.createSuppressionAlert();
+                Alert alert = PropsUtils.createAlertSupression();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
                         tournoiSpecifique.removeTerrain(t.getIdTerrain());
                     } else {
-                        getGenEvent().supprimetTerrain(t.getIdTerrain());
+                        getGenEvent().removeTerrain(t.getIdTerrain());
                     }
                     afficherTerrains();
                 }
@@ -131,7 +131,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
             PropsUtils.createAlertInfo().showAndWait();
 
         } else {
-            PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
 
