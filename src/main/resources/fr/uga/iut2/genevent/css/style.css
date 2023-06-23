@@ -139,7 +139,7 @@
 
 /* 3.1/  Text Fields */
 .tf_a_remplir{
-    -fx-text-fill: #AAA;
+    -fx-text-fill: black;
 }
 
 .tf_popup {
