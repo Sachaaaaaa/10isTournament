@@ -60,8 +60,6 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML
     private void initialize(){
         afficherJoueurs(getGenEvent().getJoueurs());
-
-
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
 

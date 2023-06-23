@@ -86,7 +86,7 @@ public class ControleurMenuBar {
         contenuPane.getChildren().clear();
         contenuPane.getChildren().add(pane);
     }
-    private void loadContentAvecControleurPrecharge(String scene, AbstractControleur controleur) {
+    public void loadContentAvecControleurPrecharge(String scene, AbstractControleur controleur) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(scene));
         loader.setController(controleur);
         try {

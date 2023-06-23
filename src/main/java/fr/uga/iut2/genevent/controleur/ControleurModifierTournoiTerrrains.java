@@ -12,11 +12,15 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         tournoiSpecifique = tournoi;
-        // Active la confirmation de changement de fenêtre
-        controleur.setConfirmation(true);
+    }
+    @FXML
+    private void OnClickRechercher(Event e) {
+
     }
     @FXML
     private void onbtnRetour() throws IOException {
-        getControleurMenuBar().loadContent(CHEMIN_MODIFIER_TOURNOI_MAIN, new ControleurModifierTournoiMain());
+        ControleurModifierTournoiMain controleur = new ControleurModifierTournoiMain();
+        controleur.init(getControleurMenuBar(), tournoiSpecifique);
+        getControleurMenuBar().loadContentAvecControleurPrecharge(CHEMIN_MODIFIER_TOURNOI_MAIN, controleur);
     }
 }
