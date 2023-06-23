@@ -53,7 +53,7 @@ public class ControleurModifierTournoiJoueurs extends AbstractControleur{
                 if (checkBox.isSelected()) {
                     tournoiSpecifique.addJoueur(joueur);
                 } else {
-                    tournoiSpecifique.removeJoueur(joueur);
+                    tournoiSpecifique.removeJoueur(joueur.getIdJoueur());
                 }
             });
 
