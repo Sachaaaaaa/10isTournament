@@ -3,6 +3,7 @@
     Orange: #e28743
     Vert: #1AAE9F
     Violet: #6558F5
+    Jaune: #FFE633
 */
 
 /* 1/ -------------------------- BACKGROUND DE L'APPLICATION --------------------------*/
@@ -52,11 +53,29 @@
     -fx-background-color: #FAE6D8;
 }
 
+.btn_home {
+    -fx-font-size: 2em;
+    -fx-background-radius: 20px;
+    -fx-background-color: #FFE633;
+    -fx-border-color:white;
+    -fx-border-radius:20px;
+    -fx-text-fill: white;
+    -fx-opacity:0.90;
+}
+
+.btn_home:hover {
+    -fx-background-radius: 20px;
+    -fx-background-color: white;
+    -fx-border-radius:20px;
+    -fx-border-color:#FFE633;
+    -fx-text-fill: #FFE633;
+}
+
 
 .item_list_tournoi{
     -fx-border-color: #AAA;
     -fx-border-width: 1px;
-    -fx-border-radius: 5px;
+    -fx-radius: 5px;
 }
 
 /* 3/ -------------------------- BOUTONS DE L'APPLICATION --------------------------*/
