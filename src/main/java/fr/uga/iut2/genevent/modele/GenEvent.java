@@ -9,7 +9,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
 
-
+/**
+ * Cette classe contient les données de l'application.
+ */
 public class GenEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
@@ -33,34 +35,75 @@ public class GenEvent implements Serializable {
 
         creerTournoi("RG", "Grenoble", LocalDate.of(2021, 1, 1));
     }
-
-    public boolean ajouteUtilisateur(String email, String nom, String prenom) {
-        throw new UnsupportedOperationException("Pas implementé!");
-    }
-
     //region Getters
+
+    /**
+     * Permet d'avoir les terrains enregistrés dans l'application
+     * @return liste de terrains
+     */
     public ArrayList<Terrain> getTerrains() {
         return new ArrayList<>(terrains.values());
     }
+
+    /**
+     * Permet d'avoir un terrain enregistré dans l'application à partir de son id
+     * @param idTerrain id du terrain
+     * @return terrain
+     */
     public Terrain getTerrain(int idTerrain) {
         return terrains.get(idTerrain);
     }
 
+    /**
+     * Permet d'avoir les joueurs enregistrés dans l'application
+     * @return liste de joueurs
+     */
     public ArrayList<Joueur> getJoueurs() {
         return new ArrayList<>(joueurs.values());
     }
+
+    /**
+     * Permet d'avoir un joueur enregistré dans l'application à partir de son id
+     * @param idJoueur id du joueur
+     * @return joueur
+     */
     public Joueur getJoueur(int idJoueur) {
         return joueurs.get(idJoueur);
     }
 
+    /**
+     * Permet d'avoir les arbitres enregistrés dans l'application
+     * @return liste d'arbitres
+     */
     public ArrayList<Arbitre> getArbitres() {
         return new ArrayList<>(arbitres.values());
     }
 
+    /**
+     * Permet d'avoir un arbitre enregistré dans l'application à partir de son id
+     * @param idArbitre id de l'arbitre
+     * @return arbitre
+     */
+    public Arbitre getArbitre(int idArbitre) {
+        return arbitres.get(idArbitre);
+    }
+
+    /**
+     * Permet d'avoir les tournois enregistrés dans l'application
+     * @return liste de tournois
+     */
     public ArrayList<Tournoi> getTournois() {
         return new ArrayList<>(tournois.values());
     }
 
+    /**
+     * Permet d'avoir un tournoi enregistré dans l'application à partir de son id
+     * @param idTournoi id du tournoi
+     * @return tournoi
+     */
+    public Tournoi getTournoi(int idTournoi) {
+        return tournois.get(idTournoi);
+    }
 
     //endregion
 
@@ -97,11 +140,6 @@ public class GenEvent implements Serializable {
         }
         return arbitres;
     }
-    public Arbitre getArbitre(int idArbitre) {
-        return arbitres.get(idArbitre);
-    }
-
-
 
     /**
      * Retourne une liste de terrains dont le nom contient nomContient
@@ -121,6 +159,14 @@ public class GenEvent implements Serializable {
     //endregion
 
     //region Add
+
+    /**
+     * Crée un tournoi et l'ajoute à la liste des tournois
+     * @param nom nom du tournoi
+     * @param lieu lieu du tournoi
+     * @param date date du tournoi
+     * @return tournoi créé
+     */
     public Tournoi creerTournoi(String nom, String lieu, LocalDate date) {
         int id = idTournoi++;
         Tournoi tournoi = new Tournoi(this, nom, lieu, id, date);
@@ -128,6 +174,11 @@ public class GenEvent implements Serializable {
         return tournoi;
     }
 
+    /**
+     *  Crée un tournoi et l'ajoute à la liste des tournois
+     * @param info infos du tournoi
+     * @return tournoi créé
+     */
     public Tournoi creerTournoi(IHM.InfosTournoi info) {
         int id = idTournoi++;
         Tournoi tournoi = new Tournoi(this, info);
@@ -135,7 +186,18 @@ public class GenEvent implements Serializable {
         return tournoi;
     }
 
-    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+    /**
+     * Crée un match et l'ajoute à la liste des matchs
+     * @param tournoi tournoi du match
+     * @param joueurA joueur A du match
+     * @param joueurB joueur B du match
+     * @param etape étape du match
+     * @param date date du match
+     * @param arbitre arbitre du match
+     * @param terrain terrain du match
+     * @return match créé
+     */
+    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         int id = tournoi.getIdTournoi() * 10000 + tournoi.getMatchs().size();
         Match match = new Match(joueurA, joueurB, etape, date, arbitre, terrain, tournoi, id);
 
@@ -149,12 +211,12 @@ public class GenEvent implements Serializable {
     }
 
     /**
-     * Permet de creer un joueur et de l'ajouter à la liste de joueurs
-     * @param nom
-     * @param prenom
-     * @param sexe
-     * @param mail
-     * @return le joueur en question
+     * Crée un joueur et l'ajoute à la liste de joueurs
+     * @param nom nom du joueur
+     * @param prenom prenom du joueur
+     * @param sexe sexe du joueur
+     * @param mail mail du joueur
+     * @return joueur créé
      */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
         Joueur joueur = new Joueur(idJoueur, nom, prenom, sexe, mail);
@@ -163,6 +225,13 @@ public class GenEvent implements Serializable {
         return joueur;
     }
 
+    /**
+     * Crée un joueur et l'ajoute à la liste de joueurs
+     * @param nom nom du joueur
+     * @param adresse adresse du joueur
+     * @param nbSpectateurs nombre de spectateurs du terrain
+     * @return terrain créé
+     */
     public Terrain creerTerrain(String nom, String adresse, int nbSpectateurs) {
         Terrain terrain = new Terrain(idTerrain, nom, adresse ,nbSpectateurs);
         terrains.put(terrain.getIdTerrain(), terrain);
@@ -171,11 +240,11 @@ public class GenEvent implements Serializable {
     }
 
     /**
-     * Création d'un arbitre et ajout de celui-ci à la liste des arbitres
-     * @param nom
-     * @param prenom
-     * @param mail
-     * @return l'arbitre en question
+     * Crée un arbitre et l'ajoute à la liste des arbitres
+     * @param nom nom de l'arbitre
+     * @param prenom prenom de l'arbitre
+     * @param mail mail de l'arbitre
+     * @return arbitre créé
      */
     public Arbitre creerArbitre(String nom, String prenom, String mail) {
         Arbitre arbitre = new Arbitre(idArbitre, nom, prenom, mail);
@@ -183,13 +252,12 @@ public class GenEvent implements Serializable {
         idArbitre++;
         return arbitre;
     }
-
     //endregion
 
     //region Supp
     /**
      * Supprime un arbitre de la liste des arbitres
-     * @param idArbitre id
+     * @param idArbitre id de l'arbitre
      */
     public void supprimerArbitre(int idArbitre){
         this.arbitres.remove(idArbitre);
@@ -198,7 +266,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Supprime un joueur de la liste des joueurs
-     * @param idJoueur id
+     * @param idJoueur id du joueur
      */
     public void supprimerJoueur(int idJoueur){
         this.joueurs.remove(idJoueur);
@@ -209,11 +277,10 @@ public class GenEvent implements Serializable {
 
     /**
      * Supprime un tournoi de la liste des tournois
-     * @param idTournoi id
+     * @param idTournoi id du tournoi
      */
     public void supprimerTournoi(Integer idTournoi){
         tournois.remove(idTournoi);
     }
-
     //endregion
 }

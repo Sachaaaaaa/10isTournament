@@ -36,34 +36,6 @@ public class Controleur {
         return this.genevent;
     }
 
-    public void saisirUtilisateur() {
-        this.ihm.saisirUtilisateur();
-    }
-
-    public void creerUtilisateur(IHM.InfosUtilisateur infos) {
-        boolean nouvelUtilisateur = this.genevent.ajouteUtilisateur(
-                infos.email,
-                infos.nom,
-                infos.prenom
-        );
-        if (nouvelUtilisateur) {
-            this.ihm.informerUtilisateur(
-                    "Nouvel·le utilisa·teur/trice : " + infos.prenom + " " + infos.nom + " <" + infos.email + ">",
-                    true
-            );
-        } else {
-            this.ihm.informerUtilisateur(
-                    "L'utilisa·teur/trice " + infos.email + " est déjà connu·e de GenEvent.",
-                    false
-            );
-        }
-    }
-
-    public void saisirEvenement() {
-        //this.ihm.saisirNouveauTournoi(this.genevent.getTournois().keySet());
-        throw new UnsupportedOperationException("Pas encore implementé!");
-    }
-
     public void creerTournoi(IHM.InfosNouveauTournoi infos) {
         throw new UnsupportedOperationException("Pas encore implementé!");
     }

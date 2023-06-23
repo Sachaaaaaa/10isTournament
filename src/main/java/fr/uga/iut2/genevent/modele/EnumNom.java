@@ -1,7 +1,7 @@
 package fr.uga.iut2.genevent.modele;
 
 /**
- * Cette enumeration représente les noms des different matchs (final, deli-final,...)
+ * Cette enumeration représente les noms des different matchs (final, demie-finale,...)
  */
 public enum EnumNom {
     FINAL(1),
