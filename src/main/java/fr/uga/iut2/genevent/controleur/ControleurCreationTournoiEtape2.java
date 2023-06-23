@@ -16,8 +16,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape2 extends AbstractControleur {
-    @FXML private TextField filtrePrenom;
-    @FXML private TextField filtreNom;
+    @FXML private TextField tfFiltrePrenom;
+    @FXML private TextField tfFiltreNom;
     //region addJoueur
     @FXML private TextField tfNom;
     @FXML private TextField tfPrenom;
@@ -37,7 +37,7 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     }
 
     @FXML
-    private VBox conteneurJoueurEtape2;
+    private VBox conteneurJoueurs;
 
     private ControleurCreationTournoiEtape1 etape1;
 
@@ -64,11 +64,11 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     }
 
     @FXML
-    private void OnClickRechercher(Event e) {
-        afficherJoueurs(getGenEvent().getJoueurs(filtreNom.getText(), filtrePrenom.getText()));
+    private void onClickRechercher(Event e) {
+        afficherJoueurs(getGenEvent().getJoueurs(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
     }
     private void afficherJoueurs(ArrayList<Joueur> joueurs) {
-        conteneurJoueurEtape2.getChildren().clear();
+        conteneurJoueurs.getChildren().clear();
 
         for (Joueur joueur : joueurs) {
             CheckBox checkBox = new CheckBox(joueur.getPrenom() + " " + joueur.getNom());
@@ -87,7 +87,7 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
                 }
             });
 
-            conteneurJoueurEtape2.getChildren().add(checkBox);
+            conteneurJoueurs.getChildren().add(checkBox);
         }
     }
 
@@ -115,7 +115,6 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
     @FXML
     private void validerEtape2(ActionEvent event) throws IOException {
         this.validerEtape =true;
-
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
     @FXML
@@ -139,7 +138,7 @@ public class ControleurCreationTournoiEtape2 extends AbstractControleur {
             Utils.wipeToggleGroup(toggleGroup);
 
             PropsUtils.createAlertInfo().showAndWait();
-            afficherJoueurs(getGenEvent().getJoueurs(filtreNom.getText(), filtrePrenom.getText()));
+            afficherJoueurs(getGenEvent().getJoueurs(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
 
 
         } else {

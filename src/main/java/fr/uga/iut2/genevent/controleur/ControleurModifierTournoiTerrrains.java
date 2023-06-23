@@ -14,7 +14,7 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
         tournoiSpecifique = tournoi;
     }
     @FXML
-    private void OnClickRechercher(Event e) {
+    private void onClickRechercher(Event e) {
 
     }
     @FXML

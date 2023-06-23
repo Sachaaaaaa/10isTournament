@@ -15,11 +15,11 @@ public class ControleurModifierTournoiArbitres extends AbstractControleur{
     }
 
     @FXML
-    private void OnClickRechercher(Event e){
+    private void onClickRechercher(Event e){
 
     }
     @FXML
-    private void onbtnRetour() throws IOException {
+    private void onClickValider() throws IOException {
         ControleurModifierTournoiMain controleur = new ControleurModifierTournoiMain();
         controleur.init(getControleurMenuBar(), tournoiSpecifique);
         getControleurMenuBar().loadContentAvecControleurPrecharge(CHEMIN_MODIFIER_TOURNOI_MAIN, controleur);

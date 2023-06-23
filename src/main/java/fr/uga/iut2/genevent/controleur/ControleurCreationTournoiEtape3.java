@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape3 extends AbstractControleur {
-    @FXML private TextField filtreNom;
+    @FXML private TextField tfFiltreNom;
     //region Terrain
     @FXML TextField tfNom;
     @FXML TextField tfAdresse;
@@ -64,8 +64,8 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
     @FXML
-    private void OnClickRechercher(Event e) {
-        afficherTerrains(getGenEvent().getTerrains(filtreNom.getText()));
+    private void onClickRechercher(Event e) {
+        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText()));
     }
     private void afficherTerrains(ArrayList<Terrain> terrains) {
         conteneurJoueurEtape3.getChildren().clear();
@@ -114,7 +114,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
 
             PropsUtils.createAlertInfo().showAndWait();
-            afficherTerrains(getGenEvent().getTerrains(filtreNom.getText()));
+            afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText()));
 
         } else {
             PropsUtils.createAlertErrorForm().showAndWait();
