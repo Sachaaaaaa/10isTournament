@@ -1,6 +1,7 @@
-package fr.uga.iut2.genevent.modele;
+package fr.uga.iut2.genevent.modele.tests;
 
 import fr.uga.iut2.genevent.exceptions.*;
+import fr.uga.iut2.genevent.modele.*;
 import fr.uga.iut2.genevent.util.Utils;
 import jdk.jshell.execution.Util;
 import org.junit.jupiter.api.Test;
@@ -12,8 +13,8 @@ class TournoiTest {
 
     private static void TestNombreMatch(int numJoueurs, int ...attendus) throws Exception {
         GenEvent genEvent = new GenEvent();
-        Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-        TestUtils.populateTournoi(genEvent, tournoi, numJoueurs, 1, 1);
+        Tournoi tournoi = Utils.generateRandomTournoi(genEvent);
+        Utils.populateTournoi(genEvent, tournoi, numJoueurs, 1, 1);
 
         for (int i = 0; i < attendus.length; i++) {
             TreeSet<Match> matchs = tournoi.generateMatchs();
@@ -41,8 +42,8 @@ class TournoiTest {
         assertThrows(NombreJoueursException.class, () -> {
             for (int i = 0; i < Tournoi.MIN_JOUEUR_TOURNOI; i++) {
                 GenEvent genEvent = new GenEvent();
-                Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-                TestUtils.populateTournoi(genEvent, tournoi, i, 1, 1);
+                Tournoi tournoi = Utils.generateRandomTournoi(genEvent);
+                Utils.populateTournoi(genEvent, tournoi, i, 1, 1);
                 tournoi.generateMatchs();
             }
 
@@ -50,23 +51,23 @@ class TournoiTest {
 
         assertThrows(NombreArbitresException.class, () ->{
             GenEvent genEvent = new GenEvent();
-            Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-            TestUtils.populateTournoi(genEvent, tournoi, 16, 0, 1);
+            Tournoi tournoi = Utils.generateRandomTournoi(genEvent);
+            Utils.populateTournoi(genEvent, tournoi, 16, 0, 1);
             tournoi.generateMatchs();
         }, "L'arborescence ne peut pas être créer s'il n'y a pas assez d'arbitres");
 
         assertThrows(NombreTerrainsException.class, () -> {
             GenEvent genEvent = new GenEvent();
-            Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-            TestUtils.populateTournoi(genEvent, tournoi, 16, 1, 0);
+            Tournoi tournoi = Utils.generateRandomTournoi(genEvent);
+            Utils.populateTournoi(genEvent, tournoi, 16, 1, 0);
             tournoi.generateMatchs();
         }, "L'arborescence ne peut pas être créer s'il n'y a pas assez de terrains");
 
 
         assertThrows(MatchPasFiniException.class, () -> {
             GenEvent genEvent = new GenEvent();
-            Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-            TestUtils.populateTournoi(genEvent, tournoi, 16, 1, 1);
+            Tournoi tournoi = Utils.generateRandomTournoi(genEvent);
+            Utils.populateTournoi(genEvent, tournoi, 16, 1, 1);
             tournoi.generateMatchs();
             tournoi.generateMatchs();
         }, "L'arborescence ne peut pas être créer si les matchs précedents n'ont pas été finis");

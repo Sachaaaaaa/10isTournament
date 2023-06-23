@@ -29,11 +29,6 @@ public class GenEvent implements Serializable {
         this.terrains = new HashMap<>();
         this.joueurs = new HashMap<>();
         this.arbitres = new HashMap<>();
-
-        // Ajoute un tournoi.
-        creerTournoi("Tournoi de tennis", "Grenoble", LocalDate.of(2021, 1, 1));
-
-        creerTournoi("RG", "Grenoble", LocalDate.of(2021, 1, 1));
     }
     //region Getters
 

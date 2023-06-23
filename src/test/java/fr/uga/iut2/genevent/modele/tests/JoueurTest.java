@@ -1,5 +1,7 @@
-package fr.uga.iut2.genevent.modele;
+package fr.uga.iut2.genevent.modele.tests;
 
+import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.modele.Joueur;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
