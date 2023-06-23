@@ -1,26 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="793.0">
          <children>
-            <Label text="fil d'ariane" />
+            <Label text="Arborescence">
+               <VBox.margin>
+                  <Insets left="5.0" />
+               </VBox.margin></Label>
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
                <children>
-                  <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" text="titre">
+                  <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" styleClass="title" text="Arborescence du tournoi">
                      <font>
                         <Font size="40.0" />
                      </font>
                   </Label>
                </children>
             </HBox>
-            <ScrollPane prefHeight="499.0" prefWidth="650.0">
+            <ScrollPane prefHeight="495.0" prefWidth="776.0">
                <content>
-                  <HBox fx:id="conteneur" prefHeight="407.0" prefWidth="631.0" />
+                  <HBox fx:id="conteneur" prefHeight="407.0" prefWidth="794.0" />
                </content>
             </ScrollPane>
             <HBox maxWidth="1.7976931348623157E308" prefHeight="100.0" />
