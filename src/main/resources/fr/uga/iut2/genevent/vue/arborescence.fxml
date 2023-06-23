@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
@@ -8,7 +9,10 @@
    <children>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="793.0">
          <children>
-            <Label text="Arborescence" />
+            <Label text="Arborescence">
+               <VBox.margin>
+                  <Insets left="5.0" />
+               </VBox.margin></Label>
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
                <children>
                   <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" styleClass="title" text="Arborescence du tournoi">
