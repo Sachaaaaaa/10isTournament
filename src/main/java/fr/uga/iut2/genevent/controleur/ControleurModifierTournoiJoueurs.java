@@ -32,10 +32,10 @@ public class ControleurModifierTournoiJoueurs extends AbstractControleur{
     }
     @FXML
     private void onClickRechercher(Event e) {
-        afficherJoueurs(getGenEvent().getJoueurs(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
+        lancerAffichageJoueurs();
     }
     private void lancerAffichageJoueurs() {
-        afficherJoueurs(getGenEvent().getJoueurs());
+        afficherJoueurs(getGenEvent().getJoueurs(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
     }
     private void afficherJoueurs(ArrayList<Joueur> joueurs) {
         vbConteneurJoueur.getChildren().clear();

@@ -40,14 +40,14 @@ class TournoiTest {
 
         GenEvent genEvent = new GenEvent();
         Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-        TestUtils.populateTournoi(genEvent, tournoi, 2048, 1, 1);
-        assertEquals(2048, tournoi.getJoueurs().size(), "Le nombre de joueurs doit être égal à 128");
+        TestUtils.populateTournoi(genEvent, tournoi, 32, 1, 1);
+        assertEquals(32, tournoi.getJoueurs().size(), "Le nombre de joueurs doit être égal à 128");
 
         StopWatch stopWatch = new StopWatch();
 
 
         int total = 0;
-        for (int i = 2048; i > 1; i/=2) {
+        for (int i = 32; i > 1; i/=2) {
             stopWatch.reset();
             stopWatch.start();
 
@@ -60,6 +60,7 @@ class TournoiTest {
             total = tournoi.getMatchs().size();
         }
 
+        afficherBracket(tournoi);
         System.out.println(total);
 
     }

@@ -75,13 +75,13 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
     private void onbtnModifierTerrains() throws IOException {
         ControleurModifierTournoiTerrrains controleur = new ControleurModifierTournoiTerrrains();
         controleur.init(getControleurMenuBar(), tournoiSpecifique);
-        getControleurMenuBar().loadContent(CHEMIN_MODIFIER_TOURNOI_TERRAINS, new ControleurModifierTournoiTerrrains());
+        getControleurMenuBar().loadContentAvecControleurPrecharge(CHEMIN_MODIFIER_TOURNOI_TERRAINS, controleur);
     }
     @FXML
     private void onbtnModifierArbitres() throws IOException {
         ControleurModifierTournoiArbitres controleur = new ControleurModifierTournoiArbitres();
         controleur.init(getControleurMenuBar(), tournoiSpecifique);
-        getControleurMenuBar().loadContent(CHEMIN_MODIFIER_TOURNOI_ARBITRES, new ControleurModifierTournoiArbitres());
+        getControleurMenuBar().loadContentAvecControleurPrecharge(CHEMIN_MODIFIER_TOURNOI_ARBITRES, controleur);
     }
 
 }

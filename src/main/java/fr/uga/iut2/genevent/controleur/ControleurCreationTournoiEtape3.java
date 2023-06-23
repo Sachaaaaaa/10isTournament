@@ -25,6 +25,8 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     @FXML private Button btnAjouterJoueurs;
     @FXML private Button btnAjouterTerrains;
     @FXML private Button btnAjouterArbitres;
+    @FXML
+    private VBox conteneurJoueurEtape3;
     boolean validerEtape = false;
 
     private ControleurCreationTournoiEtape1 etape1;
@@ -50,8 +52,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         controleur.setConfirmation(true);
     }
 
-    @FXML
-    private VBox conteneurJoueurEtape3;
+
 
     @FXML
     private void pageSuivanteEtape3(ActionEvent event) throws IOException {
