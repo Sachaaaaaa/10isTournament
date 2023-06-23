@@ -89,6 +89,8 @@ public class Utils {
             match.setScore(scoreA, scoreB);
         }
     }
+
+    public static int errorInt = 0;
     public static boolean correctTextField(TextField ...textFields) {
         boolean correct = true;
         for (TextField textField : textFields) {

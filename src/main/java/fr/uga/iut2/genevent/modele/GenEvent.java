@@ -197,7 +197,7 @@ public class GenEvent implements Serializable {
      * @param terrain terrain du match
      * @return match créé
      */
-    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, EnumNom etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+    public Match creerMatch(Tournoi tournoi, Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         int id = tournoi.getIdTournoi() * 10000 + tournoi.getMatchs().size();
         Match match = new Match(joueurA, joueurB, etape, date, arbitre, terrain, tournoi, id);
 
