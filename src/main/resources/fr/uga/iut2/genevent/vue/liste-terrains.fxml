@@ -86,7 +86,7 @@
                         <TextField fx:id="tfNom" maxWidth="80.0" promptText="Nom" stylesheets="@../css/style.css" />
                         <TextField fx:id="tfAdresse" prefWidth="80.0" promptText="Lieu" stylesheets="@../css/style.css" GridPane.columnIndex="1" />
                         <TextField fx:id="tfNbPlaces" onKeyTyped="#onKeyPressedNbPlaces" prefWidth="150.0" promptText="Nombre de place" stylesheets="@../css/style.css" GridPane.columnIndex="2" />
-                        <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter terrains à l'app" GridPane.columnIndex="3" />
+                        <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#onClickAjouter" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter terrains à l'app" GridPane.columnIndex="3" />
                      </children>
                   </GridPane>
                </children>
