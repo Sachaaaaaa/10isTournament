@@ -137,6 +137,8 @@ public class Utils {
         for (TextField textField : textFields) {
             if(textField.getText().isEmpty() || !textField.getText().matches("\\d+")) {
                 textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
+                textField.clear();
+                textField.setPromptText("entrer un nombre");
                 correct = false;
             } else {
                 textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: gray");
