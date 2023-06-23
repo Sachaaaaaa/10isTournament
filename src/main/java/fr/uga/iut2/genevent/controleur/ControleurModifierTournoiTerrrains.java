@@ -20,7 +20,7 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
     @FXML
     private TextField tfFiltreNom;
     @FXML
-    private TextField tfAdresse;
+    private TextField tfFiltreAdresse;
 
 
 
@@ -39,7 +39,7 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
         lancerAffichageJoueurs();
     }
     private void lancerAffichageJoueurs() {
-        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
+        afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfFiltreAdresse.getText()));
     }
     @FXML
     private void onClickValider() throws IOException {

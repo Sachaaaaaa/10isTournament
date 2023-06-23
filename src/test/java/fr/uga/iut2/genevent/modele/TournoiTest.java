@@ -60,8 +60,5 @@ class TournoiTest {
             total = tournoi.getMatchs().size();
         }
 
-        afficherBracket(tournoi);
-        System.out.println(total);
-
     }
 }

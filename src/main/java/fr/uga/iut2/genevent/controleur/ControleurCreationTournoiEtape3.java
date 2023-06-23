@@ -16,6 +16,7 @@ import java.util.ArrayList;
 
 public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     @FXML private TextField tfFiltreNom;
+    @FXML private TextField tfFiltreAdresse;
     //region Terrain
     @FXML TextField tfNom;
     @FXML TextField tfAdresse;
