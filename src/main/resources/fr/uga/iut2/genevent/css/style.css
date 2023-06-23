@@ -11,6 +11,12 @@
     -fx-background-color: white;
 }
 
+.bg_home{
+    -fx-background-image:url(../img/img_bg_home.png);
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+}
+
 .nav_bar, .btn-menu{
     -fx-background-color: #e28743;
 }
