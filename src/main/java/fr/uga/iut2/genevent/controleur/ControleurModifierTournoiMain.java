@@ -54,7 +54,6 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
         tfNomTournoi.setText(tournoiSpecifique.getNom());
         tfLieuTournoi.setText(tournoiSpecifique.getLieu());
         dpDateTournoi.setValue(tournoiSpecifique.getDate());
-
     }
 
     /**
@@ -66,12 +65,10 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
         if (!Utils.correctInputTournoi(tfNomTournoi, tfLieuTournoi, dpDateTournoi)) {
             return;
         }
-
         // Met les modifications dans le tournoi
         tournoiSpecifique.setNom(tfNomTournoi.getText());
         tournoiSpecifique.setLieu(tfLieuTournoi.getText());
         tournoiSpecifique.setDate(dpDateTournoi.getValue());
-
         miseAJourChamps();
     }
 
@@ -81,6 +78,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
      */
     @FXML
     private void onbtnRetour() throws IOException {
+        onFieldChange();
         getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
     }
 
