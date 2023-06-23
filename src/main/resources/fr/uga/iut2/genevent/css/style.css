@@ -56,7 +56,7 @@
 .btn_home {
     -fx-font-size: 2em;
     -fx-background-radius: 20px;
-    -fx-background-color: #FFE633;
+    -fx-background-color: #e28743;
     -fx-border-color:white;
     -fx-border-radius:20px;
     -fx-text-fill: white;
@@ -67,8 +67,8 @@
     -fx-background-radius: 20px;
     -fx-background-color: white;
     -fx-border-radius:20px;
-    -fx-border-color:#FFE633;
-    -fx-text-fill: #FFE633;
+    -fx-border-color:#e28743;
+    -fx-text-fill: #e28743;
 }
 
 
