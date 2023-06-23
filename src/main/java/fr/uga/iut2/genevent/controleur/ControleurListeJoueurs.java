@@ -4,9 +4,6 @@ import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
-import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -86,7 +83,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             rbHomme.setSelected(false);
 
         } else {
-            PropsUtils.createAlertErrorForm().showAndWait();
+            PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
 
     }
@@ -135,7 +132,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             ligne.addColumn(4, mail);
             ligne.getColumnConstraints().add(new ColumnConstraints(80));
 
-            Button edit = PropsUtils.createEditButton();
+            Button edit = PropsUtils.createEditBoutton();
 
             //Ajoute un listener sur le bouton edit
             edit.setOnAction(event -> {
@@ -158,16 +155,16 @@ public class ControleurListeJoueurs extends AbstractControleur {
                 });
             });
 
-            Button remove = PropsUtils.createSupprimerButton();
+            Button remove = PropsUtils.createSupprimerBoutton();
             //Ajoute un listener sur le bouton remove
             remove.setOnAction(event -> {
-                Alert alert = PropsUtils.createSuppressionAlert();
+                Alert alert = PropsUtils.createAlertSupression();
                 Optional<ButtonType> result = alert.showAndWait();
                 if (result.get() == ButtonType.OK) {
                     if (tournoiSpecifique != null) {
                         tournoiSpecifique.removeJoueur(j.getIdJoueur());
                     } else {
-                        getGenEvent().supprimerJoueur(j.getIdJoueur());
+                        getGenEvent().removeJoueur(j.getIdJoueur());
                     }
                     afficherJoueurs();
                 }

@@ -7,13 +7,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
 import javafx.scene.layout.*;
 
 import java.io.IOException;
-import java.net.URL;
 import java.time.LocalDate;
 
 
@@ -60,8 +57,8 @@ public class ListeTournoiControleur extends AbstractControleur {
         Button btnVoirArbitres = new Button("Voir Arbitres");
         Button btnVoirTerrains = new Button("Voir Terrains");
         Button btnArborescence = new Button("Arborescence");
-        Button btnE = PropsUtils.createEditButton();
-        Button btnS = PropsUtils.createSupprimerButton();
+        Button btnE = PropsUtils.createEditBoutton();
+        Button btnS = PropsUtils.createSupprimerBoutton();
 
         root.add(nom, 0, 0);
         root.add(nbJoueurs, 1, 0);
