@@ -72,7 +72,7 @@ public class Tournoi implements Serializable {
 
     //region Getters
     /**
-     * Permet de récupérer le nom du tournoi
+     * Permet d'obtenir le nom du tournoi
      * @return nom
      */
     public String getNom() {
@@ -80,7 +80,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de récupérer le lieu du tournoi
+     * Permet d'obtenir le lieu du tournoi
      * @return lieu
      */
     public String getLieu() {
@@ -88,7 +88,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de récupérer l'id du tournoi
+     * Permet d'obtenir l'id du tournoi
      * @return id du tournoi
      */
     public int getIdTournoi() {
@@ -96,7 +96,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de récupérer la date du tournoi
+     * Permet d'obtenir la date du tournoi
      * @return date
      */
     public LocalDate getDate() {
@@ -104,7 +104,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de récupérer les terrains du tournoi
+     * Permet d'obtenir les terrains du tournoi
      * @return liste des terrains
      */
     public ArrayList<Terrain> getTerrains() {
@@ -112,7 +112,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de récuperer les joueurs présent dans le tournoi
+     * Permet d'obtenir les joueurs présent dans le tournoi
      * @return liste des joueurs
      */
     public ArrayList<Joueur> getJoueurs() {
@@ -120,7 +120,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de récupérer les arbitres présents dans le tournoi
+     * Permet d'obtenir les arbitres présents dans le tournoi
      * @return liste des arbitres
      */
     public ArrayList<Arbitre> getArbitres() {
@@ -128,13 +128,19 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de récuperer les matchs du tournoi
+     * Permet d'obtenir les matchs du tournoi
      * @return liste des matchs
      */
     public TreeSet<Match> getMatchs() {
         return matchs;
     }
 
+    /**
+     * Permet de savoir si un terrain est disponible à une date donnée
+     * @param date date
+     * @param terrains terrains
+     * @return un terrain si il est disponible, null sinon
+     */
     private Terrain getTerrainDispo(LocalDate date, ArrayList<Terrain> terrains) {
         for (Terrain terrain : terrains) {
             if (terrain.isDisponible(date)) {
@@ -144,6 +150,12 @@ public class Tournoi implements Serializable {
         return null;
     }
 
+    /**
+     * Permet de savoir si un arbitre est disponible à une date donnée
+     * @param date date
+     * @param arbitres arbitres
+     * @return un arbitre si il est disponible, null sinon
+     */
     private Arbitre getArbitreDispo(LocalDate date, ArrayList<Arbitre> arbitres) {
         for (Arbitre arbitre : arbitres) {
             if (arbitre.isDisponible(date)) {
@@ -153,6 +165,13 @@ public class Tournoi implements Serializable {
         return null;
     }
 
+    /**
+     * Permet de savoir si un joueur est disponible à une date donnée
+     * @param date date
+     * @param joueurs joueurs
+     * @param except joueur à ne pas prendre en compte
+     * @return un joueur si il est disponible, null sinon
+     */
     private Joueur getJoueurDispo(LocalDate date, ArrayList<Joueur> joueurs, Joueur except) {
         for (Joueur joueur : joueurs) {
             if (joueur.isDisponible(date) && joueur != except) {
@@ -162,6 +181,10 @@ public class Tournoi implements Serializable {
         return null;
     }
 
+    /**
+     * Permet d'obtenir les matchs par étape
+     * @return matchs par étape
+     */
     public HashMap<Integer, TreeSet<Match>> getMatchsParEtape() {
         HashMap<Integer, TreeSet<Match>> matchsParEtape = new HashMap<>();
 
@@ -181,7 +204,7 @@ public class Tournoi implements Serializable {
     //region Setters
 
     /**
-     * Permet de set le nom du tournoi
+     * Permet de modifier le nom du tournoi
      * @param nom nom
      */
     public void setNom(String nom) {
@@ -189,7 +212,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de set le lieu du tournoi
+     * Permet de modifier le lieu du tournoi
      * @param lieu lieu
      */
     public void setLieu(String lieu) {
@@ -197,15 +220,15 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de set l'id du tournoi
-     * @param idTournoi id du tournoi
+     * Permet de modifier l'id du tournoi
+     * @param idTournoi id
      */
     public void setIdTournoi(int idTournoi) {
         this.idTournoi = idTournoi;
     }
 
     /**
-     * Permet de set la date du tournoi
+     * Permet de modifier la date du tournoi
      * @param date date
      */
     public void setDate(LocalDate date) {
@@ -213,9 +236,10 @@ public class Tournoi implements Serializable {
     }
 
     //endregion
+
     //region Add
     /**
-     * Permet de rajouter un joueur au tournoi
+     * Permet d'ajouter un joueur au tournoi
      * @param joueur joueur
      */
     public void addJoueur(Joueur joueur) {
@@ -224,7 +248,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de rajouter un joueur au tournoi
+     * Permet d'ajouter un joueur au tournoi
      * @param arbitre arbitre
      */
     public void addArbitre(Arbitre arbitre) {
@@ -233,7 +257,7 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de rajouter un terrain au tournoi
+     * Permet d'ajouter un terrain au tournoi
      * @param terrain terrain
      */
     public void addTerrain(Terrain terrain) {
@@ -242,18 +266,21 @@ public class Tournoi implements Serializable {
     //endregion
 
     //region Remove
+
     /**
      * Permet de supprimer un joueur du tournoi
-     * @param joueur joueur
+     * @param idJoueur id du joueur
      */
-    public void removeJoueur(Joueur joueur) {
-        joueurs.remove(joueur.getIdJoueur());
+    public void removeJoueur(int idJoueur) {
+        Joueur joueur = joueurs.get(idJoueur);
+
+        joueurs.remove(idJoueur);
         joueur.removeTournoi(this);
     }
 
     /**
      * Permet de supprimer un arbitre du tournoi
-     * @param idArbitre arbitre
+     * @param idArbitre id de l'arbitre
      */
     public void removeArbitre(int idArbitre) {
         Arbitre arbitre = arbitres.get(idArbitre);
@@ -262,12 +289,7 @@ public class Tournoi implements Serializable {
         arbitre.removeTournoi(this);
     }
 
-    public void removeJoueur(int idJoueur) {
-        Joueur joueur = joueurs.get(idJoueur);
 
-        joueurs.remove(idJoueur);
-        joueur.removeTournoi(this);
-    }
     /**
      * Permet de supprimer un terrain du tournoi
      * @param idTerrain id du terrain
@@ -277,13 +299,31 @@ public class Tournoi implements Serializable {
     }
     //endregion
 
+    //region Utils
 
+    /**
+     * Permet de créer un match et de l'ajouter à la liste des matchs
+     * @param joueurA joueur A
+     * @param joueurB joueur B
+     * @param etape étape
+     * @param date date
+     * @param arbitre arbitre
+     * @param terrain terrain
+     * @return le match créé
+     */
     private Match creerMatch(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
         matchs.add(match);
         return match;
     }
 
+    /**
+     * Permet de générer les matchs du tournoi
+     * @throws NombreJoueursException s'il n'y a pas assez de joueurs
+     * @throws MatchPasFiniException si un match n'est pas fini
+     * @throws NombreTerrainsException s'il n'y a pas assez de terrains
+     * @throws NombreArbitresException s'il n'y a pas assez d'arbitres
+     */
     public void generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
@@ -342,5 +382,6 @@ public class Tournoi implements Serializable {
             creerMatch(joueurA, joueurB, etape, date, arbitre, terrain);
         }
     }
+    //endregion
 
 }

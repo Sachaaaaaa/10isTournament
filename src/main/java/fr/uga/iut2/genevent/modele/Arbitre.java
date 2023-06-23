@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 
 /**
- * Cette classe représente un objet Arbitre qui possede un nom, prenom, mail.
+ * Représente un Arbitre
  */
 public class Arbitre implements Serializable {
     private static final long serialVersionUID = 1L;
