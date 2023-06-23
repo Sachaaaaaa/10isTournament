@@ -7,6 +7,7 @@ import fr.uga.iut2.genevent.vue.IHM;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
@@ -32,6 +33,17 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         return this.infosTournoi;
     }
 
+    @FXML public void initialize() {
+        dateTournoi.setDayCellFactory(picker -> new DateCell() {
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                LocalDate today = LocalDate.now();
+
+                setDisable(empty || date.compareTo(today) < 0 );
+            }
+        });
+    }
+
     /**
      * Fonction d'initialisation, permet de passer le contrôleur du menu latéral
      * @param controleur controleur du menu latéral
@@ -42,6 +54,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
         enrengistrerControleur(this);
+        //desactive les dates antérieures au jour d'aujourd'hui du datepicker
     }
 
     public void enrengistrerControleur(AbstractControleur controleur) {

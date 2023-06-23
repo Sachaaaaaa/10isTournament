@@ -60,7 +60,7 @@ public class ControleurPlanning extends AbstractControleur {
 
 
                     //currentBox.getChildren().add(new Text(String.valueOf(m.getIdMatch())));
-                    Rectangle r = new Rectangle(100, 40, Color.RED);
+                    Rectangle r = new Rectangle(100, 40);
                     if (m.getDate().isAfter(LocalDate.now())) {
                         r.setFill(Color.web("#fae6d8"));
                         r.setStroke(Color.web("#f1b589"));
@@ -72,7 +72,6 @@ public class ControleurPlanning extends AbstractControleur {
                     r.setStrokeWidth(1.0);
                     Text texte = new Text(m.getDate().toString());
                     StackPane stackpane = new StackPane(r, texte);
-
                     currentBox.getChildren().add(stackpane);
                 }
 
