@@ -32,11 +32,18 @@ public class ListeTerrainsControleur extends AbstractControleur {
     VBox vbListeTerrains;
     private Tournoi tournoiSpecifique = null;
 
+    /**
+     * Initialise le controleur
+     * @param controleur le contrôleur principal
+     * @param tournoi le tournoi spécifique
+     */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         tournoiSpecifique = tournoi;
         super.init(controleur);
     }
-
+    /**
+     * permet de charger la scene de la liste des terrains
+     */
     @FXML
     private void initialize() {
         afficherTerrains();
@@ -126,6 +133,10 @@ public class ListeTerrainsControleur extends AbstractControleur {
             vbListeTerrains.getChildren().add(ligne);
         }
     }
+
+    /**
+     * Permet d'ajouter un terrain à l'application avec les vérifications
+     */
     @FXML
     private void onClickAjouter(){
         if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
@@ -139,6 +150,11 @@ public class ListeTerrainsControleur extends AbstractControleur {
             PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
+
+    /**
+     * Permet de n'autoriser que les chiffres dans le champ nbPlaces
+     * @param event
+     */
     @FXML
     private void onKeyPressedNbPlaces(KeyEvent event) {
         // Enregistrer la position du curseur

@@ -23,30 +23,55 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
     private TextField tfFiltreAdresse;
 
 
-
+    /**
+     * Initialise le controleur
+     * @param controleur controleur principal
+     * @param tournoi tournoi à modifier
+     */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         tournoiSpecifique = tournoi;
     }
 
+    /**
+     * Fonction s'executant au "chargement" de l'etape, elle récupère les terrains contenu dans
+     * l'application sous forme de checkbox non cochés et récupère les terrains déjà inscrits au tournoi
+     */
     @FXML
     private void initialize() {
         lancerAffichageJoueurs();
     }
 
+    /**
+     * Fonction s'executant lors du clic sur le bouton rechercher, elle récupère les en fonction des filtres du nom et de l'adresse
+     * @param e
+     */
     @FXML
     private void onClickRechercher(Event e) {
         lancerAffichageJoueurs();
     }
+    /**
+     * Fonction qui permet l'affichage des terrains
+     */
     private void lancerAffichageJoueurs() {
         afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfFiltreAdresse.getText()));
     }
+
+    /**
+     * Permet de valider la modification du tournoi et de revenir à la page d'accueil de modification
+     * @throws IOException
+     */
     @FXML
     private void onClickValider() throws IOException {
         ControleurModifierTournoiMain controleur = new ControleurModifierTournoiMain();
         controleur.init(getControleurMenuBar(), tournoiSpecifique);
         getControleurMenuBar().loadContentAvecControleurPrecharge(CHEMIN_MODIFIER_TOURNOI_MAIN, controleur);
     }
+
+    /**
+     * Permet d'afficher les terrains de l'application sous forme de checkbox non cochés et celles du tournoi cochés
+     * @param terrains
+     */
     private void afficherTerrains(ArrayList<Terrain> terrains) {
         vbConteneurTerrain.getChildren().clear();
 

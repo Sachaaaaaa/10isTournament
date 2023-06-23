@@ -33,12 +33,22 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
     @FXML
     private VBox conteneurJoueurEtape4;
 
+    /**
+     * Permet de récupérer la valeur de validerEtape
+     * @return validerEtape
+     */
     public boolean getValiderEtape4(){
         return this.validerEtape;
     }
 
 
     private ControleurCreationTournoiEtape1 etape1;
+
+    /**
+     * Initialise le controleur
+     * @param controleur controleur principal
+     * @param etape1 controleur de l'étape 1
+     */
     public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
         super.init(controleur);
 
@@ -49,15 +59,28 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
         controleur.setConfirmation(true);
     }
 
+    /**
+     * Fonction s'executant au "chargement" de l'etape, elle récupère les arbitres contenu dans l'application et les affiche sous forme de checkbox
+     */
     @FXML
     private void initialize(){
         afficherArbitres(getGenEvent().getArbitres());
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
+
+    /**
+     * Permet de filtrer les arbitres en fonction des champs nom et prenom
+     * @param e
+     */
     @FXML
     private void onClickRechercher(Event e) {
         afficherArbitres(getGenEvent().getArbitres(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
     }
+
+    /**
+     * Permet d'afficher les arbitres sous forme de checkbox dans le conteneur
+     * @param arbitres liste des arbitres de genEvent
+     */
     private void afficherArbitres(ArrayList<Arbitre> arbitres) {
         conteneurJoueurEtape4.getChildren().clear();
 
@@ -81,8 +104,11 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
     }
 
 
-
-
+    /**
+     * Permet de valider l'étape 4 et de passer à l'étape 5
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void validerEtape(ActionEvent event) throws IOException {
         this.validerEtape =true;
@@ -94,23 +120,47 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
 
+    /**
+     * Permet de revenir à l'étape 3 avec le bouton précédent
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void pagePrecedenteEtape4(ActionEvent event) throws IOException {
         etape1.goToEtape3();
     }
 
+    /**
+     * Permet de revenir à l'étape 2 par la barre de navigation au dessus du conteneur
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
         etape1.goToEtape2();
     }
+    /**
+     * Permet de revenir à l'étape 3 par la barre de navigation au dessus du conteneur
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
         etape1.goToEtape3();
     }
+    /**
+     * Permet de revenir à l'étape 4 par la barre de navigation au dessus du conteneur
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
         etape1.goToEtape4();
     }
+
+    /**
+     * Permet d'ajouter un arbitre à l'application avec les vérifications de saisie
+     */
     @FXML
     private void onClickAjouter(){
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
