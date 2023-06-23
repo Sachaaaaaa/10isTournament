@@ -3,9 +3,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="800.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="800.0" prefHeight="512.0" prefWidth="800.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label text="Planning" />
+      <Label prefHeight="48.0" prefWidth="74.0" text="Planning" />
+      <HBox minHeight="69.0" prefHeight="116.0" prefWidth="800.0">
+         <children>
+            <Label alignment="CENTER" prefHeight="115.0" prefWidth="829.0" styleClass="title" text="Planning" />
+         </children></HBox>
       <HBox alignment="BOTTOM_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0">
          <children>
             <ScrollPane maxHeight="-Infinity" minHeight="-Infinity" prefHeight="423.0" prefWidth="800.0">

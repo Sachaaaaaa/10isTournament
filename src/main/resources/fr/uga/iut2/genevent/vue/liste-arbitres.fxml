@@ -5,11 +5,11 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
     <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="500.0" prefWidth="802.0" stylesheets="@../css/style.css">
         <Label stylesheets="@../css/style.css" text="Arbitres" />
         <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="69.0" prefWidth="797.0" stylesheets="@../css/style.css">
-            <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Liste des Arbitres">
+            <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" styleClass="title" stylesheets="@../css/style.css" text="Liste des arbitres">
                 <font>
                     <Font size="40.0" />
                 </font>
@@ -48,7 +48,7 @@
                      <padding>
                         <Insets left="10.0" />
                      </padding></Label>
-                  <Label layoutX="310.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="mail" GridPane.columnIndex="2">
+                  <Label layoutX="310.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="Mail" GridPane.columnIndex="2">
                      <padding>
                         <Insets left="10.0" />
                      </padding></Label>
@@ -71,9 +71,9 @@
                     </rowConstraints>
                     <children>
                         <TextField fx:id="tfPrenom" maxWidth="80.0" promptText="Prénom" stylesheets="@../css/style.css" />
-                        <TextField fx:id="tfNom" prefWidth="80.0" promptText="nom " stylesheets="@../css/style.css" GridPane.columnIndex="1" />
-                        <TextField fx:id="tfMail" prefWidth="150.0" promptText="mail" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
-                        <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="ajouter arbitre à l'app" GridPane.columnIndex="4" />
+                        <TextField fx:id="tfNom" prefWidth="80.0" promptText="Nom " stylesheets="@../css/style.css" GridPane.columnIndex="1" />
+                        <TextField fx:id="tfMail" prefWidth="150.0" promptText="Mail" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
+                        <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter arbitre à l'app" GridPane.columnIndex="4" GridPane.halignment="CENTER" />
                     </children>
                 </GridPane>
             </children>

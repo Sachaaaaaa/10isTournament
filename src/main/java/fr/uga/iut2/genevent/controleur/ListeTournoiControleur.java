@@ -34,15 +34,13 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     private GridPane createTournoiElement(Tournoi tournoi) {
         GridPane root = new GridPane();
+        root.setHgap(30); // This sets the horizontal gap between grid cells
+        root.setMinWidth(765);
         final int numCols = 6 ;
         final int numRows = 2 ;
         for (int i = 0; i < numCols; i++) {
             ColumnConstraints colConst = new ColumnConstraints();
-            if (i < numCols - 2) {
-                colConst.setPercentWidth(95.0 / (numCols - 1));
-            } else {
-                colConst.setPercentWidth(95.0 / (numCols - 1) / 2);
-            }
+            colConst.setMinWidth(20);
             colConst.halignmentProperty().set(javafx.geometry.HPos.CENTER);
             root.getColumnConstraints().add(colConst);
         }
@@ -144,6 +142,8 @@ public class ListeTournoiControleur extends AbstractControleur {
             }
         }
 
+
+
     }
 
     @FXML
@@ -160,7 +160,6 @@ public class ListeTournoiControleur extends AbstractControleur {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-
     }
 
 
