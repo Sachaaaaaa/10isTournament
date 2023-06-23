@@ -29,6 +29,9 @@ import java.security.Key;
 import java.time.LocalDate;
 import java.util.*;
 
+/**
+ * Contrôleur de la vue Arborescence
+ */
 public class ControleurArborescence extends AbstractControleur {
 
     private Tournoi tournoi;
@@ -36,12 +39,19 @@ public class ControleurArborescence extends AbstractControleur {
     @FXML private HBox conteneur;
 
 
-
+    /**
+     * Initialise le contrôleur de la vue Arborescence
+     * @param controleur contrôleur de la vue principale
+     * @param tournoi tournoi
+     */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         this.tournoi=tournoi;
     }
 
+    /**
+     * Génère un score aléatoire pour chaque match
+     */
     public void setscore(){
         for (Match m:tournoi.getMatchs()) {
             m.setScore(1 + (int)(Math.random() * ((20 - 1) + 1)), 1 + (int)(Math.random() * ((20 - 1) + 1)));
@@ -116,6 +126,9 @@ public class ControleurArborescence extends AbstractControleur {
 
 
 
+    /**
+     * Affiche l'arborescence du tournoi
+     */
     public void afficheMatch(){
         conteneur.getChildren().clear();
 

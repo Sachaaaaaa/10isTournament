@@ -111,7 +111,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         etape1.goToEtape4();
     }
     @FXML
-    private void btnAdd(){
+    private void onClickAjouter(){
         if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
             getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);

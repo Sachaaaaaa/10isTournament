@@ -112,7 +112,7 @@ public class ControleurCreationTournoiEtape4 extends AbstractControleur {
         etape1.goToEtape4();
     }
     @FXML
-    private void btnAdd(){
+    private void onClickAjouter(){
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
             getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
             Utils.wipeTextField(tfNom, tfPrenom, tfMail);
