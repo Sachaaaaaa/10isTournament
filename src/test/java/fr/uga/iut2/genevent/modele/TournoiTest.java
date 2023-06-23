@@ -40,25 +40,34 @@ class TournoiTest {
 
         GenEvent genEvent = new GenEvent();
         Tournoi tournoi = TestUtils.generateRandomTournoi(genEvent);
-        TestUtils.populateTournoi(genEvent, tournoi, 32, 1, 1);
-        assertEquals(32, tournoi.getJoueurs().size(), "Le nombre de joueurs doit être égal à 128");
-
-        StopWatch stopWatch = new StopWatch();
-
+        TestUtils.populateTournoi(genEvent, tournoi, 22, 22, 22);
+        assertEquals(22, tournoi.getJoueurs().size(), "Le nombre de joueurs doit être égal à 128");
 
         int total = 0;
-        for (int i = 32; i > 1; i/=2) {
-            stopWatch.reset();
-            stopWatch.start();
+        tournoi.generateMatchs();
+        assertEquals(11, tournoi.getMatchs().size() - total, "Le nombre de matchs doit être égal à 11");
+        TestUtils.fillEmptyMatchs(tournoi);
+        total = tournoi.getMatchs().size();
 
-            tournoi.generateMatchs();
-            System.out.println("Temps de création pour " + i + " joueurs : " + stopWatch.getTime() + "ms");
+        tournoi.generateMatchs();
+        assertEquals(5, tournoi.getMatchs().size() - total, "Le nombre de matchs doit être égal à 5");
+        TestUtils.fillEmptyMatchs(tournoi);
+        total = tournoi.getMatchs().size();
 
-            assertEquals(i/2, tournoi.getMatchs().size() - total, "Le nombre de matchs doit être égal à " + i/2);
-            TestUtils.fillEmptyMatchs(tournoi);
+        tournoi.generateMatchs();
+        assertEquals(3, tournoi.getMatchs().size() - total, "Le nombre de matchs doit être égal à 3");
+        TestUtils.fillEmptyMatchs(tournoi);
+        total = tournoi.getMatchs().size();
 
-            total = tournoi.getMatchs().size();
-        }
+        tournoi.generateMatchs();
+        assertEquals(1, tournoi.getMatchs().size() - total, "Le nombre de matchs doit être égal à 1");
+        TestUtils.fillEmptyMatchs(tournoi);
+        total = tournoi.getMatchs().size();
+
+        tournoi.generateMatchs();
+        assertEquals(1, tournoi.getMatchs().size() - total, "Le nombre de matchs doit être égal à 1");
+        TestUtils.fillEmptyMatchs(tournoi);
+        total = tournoi.getMatchs().size();
 
     }
 }

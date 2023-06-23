@@ -7,6 +7,7 @@ import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Match;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -127,19 +128,16 @@ public class ControleurArborescence extends AbstractControleur {
 
     @FXML
     public void initialize() {
-        afficheMatch();/*
-        setscore();
         try {
-            tournoi.generateMatchs();
-        } catch (NombreJoueursException e) {
-            throw new RuntimeException(e);
-        } catch (MatchPasFiniException e) {
-            throw new RuntimeException(e);
-        } catch (NombreTerrainsException e) {
-            throw new RuntimeException(e);
-        } catch (NombreArbitresException e) {
-            throw new RuntimeException(e);
-        }*/
+            while(true) {
+                Utils.fillEmptyMatchs(tournoi);
+                tournoi.generateMatchs();
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        afficheMatch();
     }
 
 
