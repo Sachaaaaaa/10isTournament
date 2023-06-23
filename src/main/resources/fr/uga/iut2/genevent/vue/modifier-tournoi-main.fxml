@@ -17,7 +17,7 @@
         <Label stylesheets="@../css/style.css" text="Tournois &gt; Modifier Tournoi " />
         <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
             <children>
-                <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Créer un tournoi">
+                <Label maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="60.0" stylesheets="@../css/style.css" text="Modifier un tournoi">
                     <font>
                         <Font size="40.0" />
                     </font>
