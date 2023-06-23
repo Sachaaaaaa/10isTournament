@@ -73,7 +73,7 @@
                         <TextField fx:id="tfPrenom" maxWidth="80.0" promptText="Prénom" stylesheets="@../css/style.css" />
                         <TextField fx:id="tfNom" prefWidth="80.0" promptText="Nom " stylesheets="@../css/style.css" GridPane.columnIndex="1" />
                         <TextField fx:id="tfMail" prefWidth="150.0" promptText="Mail" stylesheets="@../css/style.css" GridPane.columnIndex="3" />
-                        <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter arbitre à l'app" GridPane.columnIndex="4" GridPane.halignment="CENTER" />
+                        <Button fx:id="onClickAjouter" mnemonicParsing="false" onAction="#onClickAjouter" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter arbitre à l'app" GridPane.columnIndex="4" GridPane.halignment="CENTER" />
                     </children>
                 </GridPane>
             </children>

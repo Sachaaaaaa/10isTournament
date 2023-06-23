@@ -45,7 +45,7 @@ public class ListeArbitresControleur extends AbstractControleur {
     }
 
     @FXML
-    private void btnAdd(){
+    private void onClickAjouter(){
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
             getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
             afficherArbitres();

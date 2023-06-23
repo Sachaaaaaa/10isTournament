@@ -117,7 +117,7 @@
                <children>
                   <TextField fx:id="tfNom" maxWidth="150.0" promptText="Nom terrain" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
                   <TextField fx:id="tfAdresse" layoutX="180.0" layoutY="39.0" prefWidth="150.0" promptText="Lieu terrain" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
-                  <TextField fx:id="tfNbPlaces" layoutX="270.0" layoutY="22.0" prefWidth="150.0" promptText="Nombre de places" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
+                  <TextField fx:id="tfNbPlaces" layoutX="270.0" layoutY="22.0" onKeyTyped="#onKeyPressedNbPlaces" prefWidth="150.0" promptText="Nombre de places" styleClass="tf_a_remplir" stylesheets="@../css/style.css" />
                   <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#btnAdd" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter terrain à l'app." />
                </children>
             </HBox>

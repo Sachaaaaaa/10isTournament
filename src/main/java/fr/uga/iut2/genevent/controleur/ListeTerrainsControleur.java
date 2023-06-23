@@ -4,11 +4,13 @@ import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -16,6 +18,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
+import java.util.function.UnaryOperator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ListeTerrainsControleur extends AbstractControleur {
 
@@ -122,7 +127,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
         }
     }
     @FXML
-    private void btnAdd(){
+    private void onClickAjouter(){
         if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
             getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
             afficherTerrains();
@@ -133,6 +138,16 @@ public class ListeTerrainsControleur extends AbstractControleur {
         } else {
             PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
+    }
+    @FXML
+    private void onKeyPressedNbPlaces(KeyEvent event) {
+        // Enregistrer la position du curseur
+        int caretPosition = tfNbPlaces.getCaretPosition();
+        // Appliquer la modification du texte
+        String result = tfNbPlaces.getText().replaceAll("\\D+", "");
+        tfNbPlaces.setText(result);
+        // Restaurer la position du curseur
+        tfNbPlaces.positionCaret(caretPosition);
     }
 
 }

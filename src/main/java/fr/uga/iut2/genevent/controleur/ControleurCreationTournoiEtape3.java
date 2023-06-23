@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -110,7 +111,7 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         etape1.goToEtape4();
     }
     @FXML
-    private void btnAdd(){
+    private void onClickAjouter(){
         if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
             getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
             Utils.wipeTextField(tfNom, tfAdresse, tfNbPlaces);
@@ -122,4 +123,15 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
             PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
+    @FXML
+    private void onKeyPressedNbPlaces(KeyEvent event) {
+        // Enregistrer la position du curseur
+        int caretPosition = tfNbPlaces.getCaretPosition();
+        // Appliquer la modification du texte
+        String result = tfNbPlaces.getText().replaceAll("\\D+", "");
+        tfNbPlaces.setText(result);
+        // Restaurer la position du curseur
+        tfNbPlaces.positionCaret(caretPosition);
+    }
+
 }

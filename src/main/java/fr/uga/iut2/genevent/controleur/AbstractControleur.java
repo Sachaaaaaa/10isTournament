@@ -35,14 +35,28 @@ public abstract class AbstractControleur {
 
 
     private ControleurMenuBar controleurMenuBar;
+
+    /**
+     * Retourne le contrôleur principal.
+     * @return le contrôleur principal
+     */
     public ControleurMenuBar getControleurMenuBar() {
         return controleurMenuBar;
     }
 
+    /**
+     * Retourne l'instance de GenEvent.
+     * @return l'instance de GenEvent
+     */
     public GenEvent getGenEvent() {
         return controleurMenuBar.getGenEvent();
     }
 
+
+    /**
+     * Initialise le contrôleur.
+     * @param controleur le contrôleur principal
+     */
     public void init(ControleurMenuBar controleur) {
         this.controleurMenuBar = controleur;
         // Par défaut, désactive la confirmation lors de changement de fenêtre
