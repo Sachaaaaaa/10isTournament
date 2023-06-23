@@ -2,9 +2,10 @@ package fr.uga.iut2.genevent.modele;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.Objects;
 
+/**
+ * Représente un Match
+ */
 public class Match implements Comparable<Match>, Serializable {
     private static final long serialVersionUID = 1L;
     private Joueur joueurA;
@@ -28,7 +29,7 @@ public class Match implements Comparable<Match>, Serializable {
      * Constructeur de la classe Match
      * @param joueurA joueur A du match
      * @param joueurB joueur A du match
-     * @param nom nom du tournoi ex: final, demi-final, etc...
+     * @param nom nom du tournoi ex: finale, demie-finale, etc...
      * @param date date du tournoi ex: 10/11/2018
      * @param arbitre arbitre du tournoi
      */
@@ -46,6 +47,18 @@ public class Match implements Comparable<Match>, Serializable {
         score[0] = -1;
         score[1] = -1;
     }
+
+    /**
+     * Constructeur de la classe Match
+     * @param joueurA joueur A du match
+     * @param joueurB joueur A du match
+     * @param etape etape du tournoi ex: finale, demie-finale, etc...
+     * @param date date du tournoi ex: 10/11/2018
+     * @param arbitre arbitre du tournoi
+     * @param terrain terrain du tournoi
+     * @param tournoi tournoi du match
+     * @param idMatch id du match
+     */
     public Match(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
@@ -61,12 +74,84 @@ public class Match implements Comparable<Match>, Serializable {
         score[1] = -1;
     }
 
+    //region Getters
 
-    // Gagnant
 
     /**
-     * Getter de gagnant
-     * @return le gagnant du match, initalisé a null de base
+     * Permet d'obtenir le joueurA
+     * @return le joueurA du Match
+     */
+    public Joueur getJoueurA() {
+        return joueurA;
+    }
+
+    /**
+     * Permet d'obtenir le joueurB
+     * @return le joueurB du Match
+     */
+    public Joueur getJoueurB() {
+        return joueurB;
+    }
+
+    /**
+     * Permet d'obtenir l'étape du Match
+     * @return l'étape du Match ex : finale, demie-finale, etc...
+     */
+    public EnumNom getEtape() {
+        return EnumNom.getNom(etape);
+    }
+
+    /**
+     * Permet d'obtenir l'entier correspondant à l'étape du Match
+     * @return int correspondant a l'étape du Match ex : finale, demie-finale, etc...
+     */
+    public int getEtapeInt() {
+        return etape;
+    }
+
+    /**
+     * Permet d'obtenir la date du Match
+     * @return la date du Match
+     */
+    public LocalDate getDate() {
+        return date;
+    }
+
+    /**
+     * Permet d'obtenir l'arbitre du Match
+     * @return l'arbitre du Match
+     */
+    public Arbitre getArbitre() {
+        return arbitre;
+    }
+
+    /**
+     * Permet d'obtenir le terrain du Match
+     * @return le terrain du Match
+     */
+    public Terrain getTerrain() {
+        return terrain;
+    }
+
+    /**
+     * Permet d'obtenir le tournoi du Match
+     * @return le tournoi dans lequel a lieu le Match
+     */
+    public Tournoi getTournoi() {
+        return tournoi;
+    }
+
+    /**
+     * Permet d'obtenir l'id du Match
+     * @return l'id du Match
+     */
+    public int getIdMatch() {
+        return idMatch;
+    }
+
+    /**
+     * Permet de retourner le gagnant du match
+     * @return le gagnant du match, initialisé a null de base
      */
     public Joueur getGagnant() {
         if (score[0] == -1) {
@@ -76,6 +161,10 @@ public class Match implements Comparable<Match>, Serializable {
         return score[0] > score[1] ? joueurA : joueurB;
     }
 
+    /**
+     * Permet de retourner le perdant du match
+     * @return le perdant du match, initialisé a null de base
+     */
     public Joueur getPerdant() {
         if (score[0] == -1) {
             return null;
@@ -85,165 +174,100 @@ public class Match implements Comparable<Match>, Serializable {
 
     }
 
-    // JoueurA
-
     /**
-     * Getter de JoueurA
-     * @return le joueurA du Match
+     * Permet d'obtenir le score du Match
+     * @return le score du Match
      */
-    public Joueur getJoueurA() {
-        return joueurA;
+    public int[] getScore() {
+        return score;
     }
 
+    //endregion
+
+    //region Setters
     /**
-     * Getter de JoueurA
+     * Permet de modifier le joueurA
      * @param joueurA le joueurA du Match
      */
     public void setJoueurA(Joueur joueurA) {
         this.joueurA = joueurA;
     }
 
-    // nom
-
     /**
-     * Getter du nom du Match
-     * @return le nom du Match ex: final, demi-final, etc...
-     */
-    public EnumNom getEtape() {
-        return EnumNom.getNom(etape);
-    }
-
-    public int getEtapeInt() {
-        return etape;
-    }
-
-    /**
-     * Setter du nom du Match
-     * @param etape nom a définir au Match ex: final, demi-final, etc...
-     */
-    public void setEtape(EnumNom etape) {
-        this.etape = etape.ordinal();
-    }
-
-    public void setEtape(int etape) {
-        this.etape = etape;
-    }
-
-    // JoueurB
-
-    /**
-     * Getter de JoueurB
-     * @return le joueurB du Match
-     */
-    public Joueur getJoueurB() {
-        return joueurB;
-    }
-
-    /**
-     * Setter de JoueurB
-     * @param joueurB joueur a définir comme joueurB du Match
+     * Permet de modifier le joueurB
+     * @param joueurB le joueurB du Match
      */
     public void setJoueurB(Joueur joueurB) {
         this.joueurB = joueurB;
     }
 
-    // idMatch
-
     /**
-     * Getter de l'id du match
-     * @return l'id du Match, valeur unique, généré aléatoirement
+     * Permet de modifier l'étape du Match
+     * @param etape étape du Match ex : finale, demie-finale, etc...
      */
-    public int getIdMatch() {
-        return idMatch;
+    public void setEtape(EnumNom etape) {
+        this.etape = etape.ordinal();
     }
 
     /**
-     * Setter de l'id du Match, valeur unique, généré aléatoirement
+     * Permet de modifier l'étape du Match
+     * @param etape int correspondant a l'étape du Match ex : finale, demie-finale, etc...
      */
-    public void setIdMatch(int idMatch) {
-        this.idMatch = idMatch;
-    }
-
-    // arbitre
-
-    /**
-     * Getter de arbitre
-     * @return l'arbitre du Match
-     */
-    public Arbitre getArbitre() {
-        return arbitre;
+    public void setEtape(int etape) {
+        this.etape = etape;
     }
 
     /**
-     * Setter de arbitre
-     * @param arbitre arbitre du Match
-     */
-    public void setArbitre(Arbitre arbitre) {
-        this.arbitre = arbitre;
-    }
-
-    // date
-
-
-    /**
-     * Getter de date
-     * @return la date du Match
-     */
-    public LocalDate getDate() {
-        return date;
-    }
-
-    /**
-     * Setter de date
+     * Permet de modifier la date du Match
      * @param date date du Match
      */
     public void setDate(LocalDate date) {
         this.date = date;
     }
 
-    // terrain
-
     /**
-     * Getter du terrain
-     * @return le terrain du Match
+     * Permet de modifier l'arbitre du Match
+     * @param arbitre arbitre du Match
      */
-    public Terrain getTerrain() {
-        return terrain;
+    public void setArbitre(Arbitre arbitre) {
+        this.arbitre = arbitre;
     }
 
     /**
-     * Setter du Terrain
+     * Permet de modifier le terrain du Match
      * @param terrain terrain du Match
      */
     public void setTerrain(Terrain terrain) {
         this.terrain = terrain;
     }
 
-    // tournoi
-
     /**
-     * Getter du tournoi
-     * @return le tournoi dans lequel a lieu le Match
-     */
-    public Tournoi getTournoi() {
-        return tournoi;
-    }
-
-    /**
-     * Setter du tournoi
+     * Permet de modifier le tournoi du Match
      * @param tournoi tournoi dans lequel a lieu le tournoi
      */
     public void setTournoi(Tournoi tournoi) {
         this.tournoi = tournoi;
     }
 
+    /**
+     * Permet de modifier le score du Match
+     * @param scoreJoueurA score du joueurA
+     * @param scoreJoueurB score du joueurB
+     */
     public void setScore(int scoreJoueurA, int scoreJoueurB) {
         score[0] = scoreJoueurA;
         score[1] = scoreJoueurB;
     }
 
-    public int[] getScore() {
-        return score;
+
+    //endregion
+
+    //region Utils
+    /**
+     * Permet de modifier l'id du Match
+     */
+    public void setIdMatch(int idMatch) {
+        this.idMatch = idMatch;
     }
 
     @Override
@@ -252,5 +276,6 @@ public class Match implements Comparable<Match>, Serializable {
         if (comp != 0) return comp;
         return Integer.compare(this.idMatch, o.idMatch);
     }
+    //endregion
 
 }

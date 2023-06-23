@@ -1,13 +1,28 @@
 package fr.uga.iut2.genevent.modele;
 
 /**
- * Cette enumeration représente les noms des different matchs (final, demie-finale,...)
+ * Cette enumeration représente les noms des different matchs (finale, demie-finale,...)
  */
 public enum EnumNom {
+    /**
+     * La finale
+     */
     FINAL(1),
+    /**
+     * La demi-finale
+     */
     DEMI(2),
+    /**
+     * Le quart de finale
+     */
     QUART(4),
+    /**
+     * Les huitièmes de finale
+     */
     HUITIEME(8),
+    /**
+     * Tours supérieurs au huitième de finale
+     */
     TOUR(16);
 
     private final int nomIndex;

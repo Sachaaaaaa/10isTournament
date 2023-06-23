@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.*;
 
 /**
- * Cette classe représente un objet Tournoi.
+ * Représente un tournoi
  */
 public class Tournoi implements Serializable {
 
@@ -29,18 +29,17 @@ public class Tournoi implements Serializable {
 
     private final Map<Integer, Joueur> joueurs = new HashMap<>();
     private final Map<Integer, Arbitre> arbitres = new HashMap<>();
-    private final Map<String, Stock> stocks = new HashMap<>();
     private final Map<Integer, Terrain> terrains = new HashMap<>();
 
     private final TreeSet<Match> matchs = new TreeSet<>();
 
 
     /**
-     * Créer un objet Tournoi avec les valeurs données
-     * @param nom nom
-     * @param lieu lieu
-     * @param idTournoi id tournoi
-     * @param date date
+     * Constructeur de la classe Tournoi
+     * @param nom nom du tournoi
+     * @param lieu lieu du tournoi
+     * @param idTournoi id du tournoi
+     * @param date date du tournoi
      */
     public Tournoi(GenEvent genEvent, String nom, String lieu, int idTournoi, LocalDate date) {
         this.genEvent = genEvent;
@@ -50,6 +49,11 @@ public class Tournoi implements Serializable {
         setDate(date);
     }
 
+    /**
+     * Constructeur de la classe Tournoi
+     * @param event genEvent
+     * @param info infos du tournoi
+     */
     public Tournoi(GenEvent event, IHM.InfosTournoi info) {
         this(event, info.nom, info.lieu, 0, info.dateDebut);
 
@@ -66,36 +70,13 @@ public class Tournoi implements Serializable {
         }
     }
 
+    //region Getters
     /**
      * Permet de récupérer le nom du tournoi
      * @return nom
      */
     public String getNom() {
         return nom;
-    }
-
-    /**
-     * Permet de set le nom du tournoi
-     * @param nom nom
-     */
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    /**
-     * Permet de récupérer l'id du tournoi
-     * @return id du tournoi
-     */
-    public int getIdTournoi() {
-        return idTournoi;
-    }
-
-    /**
-     * Permet de set l'id du tournoi
-     * @param idTournoi id du tournoi
-     */
-    public void setIdTournoi(int idTournoi) {
-        this.idTournoi = idTournoi;
     }
 
     /**
@@ -107,11 +88,11 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de set le lieu du tournoi
-     * @param lieu lieu
+     * Permet de récupérer l'id du tournoi
+     * @return id du tournoi
      */
-    public void setLieu(String lieu) {
-        this.lieu = lieu;
+    public int getIdTournoi() {
+        return idTournoi;
     }
 
     /**
@@ -123,15 +104,13 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de set la date du tournoi
-     * @param date date
+     * Permet de récupérer les terrains du tournoi
+     * @return liste des terrains
      */
-    public void setDate(LocalDate date) {
-        this.date = date;
+    public ArrayList<Terrain> getTerrains() {
+        return new ArrayList<>(terrains.values());
     }
-    //endregion
 
-    //region Joueur
     /**
      * Permet de récuperer les joueurs présent dans le tournoi
      * @return liste des joueurs
@@ -141,26 +120,6 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de rajouter un joueur au tournoi
-     * @param joueur joueur
-     */
-    public void addJoueur(Joueur joueur) {
-        joueurs.put(joueur.getIdJoueur(), joueur);
-        joueur.addTournoi(this);
-    }
-
-    /**
-     * Permet de supprimer un joueur du tournoi
-     * @param joueur joueur
-     */
-    public void removeJoueur(Joueur joueur) {
-        joueurs.remove(joueur.getIdJoueur());
-        joueur.removeTournoi(this);
-    }
-    //endregion
-
-    //region Arbitre
-    /**
      * Permet de récupérer les arbitres présents dans le tournoi
      * @return liste des arbitres
      */
@@ -169,62 +128,6 @@ public class Tournoi implements Serializable {
     }
 
     /**
-     * Permet de rajouter un joueur au tournoi
-     * @param arbitre arbitre
-     */
-    public void addArbitre(Arbitre arbitre) {
-        arbitres.put(arbitre.getIdArbitre(), arbitre);
-        arbitre.ajouterTournoi(this);
-    }
-
-    /**
-     * Permet de supprimer un arbitre du tournoi
-     * @param idArbitre arbitre
-     */
-    public void removeArbitre(int idArbitre) {
-        Arbitre arbitre = arbitres.get(idArbitre);
-
-        arbitres.remove(idArbitre);
-        arbitre.removeTournoi(this);
-    }
-
-    public void removeJoueur(int idJoueur) {
-        Joueur joueur = joueurs.get(idJoueur);
-
-        joueurs.remove(idJoueur);
-        joueur.removeTournoi(this);
-    }
-
-//endregion
-
-    /**
-     * Permet de récupérer les terrains du tournoi
-     * @return liste des terrains
-     */
-    public ArrayList<Terrain> getTerrains() {
-        return new ArrayList<>(terrains.values());
-    }
-
-    /**
-     * Permet de rajouter un terrain au tournoi
-     * @param terrain terrain
-     */
-    public void addTerrain(Terrain terrain) {
-        terrains.put(terrain.getIdTerrain(), terrain);
-    }
-
-
-    /**
-     * Permet de supprimer un terrain du tournoi
-     * @param idTerrain id du terrain
-     *                  */
-    public void removeTerrain(int idTerrain) {
-        terrains.remove(idTerrain);
-    }
-    //endregion
-
-    //region Match
-    /**
      * Permet de récuperer les matchs du tournoi
      * @return liste des matchs
      */
@@ -232,25 +135,6 @@ public class Tournoi implements Serializable {
         return matchs;
     }
 
-    public HashMap<Integer, TreeSet<Match>> getMatchsParEtape() {
-        HashMap<Integer, TreeSet<Match>> matchsParEtape = new HashMap<>();
-
-        for (Match match : getMatchs()) {
-            if (!matchsParEtape.containsKey(match.getEtapeInt())) {
-                matchsParEtape.put(match.getEtapeInt(), new TreeSet<>());
-            }
-
-            matchsParEtape.get(match.getEtapeInt()).add(match);
-        }
-
-        return matchsParEtape;
-    }
-    //endregion
-
-
-
-
-    // region getDispo
     private Terrain getTerrainDispo(LocalDate date, ArrayList<Terrain> terrains) {
         for (Terrain terrain : terrains) {
             if (terrain.isDisponible(date)) {
@@ -278,7 +162,121 @@ public class Tournoi implements Serializable {
         return null;
     }
 
+    public HashMap<Integer, TreeSet<Match>> getMatchsParEtape() {
+        HashMap<Integer, TreeSet<Match>> matchsParEtape = new HashMap<>();
+
+        for (Match match : getMatchs()) {
+            if (!matchsParEtape.containsKey(match.getEtapeInt())) {
+                matchsParEtape.put(match.getEtapeInt(), new TreeSet<>());
+            }
+
+            matchsParEtape.get(match.getEtapeInt()).add(match);
+        }
+
+        return matchsParEtape;
+    }
+
     //endregion
+
+    //region Setters
+
+    /**
+     * Permet de set le nom du tournoi
+     * @param nom nom
+     */
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    /**
+     * Permet de set le lieu du tournoi
+     * @param lieu lieu
+     */
+    public void setLieu(String lieu) {
+        this.lieu = lieu;
+    }
+
+    /**
+     * Permet de set l'id du tournoi
+     * @param idTournoi id du tournoi
+     */
+    public void setIdTournoi(int idTournoi) {
+        this.idTournoi = idTournoi;
+    }
+
+    /**
+     * Permet de set la date du tournoi
+     * @param date date
+     */
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    //endregion
+    //region Add
+    /**
+     * Permet de rajouter un joueur au tournoi
+     * @param joueur joueur
+     */
+    public void addJoueur(Joueur joueur) {
+        joueurs.put(joueur.getIdJoueur(), joueur);
+        joueur.addTournoi(this);
+    }
+
+    /**
+     * Permet de rajouter un joueur au tournoi
+     * @param arbitre arbitre
+     */
+    public void addArbitre(Arbitre arbitre) {
+        arbitres.put(arbitre.getIdArbitre(), arbitre);
+        arbitre.ajouterTournoi(this);
+    }
+
+    /**
+     * Permet de rajouter un terrain au tournoi
+     * @param terrain terrain
+     */
+    public void addTerrain(Terrain terrain) {
+        terrains.put(terrain.getIdTerrain(), terrain);
+    }
+    //endregion
+
+    //region Remove
+    /**
+     * Permet de supprimer un joueur du tournoi
+     * @param joueur joueur
+     */
+    public void removeJoueur(Joueur joueur) {
+        joueurs.remove(joueur.getIdJoueur());
+        joueur.removeTournoi(this);
+    }
+
+    /**
+     * Permet de supprimer un arbitre du tournoi
+     * @param idArbitre arbitre
+     */
+    public void removeArbitre(int idArbitre) {
+        Arbitre arbitre = arbitres.get(idArbitre);
+
+        arbitres.remove(idArbitre);
+        arbitre.removeTournoi(this);
+    }
+
+    public void removeJoueur(int idJoueur) {
+        Joueur joueur = joueurs.get(idJoueur);
+
+        joueurs.remove(idJoueur);
+        joueur.removeTournoi(this);
+    }
+    /**
+     * Permet de supprimer un terrain du tournoi
+     * @param idTerrain id du terrain
+     *                  */
+    public void removeTerrain(int idTerrain) {
+        terrains.remove(idTerrain);
+    }
+    //endregion
+
 
     private Match creerMatch(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);

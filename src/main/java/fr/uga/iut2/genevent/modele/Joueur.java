@@ -24,7 +24,7 @@ public class Joueur implements Serializable {
     private final Map<Integer, Tournoi> tournois;
 
     /**
-     * Créer un objet Joueur avec les valeurs données
+     * Créer un Joueur avec les valeurs données
      * @param idJoueur id joueur
      * @param nom nom
      * @param prenom prénom
@@ -46,64 +46,64 @@ public class Joueur implements Serializable {
     //region Getters
 
     /**
-     * Retourn le mail
-     * @return mail
+     * Permet d'obtenir le mail
+     * @return mail du joueur
      */
     public String getMail() {
         return mail;
     }
 
     /**
-     * Retourne le sexe
-     * @return sexe
+     * Permet d'obtenir le sexe
+     * @return sexe du joueur
      */
     public int getSexe() {
         return sexe;
     }
 
     /**
-     * Retourne le prénom
-     * @return prénom
+     * Permet d'obtenir le prénom
+     * @return prénom du joueur
      */
     public String getPrenom() {
         return prenom;
     }
 
     /**
-     * Retourne le nom
-     * @return nom
+     * Permet d'obtenir le nom
+     * @return nom du joueur
      */
     public String getNom() {
         return nom;
     }
 
     /**
-     * Retourne l'id
-     * @return id
+     * Permet d'obtenir l'id
+     * @return id du joueur
      */
     public int getIdJoueur() {
         return idJoueur;
     }
 
     /**
-     * Retourne la date d'inscription
-     * @return date
+     * Permet d'obtenir la date d'inscription
+     * @return date d'inscription du joueur
      */
     public LocalDate getDateInscription() {
         return dateInscription;
     }
 
     /**
-     * Retourne les matches
-     * @return matches
+     * Permet d'obtenir les matchs auxquels le joueur participe/a participé
+     * @return matches du joueur
      */
     public ArrayList<Match> getMatches() {
         return new ArrayList<>(matches.values());
     }
 
     /**
-     * Retourne les tournois
-     * @return tournois
+     * Permet d'obtenir les tournois auxquels le joueur participe/a participé
+     * @return tournois du joueur
      */
     public ArrayList<Tournoi> getTournois() {
         return new ArrayList<>(tournois.values());
@@ -114,7 +114,7 @@ public class Joueur implements Serializable {
     //region Setters
 
     /**
-     * Met à jour le mail
+     * Permet de modifier le mail du joueur
      * @param mail mail
      */
     public void setMail(String mail) {
@@ -122,7 +122,7 @@ public class Joueur implements Serializable {
     }
 
     /**
-     * Met à jour le sexe
+     * Permet de modifier le sexe du joueur
      * @param sexe sexe
      */
     public void setSexe(int sexe) {
@@ -130,7 +130,7 @@ public class Joueur implements Serializable {
     }
 
     /**
-     * Met à jour le prénom en respectant la condition "Majuscule"
+     * Permet de modifier le prénom du joueur en respectant la condition "Majuscule"
      * @param prenom prénom
      */
     public void setPrenom(String prenom) {
@@ -139,7 +139,7 @@ public class Joueur implements Serializable {
 
 
     /**
-     * Met à jour le nom en respectant la condition "Majuscule"
+     * Permet de modifier le nom du joueur en respectant la condition "Majuscule"
      * @param nom nom
      */
     public void setNom(String nom) {
@@ -147,7 +147,7 @@ public class Joueur implements Serializable {
     }
 
     /**
-     * Met à jour l'id
+     * Permet de modifier l'id du joueur
      * @param idJoueur id
      */
     public void setIdJoueur(int idJoueur) {
@@ -155,7 +155,7 @@ public class Joueur implements Serializable {
     }
 
     /**
-     * Met à jour la date d'inscription
+     * Met à jour la date d'inscription du joueur à la date du jour
      */
     public void setDateInscription() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.FRENCH);
@@ -163,6 +163,11 @@ public class Joueur implements Serializable {
 
         this.dateInscription = LocalDate.parse(formattedDate, formatter);
     }
+
+    /**
+     * Met à jour la date d'inscription du joueur à la date donnée
+     * @param date date
+     */
     public void setDateInscription(String date) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.FRENCH);
 
@@ -171,7 +176,7 @@ public class Joueur implements Serializable {
     //endregion
 
     /**
-     * Ajoute un match.
+     * Ajoute un match auquel le joueur participe
      * @param match match
      */
     public void addMatch(Match match) {
@@ -179,7 +184,7 @@ public class Joueur implements Serializable {
     }
 
     /**
-     * Ajoute un tournoi.
+     * Ajoute un tournoi auquel le joueur participe
      * @param tournoi tournoi
      */
     public void addTournoi(Tournoi tournoi) {
@@ -187,7 +192,7 @@ public class Joueur implements Serializable {
     }
 
     /**
-     * Supprime un tournoi
+     * Supprime un tournoi auquel le joueur participe
      * @param tournoi tournoi
      */
     public void removeTournoi(Tournoi tournoi) {
@@ -205,6 +210,11 @@ public class Joueur implements Serializable {
                 '}';
     }
 
+    /**
+     * Permet de savoir si le joueur est disponible à la date donnée
+     * @param date date
+     * @return true si le joueur est disponible, false sinon
+     */
     public boolean isDisponible(LocalDate date) {
         for (Match match : matches.values()) {
             if (match.getDate().equals(date)) {
