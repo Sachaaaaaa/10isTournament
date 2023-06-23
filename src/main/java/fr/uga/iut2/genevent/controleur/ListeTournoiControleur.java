@@ -6,12 +6,15 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.Optional;
 
 
 public class ListeTournoiControleur extends AbstractControleur {
@@ -27,8 +30,8 @@ public class ListeTournoiControleur extends AbstractControleur {
         updateView();
     }
 
-
-
+    //TODO bouton supprimer tournoi buggé surement a cause de l'id
+    //TODO bouton voir anciens tournois buggé marche pas apres un premier clic
     private GridPane createTournoiElement(Tournoi tournoi) {
         GridPane root = new GridPane();
         root.setHgap(30); // This sets the horizontal gap between grid cells
@@ -59,6 +62,17 @@ public class ListeTournoiControleur extends AbstractControleur {
         Button btnArborescence = new Button("Arborescence");
         Button btnE = PropsUtils.createEditBoutton();
         Button btnS = PropsUtils.createSupprimerBoutton();
+
+        btnS.setOnAction(event -> {
+            Alert alert = PropsUtils.createAlertSupression();
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.get() == ButtonType.OK) {
+                System.out.println(getGenEvent().getTournois());
+                getGenEvent().removeTounoi(tournoi.getIdTournoi());
+                System.out.println(getGenEvent().getTournois());
+                updateView();
+            }
+        });
 
         root.add(nom, 0, 0);
         root.add(nbJoueurs, 1, 0);
@@ -119,6 +133,7 @@ public class ListeTournoiControleur extends AbstractControleur {
 
 
     private void updateView() {
+        listeTournoi.getChildren().clear();
         for (Tournoi tournoi : getGenEvent().getTournois()) {
             if (LocalDate.now().compareTo(tournoi.getDate())<0){
                 GridPane pane = createTournoiElement(tournoi);

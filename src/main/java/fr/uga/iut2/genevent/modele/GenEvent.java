@@ -280,7 +280,7 @@ public class GenEvent implements Serializable {
      * @param idTournoi id du tournoi
      */
     public void removeTounoi(Integer idTournoi){
-        tournois.remove(idTournoi);
+        this.tournois.remove(idTournoi);
     }
     //endregion
 }
