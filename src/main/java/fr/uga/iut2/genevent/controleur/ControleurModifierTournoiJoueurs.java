@@ -1,8 +1,14 @@
 package fr.uga.iut2.genevent.controleur;
 
+import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
+import javafx.event.Event;
+import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.TextField;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class ControleurModifierTournoiJoueurs extends AbstractControleur{
 
@@ -15,7 +21,10 @@ public class ControleurModifierTournoiJoueurs extends AbstractControleur{
         // Active la confirmation de changement de fenêtre
         controleur.setConfirmation(true);
     }
+    @FXML
     private void onbtnRetour() throws IOException {
-        getControleurMenuBar().loadContent(CHEMIN_MODIFIER_TOURNOI_MAIN, new ControleurListeJoueurs());
+        getControleurMenuBar().loadContent(CHEMIN_MODIFIER_TOURNOI_MAIN, new ControleurModifierTournoiMain());
     }
+
+
 }
