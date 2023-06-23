@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="163.0" prefWidth="580.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="163.0" prefWidth="580.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
     <VBox layoutX="16.0" prefHeight="200.0" prefWidth="550.0">
         <Label prefHeight="40.0" prefWidth="127.0" text="Score match :" />
         <GridPane hgap="10.0" prefHeight="52.0" prefWidth="357.0" styleClass="gridPn_popup" vgap="10.0">
@@ -30,8 +30,8 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
             </rowConstraints>
-            <Button id="btnAnnuler" fx:id="btnAnnuler" mnemonicParsing="false" onAction="#btnAnnuler" prefHeight="24.0" prefWidth="81.0" styleClass="btn_popup_annuler" text="Annuler" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
-            <Button id="btnValidation" fx:id="btnValider" contentDisplay="CENTER" mnemonicParsing="false" onAction="#btnValider" prefHeight="24.0" prefWidth="96.0" styleClass="btn_popup_valider" text="Validation" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
+            <Button id="btnAnnuler" fx:id="btnAnnuler" mnemonicParsing="false" onAction="#btnAnnuler" prefHeight="24.0" prefWidth="81.0" styleClass="btn_annuler" text="Annuler" GridPane.halignment="LEFT" GridPane.rowIndex="1" />
+            <Button id="btnValidation" fx:id="btnValider" contentDisplay="CENTER" mnemonicParsing="false" onAction="#btnValider" prefHeight="24.0" prefWidth="96.0" styleClass="btn_valider" text="Validation" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
         </GridPane>
     </VBox>
 </AnchorPane>
