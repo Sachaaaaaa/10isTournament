@@ -132,17 +132,6 @@
     -fx-background-color: #F82F2F;
 }
 
-.btn_popup_annuler{
-    -fx-background-color:white;
-    -fx-text-fill: #D3455B;
-    -fx-border-color: #D3455B;
-}
-
-.btn_popup_valider{
-    -fx-background-color:white;
-    -fx-text-fill: #1AAE9F;
-    -fx-border-color: #1AAE9F;
-}
 
 
 
