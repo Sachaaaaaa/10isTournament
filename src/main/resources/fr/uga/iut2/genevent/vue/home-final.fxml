@@ -5,14 +5,14 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="main" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="650.0" stylesheets="@../css/style.css">
          <children>
             <Label stylesheets="@../css/style.css" text="Accueil" />
             <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" stylesheets="@../css/style.css">
                <children>
-                  <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="60.0" styleClass="title" stylesheets="@../css/style.css" text="Infos">
+                  <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="60.0" styleClass="title" stylesheets="@../css/style.css" text="Informations">
                      <font>
                         <Font size="40.0" />
                      </font>
@@ -35,9 +35,9 @@
                      <children>
                         <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Date" />
                         <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nom" GridPane.columnIndex="1" />
-                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="nombre de joueurs" GridPane.columnIndex="2" />
-                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="nombre d'arbitres" GridPane.columnIndex="3" />
-                        <Label layoutX="417.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="nombre de terrains" GridPane.columnIndex="4" />
+                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nombre de joueurs" GridPane.columnIndex="2" />
+                        <Label styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nombre d'arbitres" GridPane.columnIndex="3" />
+                        <Label layoutX="417.0" layoutY="11.0" styleClass="en_tete_list" stylesheets="@../css/style.css" text="Nombre de terrains" GridPane.columnIndex="4" />
                      </children>
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />

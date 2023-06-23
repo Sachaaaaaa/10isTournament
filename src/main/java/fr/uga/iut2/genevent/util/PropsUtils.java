@@ -34,31 +34,23 @@ public class PropsUtils {
     }
 
     public static Alert createAlertInfo() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Message");
-        alert.setHeaderText("Information");
-        alert.setContentText("Ajout effectué avec succès");
-        return alert;
+        return createAlert(Alert.AlertType.INFORMATION, "Message", "Information", "Ajout effectué avec succès");
     }
     public static Alert createAlertErrorForm() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Message");
-        alert.setHeaderText("Erreur dans le formulaire");
-        alert.setContentText("Veuillez remplir correctement tous les champs en rouge");
-        return alert;
+        return createAlert(Alert.AlertType.ERROR, "Message", "Erreur dans le formulaire", "Veuillez remplir correctement tous les champs en rouge");
     }
     public static Alert createAlertConfirmModif() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Message");
-        alert.setHeaderText("Confirmation de changement");
-        alert.setContentText("Voulez-vous vraiment procéder a cette modification ?");
-        return alert;
+        return createAlert(Alert.AlertType.CONFIRMATION, "Message", "Confirmation de changement", "Voulez-vous vraiment procéder a cette modification ?");
     }
     public static Alert createSuppressionAlert() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Message");
-        alert.setHeaderText("Confirmation de suppression");
-        alert.setContentText("Voulez-vous vraiment procéder a cette suppression ?");
+        return createAlert(Alert.AlertType.CONFIRMATION, "Message", "Confirmation de suppression", "Voulez-vous vraiment procéder a cette suppression ?");
+    }
+
+    public static Alert createAlert(Alert.AlertType type, String title, String headerText, String contentText) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(headerText);
+        alert.setContentText(contentText);
         return alert;
     }
 
