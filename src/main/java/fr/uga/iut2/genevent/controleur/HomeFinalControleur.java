@@ -20,7 +20,7 @@ public class HomeFinalControleur extends AbstractControleur {
         return contenuPane;
     }
 
-    public void init(ControleurMenuBar controleur, Tournoi tournoi) {
+    public void init(ControleurMenuBar controleur) {
         super.init(controleur);
     }
     @FXML
