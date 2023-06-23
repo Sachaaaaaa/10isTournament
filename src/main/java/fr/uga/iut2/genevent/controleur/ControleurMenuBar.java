@@ -54,6 +54,8 @@ public class ControleurMenuBar {
         this.confirmation = confirmation;
     }
 
+
+    //region Changement de scène
     public void loadContent(String chemin, AbstractControleur controleur, boolean bypass) throws IOException {
         if (confirmation && !bypass) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -84,6 +86,17 @@ public class ControleurMenuBar {
         contenuPane.getChildren().clear();
         contenuPane.getChildren().add(pane);
     }
+    private void loadContentAvecControleurPrecharge(String scene, AbstractControleur controleur) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(scene));
+        loader.setController(controleur);
+        try {
+            setContent(loader.load());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    //endregion
     @FXML
     private void onTournoiButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());

@@ -22,6 +22,8 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
         getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
     }
     private void onbtnModifierJoueurs() throws IOException {
+
+
         getControleurMenuBar().loadContent(CHEMIN_MODIFIER_TOURNOI_JOUEURS, new ListeTournoiControleur());
     }
     private void onbtnModifierTerrains() throws IOException {
