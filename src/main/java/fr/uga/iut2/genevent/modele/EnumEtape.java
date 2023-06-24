@@ -1,9 +1,9 @@
 package fr.uga.iut2.genevent.modele;
 
 /**
- * Cette enumeration représente les noms des different matchs (finale, demie-finale,...)
+ * Représente les noms des different matchs (finale, demie-finale,...)
  */
-public enum EnumNom {
+public enum EnumEtape {
     /**
      * La finale
      */
@@ -27,15 +27,15 @@ public enum EnumNom {
 
     private final int nomIndex;
 
-    private EnumNom(int nomIndex) { this.nomIndex = nomIndex; }
+    private EnumEtape(int nomIndex) { this.nomIndex = nomIndex; }
 
-    public static EnumNom getNom(int nomIndex) {
-        for (EnumNom nom : EnumNom.values()) {
+    public static EnumEtape getNom(int nomIndex) {
+        for (EnumEtape nom : EnumEtape.values()) {
             if (nom.nomIndex == nomIndex) return nom;
         }
 
         // Si le tour n'a pas été trouvé, prends la dernière valeur.
-        var list = EnumNom.values();
+        var list = EnumEtape.values();
         return list[list.length - 1];
     }
 }

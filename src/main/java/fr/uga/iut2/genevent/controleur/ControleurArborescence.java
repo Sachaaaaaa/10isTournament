@@ -138,6 +138,8 @@ public class ControleurArborescence extends AbstractControleur {
         // Conversion des clés en une liste
         ArrayList<Integer> keysList = new ArrayList<>(keys);
 
+        // Ordonne les éléments de la liste
+        Collections.sort(keysList);
         // Inversion de l'ordre des éléments dans la liste
         Collections.reverse(keysList);
 

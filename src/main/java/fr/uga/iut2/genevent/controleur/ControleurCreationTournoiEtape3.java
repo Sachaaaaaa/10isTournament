@@ -32,12 +32,19 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     boolean validerEtape = false;
 
     private ControleurCreationTournoiEtape1 etape1;
-
+    /**
+     * Permet de récupérer la valeur de validerEtape
+     * @return validerEtape
+     */
     public boolean getValiderEtape(){
         return validerEtape;
     }
 
-
+    /**
+     * Permet de valider l'étape
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void validerEtape(ActionEvent event) throws IOException {
         this.validerEtape =true;
@@ -45,6 +52,11 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
 
+    /**
+     * Permet d'initialiser le controleur
+     * @param controleur controleur principal
+     * @param etape1 controleur de l'étape 1
+     */
     public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
         super.init(controleur);
         this.etape1 = etape1;
@@ -55,21 +67,39 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     }
 
 
-
+    /**
+     * Permet de passer à l'étape 4
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void pageSuivanteEtape3(ActionEvent event) throws IOException {
         etape1.goToEtape4();
     }
+
+    /**
+     * Fonction s'executant au "chargement" de l'etape, elle récupère les terrains contenu dans l'application et les affiche sous forme de checkbox
+     */
     @FXML
     private void initialize(){
         afficherTerrains(getGenEvent().getTerrains());
 
         etape1.setButtonValidation(btnAjouterJoueurs, btnAjouterTerrains, btnAjouterArbitres);
     }
+
+    /**
+     * Permet de filtrer les terrains en fonction du nom et de l'adresse
+     * @param e
+     */
     @FXML
     private void onClickRechercher(Event e) {
         afficherTerrains(getGenEvent().getTerrains(tfFiltreNom.getText(), tfAdresse.getText()));
     }
+
+    /**
+     * Permet d'afficher les terrains sous forme de checkbox dans le conteneur
+     * @param terrains liste des terrains de genevent
+     */
     private void afficherTerrains(ArrayList<Terrain> terrains) {
         conteneurJoueurEtape3.getChildren().clear();
 
@@ -93,23 +123,48 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
     }
 
 
-
+    /**
+     * Permet de revenir à l'étape 2 avec le bouton précédent
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void pagePrecedenteEtape3(ActionEvent event) throws IOException {
         etape1.goToEtape2();
     }
+
+    /**
+     * Permet de revenir à l'étape 2 par la barre de navigation au dessus du conteneur
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
         etape1.goToEtape2();
     }
+
+    /**
+     * Permet de revenir à l'étape 3 par la barre de navigation au dessus du conteneur
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
         etape1.goToEtape3();
     }
+    /**
+     * Permet de revenir à l'étape 4 par la barre de navigation au dessus du conteneur
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
         etape1.goToEtape4();
     }
+
+    /**
+     * Permet d'ajouter un terrain à l'application avec les vérifications de saisie
+     */
     @FXML
     private void onClickAjouter(){
         if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
@@ -123,6 +178,11 @@ public class ControleurCreationTournoiEtape3 extends AbstractControleur {
             PropsUtils.createAlertErreurFormulaire().showAndWait();
         }
     }
+
+    /**
+     * limite la saisie du textfield du nombre de places à des valeurs de types int
+     * @param event
+     */
     @FXML
     private void onKeyPressedNbPlaces(KeyEvent event) {
         // Enregistrer la position du curseur

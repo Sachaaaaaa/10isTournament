@@ -38,23 +38,40 @@ public class ControleurMenuBar {
     private boolean confirmation = false;
 
 
-
+    /**
+     * Initialise le controleur
+     * @param genEvent genEvent
+     * @param contenuPane pane qui contient le contenu
+     */
     public void init(GenEvent genEvent, Pane contenuPane){
         this.genEvent=genEvent;
         this.contenuPane = contenuPane;
         loader = new FXMLLoader();
     }
 
+    /**
+     * Permet de récupérer le genEvent
+     * @return
+     */
     public GenEvent getGenEvent() {
         return genEvent;
     }
 
-
+    /**
+     * Permet de mettre une confirmation lors du changement de scène
+     * @param confirmation
+     */
     public void setConfirmation(boolean confirmation) {
         this.confirmation = confirmation;
     }
 
-
+    /**
+     * Permet de charger une scène avec son controleur avec ou sans confirmation
+     * @param chemin chemin de la scène
+     * @param controleur controleur de la scène
+     * @param bypass permet de bypass la confirmation
+     * @throws IOException
+     */
     //region Changement de scène
     public void loadContent(String chemin, AbstractControleur controleur, boolean bypass) throws IOException {
         if (confirmation && !bypass) {
@@ -78,14 +95,30 @@ public class ControleurMenuBar {
         System.out.println("Temps de chargement de la page " + chemin + " : " + stopWatch.getTime() + "ms");
     }
 
+    /**
+     * Permet de charger une scène avec son controleur
+     * @param chemin chemin de la scène
+     * @param controleur controleur de la scène
+     * @throws IOException
+     */
     public void loadContent(String chemin, AbstractControleur controleur) throws IOException {
         loadContent(chemin, controleur, false);
     }
 
+    /**
+     * Permet de recharger le contenu de la contenuPane
+     * @param pane pane à charger
+     */
     public void setContent(Pane pane) {
         contenuPane.getChildren().clear();
         contenuPane.getChildren().add(pane);
     }
+
+    /**
+     * Permet de charger une scène sans confirmation avec un controleur préchargé
+     * @param scene
+     * @param controleur
+     */
     public void loadContentAvecControleurPrecharge(String scene, AbstractControleur controleur) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(scene));
         loader.setController(controleur);
@@ -97,30 +130,60 @@ public class ControleurMenuBar {
     }
 
     //endregion
+
+    /**
+     * Permet de charger la scène de la liste des tournois
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onTournoiButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
         setStyleButton();
         tournois.getStyleClass().add("btn_menu_active");
     }
+
+    /**
+     * Permet de charger la scène de la liste des joueurs par le menu
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onJoueurButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_JOUEURS, new ControleurListeJoueurs());
         setStyleButton();
         joueurs.getStyleClass().add("btn_menu_active");
     }
+
+    /**
+     * Permet de charger la scène du planning par le menu
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onPlanningButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_PLANNING, new ControleurPlanning());
         setStyleButton();
         planning.getStyleClass().add("btn_menu_active");
     }
+
+    /**
+     * Permet de charger la scène de la liste des terrains par le menu
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onTerrainsButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_TERRAINS, new ListeTerrainsControleur());
         setStyleButton();
         terrains.getStyleClass().add("btn_menu_active");
     }
+
+    /**
+     * Permet de charger la scène de la liste des arbitres par le menu
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onArbitresButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_ARBITRES, new ListeArbitresControleur());
@@ -128,6 +191,11 @@ public class ControleurMenuBar {
         arbitres.getStyleClass().add("btn_menu_active");
     }
 
+    /**
+     * Permet de charger la scène de l'accueil par le menu
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onAccueilButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_HOME_FINAL, new HomeFinalControleur());
@@ -135,6 +203,9 @@ public class ControleurMenuBar {
         accueil.getStyleClass().add("btn_menu_active");
     }
 
+    /**
+     * Permet de mettre à jour le style des boutons du menu en fonction de la page affichée
+     */
     private void setStyleButton(){
         tournois.getStyleClass().remove("btn_menu_active");
         tournois.getStyleClass().add("btn-menu");

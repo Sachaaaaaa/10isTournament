@@ -20,22 +20,45 @@ public class ControleurModifierTournoiArbitres extends AbstractControleur{
     @FXML
     private VBox vbConteneurArbitre;
 
+    /**
+     * Initialise le controleur
+     * @param controleur controleur principal
+     * @param tournoi tournoi à modifier
+     */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         tournoiSpecifique = tournoi;
     }
 
+    /**
+     * Fonction s'executant au "chargement" de l'etape, elle récupère les arbitres contenu dans
+     * l'application sous forme de checkbox non cochés et récupère les arbitres déjà inscrits au tournoi
+     */
     @FXML
     private void initialize() {
         lancerAffichageArbitres();
     }
+
+    /**
+     * Fonction s'executant lors du clic sur le bouton rechercher, elle récupère les en fonction des filtres du nom et du prenom
+     * @param e
+     */
     @FXML
     private void onClickRechercher(Event e) {
         lancerAffichageArbitres();
     }
+
+    /**
+     * Fonction qui permet l'affichage des arbitres
+     */
     private void lancerAffichageArbitres() {
         afficherArbitres(getGenEvent().getArbitres(tfFiltreNom.getText(), tfFiltrePrenom.getText()));
     }
+
+    /**
+     * Affiche les arbitres du tournoi de manières coché dans la liste des arbitres de l'application
+     * @param arbitres
+     */
     private void afficherArbitres(ArrayList<Arbitre> arbitres) {
         vbConteneurArbitre.getChildren().clear();
 
@@ -60,6 +83,9 @@ public class ControleurModifierTournoiArbitres extends AbstractControleur{
         }
     }
 
+    /**
+     * Fonction s'executant lors du clic sur le bouton valider, elle permet de revenir à la page de modification du tournoi
+     */
     @FXML
     private void onClickValider(){
         ControleurModifierTournoiMain controleur = new ControleurModifierTournoiMain();

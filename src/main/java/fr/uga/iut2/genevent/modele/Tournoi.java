@@ -1,9 +1,6 @@
 package fr.uga.iut2.genevent.modele;
 
-import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
-import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
-import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
+import fr.uga.iut2.genevent.exceptions.*;
 import fr.uga.iut2.genevent.vue.IHM;
 
 import java.io.Serializable;
@@ -170,7 +167,7 @@ public class Tournoi implements Serializable {
      * @param date date
      * @param joueurs joueurs
      * @param except joueur à ne pas prendre en compte
-     * @return un joueur si il est disponible, null sinon
+     * @return un joueur s'il est disponible, null sinon
      */
     private Joueur getJoueurDispo(LocalDate date, ArrayList<Joueur> joueurs, Joueur except) {
         for (Joueur joueur : joueurs) {
@@ -244,7 +241,6 @@ public class Tournoi implements Serializable {
      */
     public void addJoueur(Joueur joueur) {
         joueurs.put(joueur.getIdJoueur(), joueur);
-        joueur.addTournoi(this);
     }
 
     /**
@@ -253,7 +249,6 @@ public class Tournoi implements Serializable {
      */
     public void addArbitre(Arbitre arbitre) {
         arbitres.put(arbitre.getIdArbitre(), arbitre);
-        arbitre.addTournoi(this);
     }
 
     /**
@@ -275,7 +270,6 @@ public class Tournoi implements Serializable {
         Joueur joueur = joueurs.get(idJoueur);
 
         joueurs.remove(idJoueur);
-        joueur.removeTournoi(this);
     }
 
     /**
@@ -286,7 +280,6 @@ public class Tournoi implements Serializable {
         Arbitre arbitre = arbitres.get(idArbitre);
 
         arbitres.remove(idArbitre);
-        arbitre.removeTournoi(this);
     }
 
 
@@ -299,7 +292,6 @@ public class Tournoi implements Serializable {
     }
     //endregion
 
-    //region Utils
 
     /**
      * Permet de créer un match et de l'ajouter à la liste des matchs
@@ -311,7 +303,7 @@ public class Tournoi implements Serializable {
      * @param terrain terrain
      * @return le match créé
      */
-    private Match creerMatch(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+    public Match creerMatch(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
         matchs.add(match);
         return match;
@@ -324,7 +316,7 @@ public class Tournoi implements Serializable {
      * @throws NombreTerrainsException s'il n'y a pas assez de terrains
      * @throws NombreArbitresException s'il n'y a pas assez d'arbitres
      */
-    public void generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException {
+    public TreeSet<Match> generateMatchs() throws NombreJoueursException, MatchPasFiniException, NombreTerrainsException, NombreArbitresException, TournoiFiniException {
         if (joueurs.size() < MIN_JOUEUR_TOURNOI) {
             throw new NombreJoueursException("Il n'y a pas assez de joueurs pour lancer le tournoi (" + joueurs.size() + "/" + MIN_JOUEUR_TOURNOI + ")");
         }
@@ -336,7 +328,9 @@ public class Tournoi implements Serializable {
             throw new NombreTerrainsException("Il n'y a pas de terrains, le tournoi ne peut pas se lancer.");
         }
 
-        // Prends tout les joueurs.
+        TreeSet<Match> matchs = new TreeSet<>();
+
+        // Prends tous les joueurs.
         ArrayList<Joueur> possible = getJoueurs();
 
         // Retire ceux qui ont perdu un match et en même temps, vérifie si un match n'a pas été joué.
@@ -349,11 +343,12 @@ public class Tournoi implements Serializable {
         }
 
         if (possible.size() <= 1) {
-            throw new NombreJoueursException("Le tournoi est fini, il n'est pas possible de générer des matchs.");
+            throw new TournoiFiniException("Le tournoi est fini, il n'est pas possible de générer des matchs.");
         }
 
         int numMatchs = (int)(possible.size() / 2);
 
+        // TODO Ne fonctionne plus pour trouver l'étape correspondante. (EnumEtape -> comparaison "entre x et y" et pas "égale à")
         int etape = possible.size() % 2 == 0 ? numMatchs : numMatchs + 1;
 
 
@@ -379,9 +374,10 @@ public class Tournoi implements Serializable {
             possible.remove(joueurA);
             possible.remove(joueurB);
 
-            creerMatch(joueurA, joueurB, etape, date, arbitre, terrain);
+            matchs.add(creerMatch(joueurA, joueurB, etape, date, arbitre, terrain));
         }
+
+        return matchs;
     }
-    //endregion
 
 }

@@ -16,7 +16,11 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
     private ControleurCreationTournoiEtape1 etape1;
 
 
-
+    /**
+     * Permet de vérifier si toutes les étapes sont validées pour valider la création du tournoi
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void validerEtape(ActionEvent event) throws IOException {
         if (etape1.getControleur(ControleurCreationTournoiEtape4.class).getValiderEtape4() && etape1.getControleur(ControleurCreationTournoiEtape3.class).getValiderEtape() && etape1.getControleur(ControleurCreationTournoiEtape2.class).getValiderEtape()){
@@ -33,10 +37,13 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
 
     }
 
+    /**
+     * Initialise le controleur
+     * @param controleur controleur principal
+     * @param etape1 controleur de l'étape 1
+     */
     public void init(ControleurMenuBar controleur, ControleurCreationTournoiEtape1 etape1){
         super.init(controleur);
-
-
         this.etape1 = etape1;
         etape1.enrengistrerControleur(this);
 
@@ -44,11 +51,19 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
         controleur.setConfirmation(true);
     }
 
+    /**
+     * Permet de revenir à l'étape 4 par le bouton précédent
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void pagePrecedenteEtape5(ActionEvent event) throws IOException {
         etape1.goToEtape4();
     }
 
+    /**
+     * Permet de créer et mettre à jour le récapitulatif du tournoi
+     */
     public void makeRecap(){
         recap.setText("Recapitulatif du Tournois : \n \n"+"Nom : "+etape1.getInfoTournoi().nom+" \n"+ "Lieu : "+etape1.getInfoTournoi().lieu+" \n"+ "Date : "+etape1.getInfoTournoi().dateDebut+"" +
                 "\n\nLes Joueurs : "+etape1.getInfoTournoi().joueurs.size()+"\n");
@@ -67,19 +82,6 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
             recap.setText(recap.getText()+"-"+terrain.getNom()+" : "+terrain.getNbSpectateur()+" places\n");
         }
 
-    }
-
-    @FXML
-    private void onButtonVoirAddJoueurs(ActionEvent event) throws IOException{
-        etape1.goToEtape2();
-    }
-    @FXML
-    private void onButtonVoirAddArbitres(ActionEvent event) throws IOException{
-        etape1.goToEtape3();
-    }
-    @FXML
-    private void onButtonVoirAddTerrains(ActionEvent event) throws IOException{
-        etape1.goToEtape4();
     }
 
 }

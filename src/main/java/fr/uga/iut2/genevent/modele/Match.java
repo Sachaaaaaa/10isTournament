@@ -11,7 +11,7 @@ public class Match implements Comparable<Match>, Serializable {
     private Joueur joueurA;
     private Joueur joueurB;
 
-    private int[] score;
+    private final int[] score;
 
     private int etape;
 
@@ -33,7 +33,7 @@ public class Match implements Comparable<Match>, Serializable {
      * @param date date du tournoi ex: 10/11/2018
      * @param arbitre arbitre du tournoi
      */
-    public Match(Joueur joueurA, Joueur joueurB, EnumNom nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
+    public Match(Joueur joueurA, Joueur joueurB, EnumEtape nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setEtape(nom);
@@ -76,6 +76,13 @@ public class Match implements Comparable<Match>, Serializable {
 
     //region Getters
 
+    /**
+     * Permet d'obtenir l'id du Match
+     * @return l'id du Match
+     */
+    public int getIdMatch() {
+        return idMatch;
+    }
 
     /**
      * Permet d'obtenir le joueurA
@@ -97,8 +104,8 @@ public class Match implements Comparable<Match>, Serializable {
      * Permet d'obtenir l'étape du Match
      * @return l'étape du Match ex : finale, demie-finale, etc...
      */
-    public EnumNom getEtape() {
-        return EnumNom.getNom(etape);
+    public EnumEtape getEtape() {
+        return EnumEtape.getNom(etape);
     }
 
     /**
@@ -141,13 +148,7 @@ public class Match implements Comparable<Match>, Serializable {
         return tournoi;
     }
 
-    /**
-     * Permet d'obtenir l'id du Match
-     * @return l'id du Match
-     */
-    public int getIdMatch() {
-        return idMatch;
-    }
+
 
     /**
      * Permet de retourner le gagnant du match
@@ -205,7 +206,7 @@ public class Match implements Comparable<Match>, Serializable {
      * Permet de modifier l'étape du Match
      * @param etape étape du Match ex : finale, demie-finale, etc...
      */
-    public void setEtape(EnumNom etape) {
+    public void setEtape(EnumEtape etape) {
         this.etape = etape.ordinal();
     }
 
@@ -267,7 +268,8 @@ public class Match implements Comparable<Match>, Serializable {
     }
 
     //endregion
-    //region Utils
+
+
 
     @Override
     public int compareTo(Match o) {
@@ -275,6 +277,4 @@ public class Match implements Comparable<Match>, Serializable {
         if (comp != 0) return comp;
         return Integer.compare(this.idMatch, o.idMatch);
     }
-    //endregion
-
 }

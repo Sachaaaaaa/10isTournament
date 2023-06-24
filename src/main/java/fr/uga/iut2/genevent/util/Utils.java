@@ -155,7 +155,7 @@ public class Utils {
                 textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
                 correct = false;
             } else {
-                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: black");
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: grey");
             }
         }
         return correct;
@@ -174,7 +174,7 @@ public class Utils {
                 textField.setStyle("-fx-text-box-border: red; -fx-prompt-text-fill: red");
                 correct = false;
             } else {
-                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: black");
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: grey");
             }
         }
         return correct;
@@ -218,7 +218,7 @@ public class Utils {
                 textField.setPromptText("entrer un nombre");
                 correct = false;
             } else {
-                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: black");
+                textField.setStyle("-fx-text-box-border: gray; -fx-prompt-text-fill: grey");
             }
         }
         return correct;

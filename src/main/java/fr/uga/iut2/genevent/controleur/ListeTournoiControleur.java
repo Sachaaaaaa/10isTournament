@@ -24,7 +24,9 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     private boolean ancien=false;
 
-
+    /**
+     * Permet charger la vue
+     */
     @FXML
     private void initialize() {
         updateView();
@@ -32,6 +34,12 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     //TODO bouton supprimer tournoi buggé surement a cause de l'id
     //TODO bouton voir anciens tournois buggé marche pas apres un premier clic
+
+    /**
+     * Permet de mettre à jour la vue par la création d'un élément de la liste
+     * @param tournoi
+     * @return
+     */
     private GridPane createTournoiElement(Tournoi tournoi) {
         GridPane root = new GridPane();
         root.setHgap(30); // This sets the horizontal gap between grid cells
@@ -131,7 +139,9 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     }
 
-
+    /**
+     * permet d'afficher les tournois à venir
+     */
     private void updateView() {
         listeTournoi.getChildren().clear();
         for (Tournoi tournoi : getGenEvent().getTournois()) {
@@ -142,8 +152,12 @@ public class ListeTournoiControleur extends AbstractControleur {
         }
     }
 
+    /**
+     * permet d'afficher les tournois passés
+     * @param event
+     */
     @FXML
-    private void updateAncien(ActionEvent event) throws IOException {
+    private void updateAncien(ActionEvent event){
         if (!ancien){
             ancien=true;
             for (Tournoi tournoi : getGenEvent().getTournois()) {
@@ -158,12 +172,21 @@ public class ListeTournoiControleur extends AbstractControleur {
 
     }
 
+    /**
+     * Permet de charger la scene de creation d'un tournoi
+     * @param event
+     * @throws IOException
+     */
     @FXML
     private void onButtonCreate(ActionEvent event) throws IOException {
         getControleurMenuBar().loadContent(CHEMIN_CREER_TOURNOI_ETAPE_1, new ControleurCreationTournoiEtape1());
     }
 
-
+    /**
+     * Permet de charger une scene des listes de joueurs, arbitres ou terrains du tournoi
+     * @param scene chemin de la scene
+     * @param controleur controleur de la scene
+     */
     private void OnButtonVoir(String scene, AbstractControleur controleur) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(scene));
         loader.setController(controleur);
