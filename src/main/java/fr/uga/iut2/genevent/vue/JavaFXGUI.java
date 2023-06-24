@@ -81,19 +81,6 @@ public class JavaFXGUI extends IHM {
 
         System.out.println("JavaFX version: " + System.getProperties().get("javafx.version"));
 
-        /**
-        FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource("menubar.fxml"));
-        //mainViewLoader.setController(this);
-
-        ControleurMenuBar ctrl = new ControleurMenuBar();
-        mainViewLoader.setController(ctrl);
-        ctrl.init(this.controleur.getGenevent());
-
-        Scene mainScene = new Scene(mainViewLoader.load());
-        primaryStage.setTitle("GenEvent");
-        primaryStage.setScene(mainScene);
-        primaryStage.show();
-        */
         FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource(CHEMIN_MENU_BAR));
         ControleurMenuBar ctrl = new ControleurMenuBar();
         mainViewLoader.setController(ctrl);

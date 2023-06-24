@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class GenEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;  // nécessaire pour la sérialisation
-    private final Map<Integer, Tournoi> tournois = new HashMap<>();  // association qualifiée par le nom
+    private final Map<Integer, Tournoi> tournois; // association qualifiée par le nom
     private final Map<Integer, Terrain> terrains;
     private final Map<Integer, Joueur> joueurs;
     private final Map<Integer, Arbitre> arbitres;
@@ -29,6 +29,7 @@ public class GenEvent implements Serializable {
         this.terrains = new HashMap<>();
         this.joueurs = new HashMap<>();
         this.arbitres = new HashMap<>();
+        this.tournois = new HashMap<>();
     }
     //region Getters
 
@@ -276,6 +277,10 @@ public class GenEvent implements Serializable {
      */
     public void removeTounoi(int idTournoi){
         this.tournois.remove(idTournoi);
+    }
+
+    public int getCounterIdTournoi() {
+        return counterIdTournoi;
     }
     //endregion
 }
