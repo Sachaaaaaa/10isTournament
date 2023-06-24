@@ -1,13 +1,19 @@
 package fr.uga.iut2.genevent.modele;
 
+import fr.uga.iut2.genevent.util.Log;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.vue.IHM;
 
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.LogManager;
+import java.util.logging.Logger;
 
 /**
  * Cette classe contient les données de l'application.
@@ -25,6 +31,8 @@ public class GenEvent implements Serializable {
     private int idTerrain = 0;
     private int idTournoi = 0;
 
+
+
     public GenEvent() {
         this.terrains = new HashMap<>();
         this.joueurs = new HashMap<>();
@@ -35,6 +43,9 @@ public class GenEvent implements Serializable {
 
         creerTournoi("RG", "Grenoble", LocalDate.of(2021, 1, 1));
     }
+
+
+
     //region Getters
 
     /**
@@ -171,6 +182,7 @@ public class GenEvent implements Serializable {
         int id = idTournoi++;
         Tournoi tournoi = new Tournoi(this, nom, lieu, id, date);
         tournois.put(id, tournoi);
+        Log.log(Level.INFO, "Tournoi créé : " + nom + " à " + lieu + " le " + date.toString());
         return tournoi;
     }
 
@@ -206,7 +218,7 @@ public class GenEvent implements Serializable {
         terrain.addMatch(match);
         arbitre.addMatch(match);
         // tournoi ajoute le match lui même.
-
+        Log.log(Level.INFO, "Match créé : " + joueurA.getNom() + " vs " + joueurB.getNom() + " à " + terrain.getNom() + " le " + date.toString());
         return match;
     }
 
@@ -222,6 +234,7 @@ public class GenEvent implements Serializable {
         Joueur joueur = new Joueur(idJoueur, nom, prenom, sexe, mail);
         joueurs.put(idJoueur, joueur);
         idJoueur++;
+        Log.log(Level.INFO, "Joueur créé : " + nom + " " + prenom + " " + sexe + " " + mail);
         return joueur;
     }
 
@@ -236,6 +249,7 @@ public class GenEvent implements Serializable {
         Terrain terrain = new Terrain(idTerrain, nom, adresse ,nbSpectateurs);
         terrains.put(terrain.getIdTerrain(), terrain);
         idTerrain++;
+        Log.log(Level.INFO, "Terrain créé : " + nom + " " + adresse + " " + nbSpectateurs);
         return terrain;
     }
 
@@ -250,6 +264,7 @@ public class GenEvent implements Serializable {
         Arbitre arbitre = new Arbitre(idArbitre, nom, prenom, mail);
         arbitres.put(idArbitre, arbitre);
         idArbitre++;
+        Log.log(Level.INFO, "Arbitre créé : " + nom + " " + prenom + " " + mail);
         return arbitre;
     }
     //endregion
@@ -261,8 +276,8 @@ public class GenEvent implements Serializable {
      */
     public void removeArbitre(int idArbitre){
         this.arbitres.remove(idArbitre);
+        Log.log(Level.INFO, "Arbitre supprimé : " + idArbitre);
     }
-
 
     /**
      * Supprime un joueur de la liste des joueurs
@@ -270,9 +285,16 @@ public class GenEvent implements Serializable {
      */
     public void removeJoueur(int idJoueur){
         this.joueurs.remove(idJoueur);
+        Log.log(Level.INFO, "Joueur supprimé : " + idJoueur);
     }
+
+    /**
+     * Supprime un terrain de la liste des terrains
+     * @param idTerrain id du terrain
+     */
     public void removeTerrain(int idTerrain){
         this.terrains.remove(idTerrain);
+        Log.log(Level.INFO, "Terrain supprimé : " + idTerrain);
     }
 
     /**
@@ -281,6 +303,7 @@ public class GenEvent implements Serializable {
      */
     public void removeTounoi(Integer idTournoi){
         this.tournois.remove(idTournoi);
+        Log.log(Level.INFO, "Tournoi supprimé : " + idTournoi);
     }
     //endregion
 }

@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
+import java.util.logging.Level;
 
 /**
  * Classe utilitaire contenant des méthodes utiles
@@ -249,6 +250,9 @@ public class Utils {
         correct = correctTextField(tfNomJoueur, tfPrenomJoueur);
         correct = correctToggleGroup(toggleGroup) && correct;
         correct = correctTextFieldEmail(tfMail) && correct;
+        if (!correct) {
+            Log.log(Level.WARNING, "Les champs pour ajouter un joueur ne sont pas correctement remplis");
+        }
         return correct;
     }
 
@@ -263,6 +267,9 @@ public class Utils {
         boolean correct;
         correct = correctTextField(tfNomArbitre, tfPrenomArbitre);
         correct = correctTextFieldEmail(tfMail) && correct;
+        if (!correct) {
+            Log.log(Level.WARNING, "Les champs pour ajouter un arbitre ne sont pas correctement remplis");
+        }
         return correct;
     }
 
@@ -277,6 +284,9 @@ public class Utils {
         boolean correct;
         correct = correctTextField(tfNomTerrain, tfAdresseTerrain);
         correct = correctTextFieldInt(tfNbPlaces) && correct;
+        if (!correct) {
+            Log.log(Level.WARNING, "Les champs pour ajouter un terrain ne sont pas correctement remplis");
+        }
         return correct;
     }
 
@@ -291,6 +301,9 @@ public class Utils {
         boolean correct;
         correct = correctTextField(tfNomTournoi, tfLieuTournoi);
         correct = correctDatePicker(dpDateTournoi) && correct;
+        if (!correct) {
+            Log.log(Level.WARNING, "Les champs pour ajouter un tournoi ne sont pas correctement remplis");
+        }
         return correct;
     }
     //endregion
