@@ -74,7 +74,7 @@ public class Terrain implements Serializable {
      *
      * @return La liste des matchs sur le terrain.
      */
-    public ArrayList<Match> getListeMatchs() {
+    public ArrayList<Match> getMatchs() {
         return new ArrayList<>(matchs.values());
     }
 

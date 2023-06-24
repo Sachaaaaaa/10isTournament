@@ -104,6 +104,7 @@ class TournoiTest {
         for (int i = 0; i < 16; i++) {
             Arbitre arbitre = Utils.generateRandomArbitre(genEvent);
             tournoi.addArbitre(arbitre);
+
             assertTrue(tournoi.getArbitres().contains(arbitre), "L'arbitre doit être dans la liste des arbitres");
         }
     }

@@ -4,6 +4,7 @@ import fr.uga.iut2.genevent.util.Utils;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -16,7 +17,6 @@ public class Arbitre implements Serializable {
     private String prenom;
     private String mail;
 
-    private final HashMap<Integer, Tournoi> tournois;
     private final HashMap<Integer, Match> matches;
 
     /**
@@ -32,7 +32,6 @@ public class Arbitre implements Serializable {
         setNom(nom);
         setPrenom(prenom);
         setMail(mail);
-        tournois = new HashMap<>();
         matches = new HashMap<>();
     }
 
@@ -70,6 +69,13 @@ public class Arbitre implements Serializable {
         return mail;
     }
 
+    /**
+     * Permet d'obtenir les matchs de l'arbitre
+     * @return matchs de l'arbitre
+     */
+    public ArrayList<Match> getMatchs() {
+        return new ArrayList<>(matches.values());
+    }
 
     //endregion
 

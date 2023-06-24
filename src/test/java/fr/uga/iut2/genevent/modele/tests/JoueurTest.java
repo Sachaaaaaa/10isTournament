@@ -1,8 +1,10 @@
 package fr.uga.iut2.genevent.modele.tests;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
-import fr.uga.iut2.genevent.modele.Joueur;
+import fr.uga.iut2.genevent.modele.*;
+import fr.uga.iut2.genevent.util.Utils;
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -35,13 +37,15 @@ class JoueurTest {
     }
 
     @Test
-    void addMatch() {
-    }
+    void isDisponible() {
+        Joueur joueur = new Joueur(0, "NOM", "Prenom", 0, "mail@gmail.com");
 
-    @Test
-    void addTournoi() {
-        GenEvent genEvent = new GenEvent();
+        LocalDate date = LocalDate.of(2021, 1, 1);
+        Match match = new Match(joueur, null, 0, date, null, null, null, 0);
+        joueur.addMatch(match);
 
-
+        assertFalse(joueur.isDisponible(date), "Le joueur ne doit pas être disponible à la date du match");
+        assertTrue(joueur.isDisponible(date.plusDays(1)), "Le joueur doit être disponible à la date du match + 1 jour");
+        assertTrue(joueur.isDisponible(date.minusDays(1)), "Le joueur doit être disponible à la date du match - 1 jour");
     }
 }

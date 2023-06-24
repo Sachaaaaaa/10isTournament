@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.modele.tests;
 
 import fr.uga.iut2.genevent.modele.*;
+import fr.uga.iut2.genevent.util.Utils;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -148,7 +149,23 @@ class GenEventTest {
         }
     }
 
+    @Test
+    void creerMatch() {
+        GenEvent genEvent = new GenEvent();
+        Tournoi tournoi = genEvent.creerTournoi("Tournoi", "Adresse", LocalDate.now());
 
+        Arbitre arbitre = genEvent.creerArbitre("Arbitre", "Prenom", "Mail");
+        Joueur joueur1 = genEvent.creerJoueur("Joueur1", "Prenom1", 0, "Mail1");
+        Joueur joueur2 = genEvent.creerJoueur("Joueur2", "Prenom2", 0, "Mail2");
+        Terrain terrain = genEvent.creerTerrain("Terrain", "Adresse", 1500);
+
+        Match match = genEvent.creerMatch(tournoi, joueur1, joueur2, 0, LocalDate.now(), arbitre, terrain);
+
+        assertTrue(arbitre.getMatchs().contains(match), "Le match doit être présent dans la liste des matchs de l'arbitre");
+        assertTrue(joueur1.getMatchs().contains(match), "Le match doit être présent dans la liste des matchs du joueur 1");
+        assertTrue(joueur2.getMatchs().contains(match), "Le match doit être présent dans la liste des matchs du joueur 2");
+        assertTrue(terrain.getMatchs().contains(match), "Le match doit être présent dans la liste des matchs du terrain");
+    }
 
     @Test
     void removeArbitre() {

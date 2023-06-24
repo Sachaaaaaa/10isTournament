@@ -303,7 +303,7 @@ public class Tournoi implements Serializable {
      * @param terrain terrain
      * @return le match créé
      */
-    private Match creerMatch(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
+    public Match creerMatch(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain) {
         Match match = genEvent.creerMatch(this, joueurA, joueurB, etape, date, arbitre, terrain);
         matchs.add(match);
         return match;
