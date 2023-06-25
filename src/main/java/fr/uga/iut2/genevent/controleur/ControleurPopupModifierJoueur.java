@@ -37,6 +37,7 @@ public class ControleurPopupModifierJoueur extends AbstractControleur {
         tfPrenom.setText(getGenEvent().getJoueur(idJoueur).getPrenom());
         tfNom.setText(getGenEvent().getJoueur(idJoueur).getNom());
         tfMail.setText(getGenEvent().getJoueur(idJoueur).getMail());
+        dpDateInscription.setValue(getGenEvent().getJoueur(idJoueur).getDateInscription());
 
         if (getGenEvent().getJoueur(idJoueur).getSexe() == 0) {
             rbHomme.setSelected(true);

@@ -89,6 +89,7 @@ public class ControleurListeTerrains extends AbstractControleur {
                     throw new RuntimeException(e);
                 }
                 stage.setScene(scene);
+                stage.setResizable(false);
                 stage.show();
                 stage.setOnHiding(e -> {
                     afficherTerrains();
