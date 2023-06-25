@@ -64,12 +64,10 @@ public class ControleurArborescence extends AbstractControleur {
     public void generateMatchs(ActionEvent event) throws IOException {
 
         try {
-                tournoi.generateMatchs();
-                //ControleurArborescence ctrl = new ControleurArborescence();
-                //ctrl.init(getControleurMenuBar(), tournoi);
-                actualise();
+            tournoi.generateMatchs();
+            actualise();
         } catch (Exception e) {
-            PropsUtils.createAlert(Alert.AlertType.WARNING , "Attention", "Attentionheader",  e.getMessage()).showAndWait();
+            PropsUtils.createAlert(Alert.AlertType.WARNING , "Attention", "Impossible",  e.getMessage()).showAndWait();
             System.out.println(e.getMessage());
         }
     }

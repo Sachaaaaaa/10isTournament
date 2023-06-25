@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
+import fr.uga.iut2.genevent.util.PropsUtils;
 import fr.uga.iut2.genevent.util.StopWatch;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -83,10 +84,7 @@ public class ControleurMenuBar {
      */
     public void loadContent(String chemin, AbstractControleur controleur, boolean bypass) throws IOException {
         if (confirmation && !bypass) {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("Confirmation");
-            alert.setHeaderText("Confirmation");
-            alert.setContentText("Voulez-vous vraiment changer de fenêtre ?");
+            Alert alert = PropsUtils.createAlert(Alert.AlertType.CONFIRMATION, "Confirmation", "Confirmation", "Voulez-vous vraiment changer de fenêtre ?");
             alert.showAndWait();
             if (!alert.getResult().getText().equals("OK"))  {
                 return;
