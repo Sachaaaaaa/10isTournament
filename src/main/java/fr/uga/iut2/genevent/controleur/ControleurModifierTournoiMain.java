@@ -7,15 +7,18 @@ import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class ControleurModifierTournoiMain extends AbstractControleur{
 
     private Tournoi tournoiSpecifique = null;
+
 
     @FXML
     private TextField tfNomTournoi;
@@ -44,6 +47,13 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
     @FXML
     private void initialize() {
         miseAJourChamps();
+        dpDateTournoi.setDayCellFactory(picker -> new DateCell() {
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                LocalDate today = LocalDate.now();
+                setDisable(empty || date.compareTo(today) < 0 );
+            }
+        });
     }
 
     /**

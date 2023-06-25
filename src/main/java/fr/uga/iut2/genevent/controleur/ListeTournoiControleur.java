@@ -75,10 +75,28 @@ public class ListeTournoiControleur extends AbstractControleur {
             Alert alert = PropsUtils.createAlertSupression();
             Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == ButtonType.OK) {
-                System.out.println(getGenEvent().getTournois());
-                getGenEvent().removeTounoi(tournoi.getIdTournoi());
-                System.out.println(getGenEvent().getTournois());
-                updateView();
+                for (Tournoi t : getGenEvent().getTournois()) {
+                    System.out.println(t +" "+ t.getIdTournoi());
+                }
+                //afficher le tournoi et son id dans le HashMap<Integer, Tournoi> tournois
+                System.out.println("tournoi: "+ tournoi +" id: "+tournoi.getIdTournoi());
+                System.out.println("tournoi "+getGenEvent().getTournois().contains(tournoi));
+                //récupérer l'index du tournoi dans la liste des tournois ArrayList<Tournoi>
+
+
+                //supprimer le tournoi de la liste des tournois
+
+                int i = getGenEvent().getTournois().indexOf(tournoi);
+                System.out.println("i: "+i);
+                getGenEvent().removeTounoi(i);
+
+
+                try {
+                    getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                initialize();
             }
         });
 
@@ -145,7 +163,7 @@ public class ListeTournoiControleur extends AbstractControleur {
     private void updateView() {
         listeTournoi.getChildren().clear();
         for (Tournoi tournoi : getGenEvent().getTournois()) {
-            if (LocalDate.now().compareTo(tournoi.getDate())<0){
+            if (LocalDate.now().compareTo(tournoi.getDate())<=0){
                 GridPane pane = createTournoiElement(tournoi);
                 listeTournoi.getChildren().add(pane);
             }

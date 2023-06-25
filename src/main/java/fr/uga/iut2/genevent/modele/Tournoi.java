@@ -52,7 +52,7 @@ public class Tournoi implements Serializable {
      * @param info infos du tournoi
      */
     public Tournoi(GenEvent event, IHM.InfosTournoi info) {
-        this(event, info.nom, info.lieu, 0, info.dateDebut);
+        this(event, info.nom, info.lieu, event.getCounterIdTournoi(), info.dateDebut);
 
         for (Joueur joueur : info.joueurs.values()) {
             this.joueurs.put(joueur.getIdJoueur(), joueur);
@@ -65,6 +65,7 @@ public class Tournoi implements Serializable {
         for (Terrain terrain : info.terrains.values()) {
             this.terrains.put(terrain.getIdTerrain(), terrain);
         }
+
     }
 
     //region Getters
