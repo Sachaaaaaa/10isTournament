@@ -149,6 +149,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
                     throw new RuntimeException(e);
                 }
                 stage.setScene(scene);
+                stage.setResizable(false);
                 stage.show();
                 stage.setOnHidden(e -> {
                     afficherJoueurs();

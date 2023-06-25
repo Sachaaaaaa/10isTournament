@@ -113,6 +113,7 @@ public class ControleurListeArbitres extends AbstractControleur {
                 }
                 stage.setScene(scene);
                 stage.show();
+                stage.setResizable(false);
                 stage.setOnHiding(e -> {
                     afficherArbitres();
                 });
