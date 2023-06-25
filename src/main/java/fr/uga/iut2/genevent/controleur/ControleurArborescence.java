@@ -62,7 +62,6 @@ public class ControleurArborescence extends AbstractControleur {
 
     @FXML
     public void generateMatchs(ActionEvent event) throws IOException {
-
         try {
             tournoi.generateMatchs();
             actualise();
@@ -75,7 +74,7 @@ public class ControleurArborescence extends AbstractControleur {
     public void generateRound(TreeSet<Match> matchs, boolean fill,  int k) {
         VBox mainVBox = new VBox(); // VBox principale
 
-            mainVBox.setSpacing(10);
+        mainVBox.setSpacing(10);
         for (Match m : matchs) {
             Rectangle rA = new Rectangle(100, 40);
             rA.setFill(Color.web("#cdd3d8"));

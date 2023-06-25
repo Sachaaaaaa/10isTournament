@@ -1,6 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Match;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -24,9 +25,7 @@ public class ControleurPopupSetMatchScore extends AbstractControleur {
      */
     @FXML
     private void initialize(){
-        //tfPrenom.setText(getGenEvent().getArbitre(idArbitre).getPrenom());
-        //tfNom.setText(getGenEvent().getArbitre(idArbitre).getNom());
-        //tfMail.setText(getGenEvent().getArbitre(idArbitre).getMail());
+
     }
 
     /**
@@ -53,9 +52,12 @@ public class ControleurPopupSetMatchScore extends AbstractControleur {
      */
     @FXML
     private void btnValider(ActionEvent event) {
-        match.setScore(Integer.parseInt(tfJoueurA.getText()), Integer.parseInt(tfJoueurB.getText()));
-        Stage stage = (Stage) btnAnnuler.getScene().getWindow();
-        stage.close();
+        if (Utils.correctTextFieldInt(tfJoueurA, tfJoueurB)) {
+            match.setScore(Integer.parseInt(tfJoueurA.getText()), Integer.parseInt(tfJoueurB.getText()));
+            Stage stage = (Stage) btnAnnuler.getScene().getWindow();
+            stage.close();
+        }
+
     }
 
 
