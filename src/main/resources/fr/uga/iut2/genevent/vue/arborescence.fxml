@@ -24,10 +24,14 @@
             </HBox>
             <ScrollPane prefHeight="495.0" prefWidth="776.0">
                <content>
-                  <HBox fx:id="conteneur" prefHeight="407.0" prefWidth="794.0" />
+                  <HBox fx:id="conteneur" prefHeight="407.0" prefWidth="794.0" spacing="10.0" />
                </content>
             </ScrollPane>
-            <HBox maxWidth="1.7976931348623157E308" prefHeight="100.0" />
+            <HBox maxWidth="1.7976931348623157E308" prefHeight="100.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#generateMatchs" text="GénererMatchs" />
+                  <Button mnemonicParsing="false" onAction="#removeMatchs" text="EffacerArborescence" />
+               </children></HBox>
          </children>
       </VBox>
    </children>

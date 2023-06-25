@@ -134,6 +134,15 @@ public class Tournoi implements Serializable {
     }
 
     /**
+     * Permet d'enlever tous les matchs du tournois
+     */
+    public void removeAllMatchs() {
+        System.out.println("removematchs");
+        matchs.clear();
+        System.out.println(matchs);
+    }
+
+    /**
      * Permet de savoir si un terrain est disponible à une date donnée
      * @param date date
      * @param terrains terrains
