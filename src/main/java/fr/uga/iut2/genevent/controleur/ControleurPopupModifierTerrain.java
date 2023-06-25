@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 
 import java.util.Optional;
 
-public class PopUpModifierTerrainControlleur extends AbstractControleur {
+public class ControleurPopupModifierTerrain extends AbstractControleur {
 
     //region Composant modification terrain
     @FXML private TextField tfNom;

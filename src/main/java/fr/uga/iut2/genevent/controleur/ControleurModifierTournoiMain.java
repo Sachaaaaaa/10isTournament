@@ -1,16 +1,11 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Tournoi;
-import fr.uga.iut2.genevent.util.PropsUtils;
 import fr.uga.iut2.genevent.util.Utils;
-import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -89,7 +84,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
     @FXML
     private void onbtnRetour() throws IOException {
         onFieldChange();
-        getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
+        getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ControleurListeTournois());
     }
 
     /**

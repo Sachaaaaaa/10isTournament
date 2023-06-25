@@ -112,7 +112,7 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
      */
     @FXML
     private void onClickAnnuler(ActionEvent event) throws IOException{
-        getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
+        getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ControleurListeTournois());
     }
 
     /**

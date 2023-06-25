@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
 
-public class ListeArbitresControleur extends AbstractControleur {
+public class ControleurListeArbitres extends AbstractControleur {
 
     //region Ajout Arbitres Composants
     @FXML Button btnAddArbitre;
@@ -101,7 +101,7 @@ public class ListeArbitresControleur extends AbstractControleur {
             Button edit = PropsUtils.createEditBoutton();
             edit.setOnAction(event -> {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_ARBITRE));
-                PopUpModifierArbitreControlleur ctrl = new PopUpModifierArbitreControlleur();
+                ControleurPopupModifierArbitre ctrl = new ControleurPopupModifierArbitre();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), a.getIdArbitre());
                 Stage stage = new Stage();

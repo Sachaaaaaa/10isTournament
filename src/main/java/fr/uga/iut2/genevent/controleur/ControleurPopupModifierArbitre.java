@@ -11,7 +11,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Optional;
 
-public class PopUpModifierArbitreControlleur extends AbstractControleur {
+public class ControleurPopupModifierArbitre extends AbstractControleur {
     //region Composant modification arbitre
     @FXML private TextField tfPrenom;
     @FXML private TextField tfNom;

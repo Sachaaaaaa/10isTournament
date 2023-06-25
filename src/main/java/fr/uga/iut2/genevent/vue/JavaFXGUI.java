@@ -1,31 +1,22 @@
 package fr.uga.iut2.genevent.vue;
 
-import fr.uga.iut2.genevent.Main;
-import fr.uga.iut2.genevent.controleur.AbstractControleur;
 import fr.uga.iut2.genevent.controleur.Controleur;
 import java.io.IOException;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 
 import fr.uga.iut2.genevent.controleur.ControleurMenuBar;
-import fr.uga.iut2.genevent.controleur.HomeFinalControleur;
+import fr.uga.iut2.genevent.controleur.ControleurAccueil;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.MenuBar;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.ComboBoxTreeCell;
-import javafx.scene.image.Image;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
@@ -88,7 +79,7 @@ public class JavaFXGUI extends IHM {
 
         // Charger le fichier FXML inclus avec son contrôleur
         FXMLLoader homeFinalLoader = new FXMLLoader(getClass().getResource(CHEMIN_HOME_FINAL));
-        HomeFinalControleur ctrlHomeFinal = new HomeFinalControleur();
+        ControleurAccueil ctrlHomeFinal = new ControleurAccueil();
         homeFinalLoader.setController(ctrlHomeFinal);
         ctrlHomeFinal.init(ctrl);
         Pane contenuPane = homeFinalLoader.load();

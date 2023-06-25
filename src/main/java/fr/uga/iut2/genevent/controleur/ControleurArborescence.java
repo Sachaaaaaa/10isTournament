@@ -1,22 +1,13 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
-import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
-import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
-import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Match;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.Utils;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -25,8 +16,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.security.Key;
-import java.time.LocalDate;
 import java.util.*;
 
 /**
@@ -47,15 +36,6 @@ public class ControleurArborescence extends AbstractControleur {
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
         this.tournoi=tournoi;
-    }
-
-    /**
-     * Génère un score aléatoire pour chaque match
-     */
-    public void setscore(){
-        for (Match m:tournoi.getMatchs()) {
-            m.setScore(1 + (int)(Math.random() * ((20 - 1) + 1)), 1 + (int)(Math.random() * ((20 - 1) + 1)));
-        }
     }
 
     public void generateRound(TreeSet<Match> matchs, boolean fill,  int k) {
@@ -99,8 +79,8 @@ public class ControleurArborescence extends AbstractControleur {
 
 
             stackA.setOnMouseClicked(event -> {
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/Pop-up_score_match.fxml"));
-                PopUpScoreMatchControlleur ctrl = new PopUpScoreMatchControlleur();
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/fr/uga/iut2/genevent/vue/pop-up_score_match.fxml"));
+                ControleurPopupSetMatchScore ctrl = new ControleurPopupSetMatchScore();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), m);
 

@@ -137,7 +137,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             //Ajoute un listener sur le bouton edit
             edit.setOnAction(event -> {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_JOUEUR));
-                PopUpModifierJoueurControlleur ctrl = new PopUpModifierJoueurControlleur();
+                ControleurPopupModifierJoueur ctrl = new ControleurPopupModifierJoueur();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), j.getIdJoueur());
 

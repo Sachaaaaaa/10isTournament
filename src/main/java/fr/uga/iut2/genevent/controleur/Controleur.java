@@ -17,10 +17,6 @@ public class Controleur {
     private final IHM ihm;
 
     public Controleur(GenEvent genevent) {
-
-
-
-
         this.genevent = genevent;
 
         // choisir la classe CLI ou JavaFXGUI
@@ -34,9 +30,5 @@ public class Controleur {
 
     public GenEvent getGenevent(){
         return this.genevent;
-    }
-
-    public void creerTournoi(IHM.InfosNouveauTournoi infos) {
-        throw new UnsupportedOperationException("Pas encore implementé!");
     }
 }

@@ -2,10 +2,8 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
-import fr.uga.iut2.genevent.util.Log;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -19,12 +17,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
-import java.util.function.UnaryOperator;
-import java.util.logging.Level;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-public class ListeTerrainsControleur extends AbstractControleur {
+public class ControleurListeTerrains extends AbstractControleur {
 
     @FXML
     TextField tfNom;
@@ -83,7 +77,7 @@ public class ListeTerrainsControleur extends AbstractControleur {
             Button edit = PropsUtils.createEditBoutton();
             edit.setOnAction(event -> {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(CHEMIN_POPUP_TERRAIN));
-                PopUpModifierTerrainControlleur ctrl = new PopUpModifierTerrainControlleur();
+                ControleurPopupModifierTerrain ctrl = new ControleurPopupModifierTerrain();
                 fxmlLoader.setController(ctrl);
                 ctrl.init(getControleurMenuBar(), t.getIdTerrain());
 

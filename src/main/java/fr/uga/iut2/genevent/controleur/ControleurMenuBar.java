@@ -5,20 +5,11 @@ import fr.uga.iut2.genevent.util.StopWatch;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Stop;
-import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.HashMap;
 
 import static fr.uga.iut2.genevent.controleur.AbstractControleur.*;
 
@@ -138,7 +129,7 @@ public class ControleurMenuBar {
      */
     @FXML
     private void onTournoiButtonClicked(ActionEvent event) throws IOException {
-        loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
+        loadContent(CHEMIN_LISTE_TOURNOI, new ControleurListeTournois());
         setStyleButton();
         tournois.getStyleClass().add("btn_menu_active");
     }
@@ -174,7 +165,7 @@ public class ControleurMenuBar {
      */
     @FXML
     private void onTerrainsButtonClicked(ActionEvent event) throws IOException {
-        loadContent(CHEMIN_LISTE_TERRAINS, new ListeTerrainsControleur());
+        loadContent(CHEMIN_LISTE_TERRAINS, new ControleurListeTerrains());
         setStyleButton();
         terrains.getStyleClass().add("btn_menu_active");
     }
@@ -186,7 +177,7 @@ public class ControleurMenuBar {
      */
     @FXML
     private void onArbitresButtonClicked(ActionEvent event) throws IOException {
-        loadContent(CHEMIN_LISTE_ARBITRES, new ListeArbitresControleur());
+        loadContent(CHEMIN_LISTE_ARBITRES, new ControleurListeArbitres());
         setStyleButton();
         arbitres.getStyleClass().add("btn_menu_active");
     }
@@ -198,7 +189,7 @@ public class ControleurMenuBar {
      */
     @FXML
     private void onAccueilButtonClicked(ActionEvent event) throws IOException {
-        loadContent(CHEMIN_HOME_FINAL, new HomeFinalControleur());
+        loadContent(CHEMIN_HOME_FINAL, new ControleurAccueil());
         setStyleButton();
         accueil.getStyleClass().add("btn_menu_active");
     }

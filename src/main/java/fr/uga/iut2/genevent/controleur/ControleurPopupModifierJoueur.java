@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
-public class PopUpModifierJoueurControlleur extends AbstractControleur {
+public class ControleurPopupModifierJoueur extends AbstractControleur {
     //region Composant modification joueur
     @FXML private TextField tfPrenom;
     @FXML private TextField tfNom;

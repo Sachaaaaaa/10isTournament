@@ -17,7 +17,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 
-public class ListeTournoiControleur extends AbstractControleur {
+public class ControleurListeTournois extends AbstractControleur {
 
     @FXML
     private VBox listeTournoi;
@@ -92,7 +92,7 @@ public class ListeTournoiControleur extends AbstractControleur {
 
 
                 try {
-                    getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ListeTournoiControleur());
+                    getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI, new ControleurListeTournois());
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -132,12 +132,12 @@ public class ListeTournoiControleur extends AbstractControleur {
             OnButtonVoir(CHEMIN_LISTE_JOUEURS, controleur);
         });
         btnVoirArbitres.setOnAction(event -> {
-            ListeArbitresControleur controleur = new ListeArbitresControleur();
+            ControleurListeArbitres controleur = new ControleurListeArbitres();
             controleur.init(getControleurMenuBar(), tournoi);
             OnButtonVoir(CHEMIN_LISTE_ARBITRES, controleur);
         });
         btnVoirTerrains.setOnAction(event -> {
-            ListeTerrainsControleur controleur = new ListeTerrainsControleur();
+            ControleurListeTerrains controleur = new ControleurListeTerrains();
             controleur.init(getControleurMenuBar(), tournoi);
             OnButtonVoir(CHEMIN_LISTE_TERRAINS, controleur);
         });
