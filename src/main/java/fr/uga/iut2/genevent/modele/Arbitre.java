@@ -121,6 +121,10 @@ public class Arbitre implements Serializable {
     public void addMatch(Match match) {
         matches.put(match.getIdMatch(), match);
     }
+
+    public void removeMatch(Match match) {
+        matches.remove(match.getIdMatch());
+    }
     //endregion
 
     //region Remove

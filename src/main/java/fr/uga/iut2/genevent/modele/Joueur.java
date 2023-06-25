@@ -174,6 +174,9 @@ public class Joueur implements Serializable {
     }
     //endregion
 
+    public void removeMatch(Match match) {
+        matches.remove(match.getIdMatch());
+    }
 
     /**
      * Permet de savoir si le joueur est disponible à la date donnée

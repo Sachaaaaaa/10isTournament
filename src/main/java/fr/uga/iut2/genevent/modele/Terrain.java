@@ -132,6 +132,10 @@ public class Terrain implements Serializable {
     public void addMatch(Match match) {
         matchs.put(match.getIdMatch(), match);
     }
+
+    public void removeMatch(Match match) {
+        matchs.remove(match.getIdMatch());
+    }
     //endregion
 
     //region Utils

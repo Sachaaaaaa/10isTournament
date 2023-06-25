@@ -218,6 +218,10 @@ public class GenEvent implements Serializable {
         return match;
     }
 
+    public void removeAllMatchs(){
+
+    }
+
     /**
      * Crée un joueur et l'ajoute à la liste de joueurs
      * @param nom nom du joueur

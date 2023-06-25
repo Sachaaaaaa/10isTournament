@@ -170,7 +170,7 @@ public class ControleurArborescence extends AbstractControleur {
     }
 
     @FXML
-    public void initialize() {/*
+    public void initialize() {
         for (int i=0; i<11; i++) {
             Utils.generateRandomJoueur(getGenEvent());
         }
