@@ -4,7 +4,7 @@ import fr.uga.iut2.genevent.modele.GenEvent;
 
 /**
  * Classe abstraite pour les contrôleurs.
- * Permet d'avoir une réference à GenEvent et au contrôleur principal.
+ * Permet d'avoir une référence à GenEvent et au contrôleur principal.
  */
 public abstract class AbstractControleur {
     // region chemins vers les fichiers FXML
@@ -29,10 +29,11 @@ public abstract class AbstractControleur {
     public static final String CHEMIN_MODIFIER_TOURNOI_JOUEURS = "/fr/uga/iut2/genevent/vue/modifier-tournoi-joueurs.fxml";
     public static final String CHEMIN_MODIFIER_TOURNOI_ARBITRES = "/fr/uga/iut2/genevent/vue/modifier-tournoi-arbitres.fxml";
     public static final String CHEMIN_MODIFIER_TOURNOI_TERRAINS = "/fr/uga/iut2/genevent/vue/modifier-tournoi-terrains.fxml";
-
+//endregion
 
     private ControleurMenuBar controleurMenuBar;
 
+    //region Getters
     /**
      * Retourne le contrôleur principal.
      * @return le contrôleur principal
@@ -48,7 +49,7 @@ public abstract class AbstractControleur {
     public GenEvent getGenEvent() {
         return controleurMenuBar.getGenEvent();
     }
-
+    //endregion
 
     /**
      * Initialise le contrôleur.

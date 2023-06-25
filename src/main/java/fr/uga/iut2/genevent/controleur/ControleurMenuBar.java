@@ -16,13 +16,15 @@ import static fr.uga.iut2.genevent.controleur.AbstractControleur.*;
 public class ControleurMenuBar {
     private FXMLLoader loader;
 
+    //region Boutons de navigation
+
     @FXML private Button accueil;
     @FXML private Button tournois;
     @FXML private Button joueurs;
     @FXML private Button terrains;
     @FXML private Button arbitres;
     @FXML private Button planning;
-
+    //endregion
 
     private GenEvent genEvent;
     private Pane contenuPane;
@@ -40,6 +42,8 @@ public class ControleurMenuBar {
         loader = new FXMLLoader();
     }
 
+    //region Getters
+
     /**
      * Permet de récupérer le genEvent
      * @return
@@ -48,6 +52,9 @@ public class ControleurMenuBar {
         return genEvent;
     }
 
+    //endregion
+
+    //region Setters
     /**
      * Permet de mettre une confirmation lors du changement de scène
      * @param confirmation
@@ -63,7 +70,17 @@ public class ControleurMenuBar {
      * @param bypass permet de bypass la confirmation
      * @throws IOException
      */
+    //endregion
+
     //region Changement de scène
+
+    /**
+     * Charge une vue avec un contrôleur <b>non initialisé</b>
+     * @param chemin chemin vers la vue
+     * @param controleur contrôleur
+     * @param bypass permet d'éviter la confirmation si true
+     * @throws IOException exception
+     */
     public void loadContent(String chemin, AbstractControleur controleur, boolean bypass) throws IOException {
         if (confirmation && !bypass) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -76,21 +93,25 @@ public class ControleurMenuBar {
             }
         }
 
-        StopWatch stopWatch = new StopWatch();
-        stopWatch.start();
+        // Juste pour calculer le temps de chargement
+         /*StopWatch stopWatch = new StopWatch();
+        stopWatch.start(); */
+
         loader = new FXMLLoader(getClass().getResource(chemin));
         loader.setController(controleur);
         controleur.init(this);
         setContent(loader.load());
-        stopWatch.stop();
-        System.out.println("Temps de chargement de la page " + chemin + " : " + stopWatch.getTime() + "ms");
+
+        // Fin du calcul du temps de chargement
+        /*stopWatch.stop();
+        System.out.println("Temps de chargement de la page " + chemin + " : " + stopWatch.getTime() + "ms"); */
     }
 
     /**
      * Permet de charger une scène avec son controleur
      * @param chemin chemin de la scène
      * @param controleur controleur de la scène
-     * @throws IOException
+     * @throws IOException exception
      */
     public void loadContent(String chemin, AbstractControleur controleur) throws IOException {
         loadContent(chemin, controleur, false);
@@ -106,9 +127,9 @@ public class ControleurMenuBar {
     }
 
     /**
-     * Permet de charger une scène sans confirmation avec un controleur préchargé
-     * @param scene
-     * @param controleur
+     * Permet de charger une scène sans confirmation avec un contrôleur préchargé (déjà initialisé)
+     * @param scene scene
+     * @param controleur contrôleur
      */
     public void loadContentAvecControleurPrecharge(String scene, AbstractControleur controleur) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(scene));
@@ -130,7 +151,7 @@ public class ControleurMenuBar {
     @FXML
     private void onTournoiButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_TOURNOI, new ControleurListeTournois());
-        setStyleButton();
+        resetStyleBoutonNavigation();
         tournois.getStyleClass().add("btn_menu_active");
     }
 
@@ -142,7 +163,7 @@ public class ControleurMenuBar {
     @FXML
     private void onJoueurButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_JOUEURS, new ControleurListeJoueurs());
-        setStyleButton();
+        resetStyleBoutonNavigation();
         joueurs.getStyleClass().add("btn_menu_active");
     }
 
@@ -154,7 +175,7 @@ public class ControleurMenuBar {
     @FXML
     private void onPlanningButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_PLANNING, new ControleurPlanning());
-        setStyleButton();
+        resetStyleBoutonNavigation();
         planning.getStyleClass().add("btn_menu_active");
     }
 
@@ -166,7 +187,7 @@ public class ControleurMenuBar {
     @FXML
     private void onTerrainsButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_TERRAINS, new ControleurListeTerrains());
-        setStyleButton();
+        resetStyleBoutonNavigation();
         terrains.getStyleClass().add("btn_menu_active");
     }
 
@@ -178,7 +199,7 @@ public class ControleurMenuBar {
     @FXML
     private void onArbitresButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_LISTE_ARBITRES, new ControleurListeArbitres());
-        setStyleButton();
+        resetStyleBoutonNavigation();
         arbitres.getStyleClass().add("btn_menu_active");
     }
 
@@ -190,14 +211,14 @@ public class ControleurMenuBar {
     @FXML
     private void onAccueilButtonClicked(ActionEvent event) throws IOException {
         loadContent(CHEMIN_HOME_FINAL, new ControleurAccueil());
-        setStyleButton();
+        resetStyleBoutonNavigation();
         accueil.getStyleClass().add("btn_menu_active");
     }
 
     /**
      * Permet de mettre à jour le style des boutons du menu en fonction de la page affichée
      */
-    private void setStyleButton(){
+    private void resetStyleBoutonNavigation(){
         tournois.getStyleClass().remove("btn_menu_active");
         tournois.getStyleClass().add("btn-menu");
         accueil.getStyleClass().remove("btn_menu_active");
