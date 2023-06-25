@@ -120,12 +120,12 @@
     -fx-text-fill: white;
     -fx-border-radius: 3px;
 }
-
+/*à remplacer pour améliorer l'ergonomie*/
 .btn_fonctionnel_valide {
     -fx-background-color: #40cb29;
     -fx-border-color:#40cb29;
     -fx-text-fill: white;
-    -fx-border-radius: 3px;
+    -fx-border-radius: 2px;
 }
 
 
@@ -211,9 +211,35 @@
 /*Titre*/
 
 .title {
-
     -fx-font-size: 4em;
     -fx-text-fill: #e28743;
     -fx-font-weight: bold;
+}
+/*barre de navigation des étapes*/
+
+.navigation_bar_etape {
+    -fx-border-color: grey;
+    -fx-border-width: 1px;
+    -fx-padding: 5px;
+    -fx-border-radius: 5px;
+    -fx-background-color: #EEE;
+}
+
+/*boutons de la barre de navigations des étapes*/
+.btn_navigation_etape{
+    -fx-border-color:#EEE;
+    -fx-border-radius: 2px;
+    -fx-background-color: #EEE;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+.btn_navigation_etape:hover{
+    -fx-background-color: #DDD;
+    -fx-border-radius: 2px;
+}
+.btn_navigation_etape_valide {
+    -fx-border-color:#40cb29;
+    -fx-border-radius: 2px;
 }
 

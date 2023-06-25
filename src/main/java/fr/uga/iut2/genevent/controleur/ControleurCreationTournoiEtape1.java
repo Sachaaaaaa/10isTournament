@@ -210,13 +210,13 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
         ControleurCreationTournoiEtape4 ajouterArbitres = getControleur(ControleurCreationTournoiEtape4.class);
 
         if (ajouterJoueur != null && ajouterJoueur.validerEtape) {
-            btnAjouterJoueurs.getStyleClass().add("btn_fonctionnel_valide");
+            btnAjouterJoueurs.getStyleClass().add("btn_navigation_etape_valide");
         }
         if (ajouterTerrains != null && ajouterTerrains.validerEtape) {
-            btnAjouterTerrain.getStyleClass().add("btn_fonctionnel_valide");
+            btnAjouterTerrain.getStyleClass().add("btn_navigation_etape_valide");
         }
         if (ajouterArbitres != null && ajouterArbitres.validerEtape) {
-            btnAjouterArbitre.getStyleClass().add("btn_fonctionnel_valide");
+            btnAjouterArbitre.getStyleClass().add("btn_navigation_etape_valide");
         }
     }
 }

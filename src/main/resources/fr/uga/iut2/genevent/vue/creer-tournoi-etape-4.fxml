@@ -28,15 +28,15 @@
             </HBox>
             <VBox maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="330.0" spacing="5.0" style="-fx-border-color: black;" stylesheets="@../css/style.css">
                <children>
-                  <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="20.0" spacing="10.0" stylesheets="@../css/style.css">
+                  <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="20.0" spacing="10.0" styleClass="navigation_bar_etape" stylesheets="@../css/style.css">
                      <children>
                         <Label stylesheets="@../css/style.css" text="Etape 4/4" textFill="#000000c7" />
-                        <Button fx:id="btnAjouterJoueurs" mnemonicParsing="false" onAction="#onButtonVoirAddJoueurs" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des joueurs" />
-                        <Button fx:id="btnAjouterTerrains" mnemonicParsing="false" onAction="#onButtonVoirAddTerrains" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des terrains" />
-                        <Button fx:id="btnAjouterArbitres" mnemonicParsing="false" onAction="#onButtonVoirAddArbitres" styleClass="btn_fonctionnel" stylesheets="@../css/style.css" text="Ajouter des arbitres" />
+                        <Button fx:id="btnAjouterJoueurs" mnemonicParsing="false" onAction="#onButtonVoirAddJoueurs" styleClass="btn_navigation_etape" stylesheets="@../css/style.css" text="Ajouter des joueurs" />
+                        <Button fx:id="btnAjouterTerrains" mnemonicParsing="false" onAction="#onButtonVoirAddTerrains" styleClass="btn_navigation_etape" stylesheets="@../css/style.css" text="Ajouter des terrains" />
+                        <Button fx:id="btnAjouterArbitres" mnemonicParsing="false" onAction="#onButtonVoirAddArbitres" styleClass="btn_navigation_etape" stylesheets="@../css/style.css" text="Ajouter des arbitres" />
                      </children>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        <Insets left="10.0" right="10.0" top="10.0" />
                      </VBox.margin>
                   </HBox>
                   <HBox prefHeight="22.0" prefWidth="200.0">
