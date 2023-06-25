@@ -26,9 +26,9 @@ public class GenEvent implements Serializable {
     private final Map<Integer, Joueur> joueurs;
     private final Map<Integer, Arbitre> arbitres;
 
-    private int counterIdJoueur = 0;
-    private int counterIdArbitre = 0;
-    private int counterIdTerrain = 0;
+    private int idJoueur = 0;
+    private int idArbitre = 0;
+    private int idTerrain = 0;
     private int counterIdTournoi = 0;
 
 
@@ -242,7 +242,7 @@ public class GenEvent implements Serializable {
      * @return terrain créé
      */
     public Terrain creerTerrain(String nom, String adresse, int nbSpectateurs) {
-        Terrain terrain = new Terrain(counterIdTerrain, nom, adresse ,nbSpectateurs);
+        Terrain terrain = new Terrain(idTerrain, nom, adresse ,nbSpectateurs);
         terrains.put(terrain.getIdTerrain(), terrain);
         idTerrain++;
         Log.log(Level.INFO, "Terrain créé : " + nom + " " + adresse + " " + nbSpectateurs);
