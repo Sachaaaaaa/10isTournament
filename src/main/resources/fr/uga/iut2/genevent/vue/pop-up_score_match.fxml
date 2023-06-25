@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="163.0" prefWidth="580.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="163.0" prefWidth="580.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <VBox layoutX="16.0" prefHeight="200.0" prefWidth="550.0">
         <Label prefHeight="40.0" prefWidth="127.0" text="Score match :" />
         <GridPane hgap="10.0" prefHeight="52.0" prefWidth="357.0" styleClass="gridPn_popup" vgap="10.0">
@@ -16,8 +22,8 @@
                 <RowConstraints />
             <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="62.0" vgrow="SOMETIMES" />
             </rowConstraints>
-            <TextField id="nomTerrain" fx:id="tfJoueurA" prefHeight="36.0" prefWidth="185.0" promptText="Nom du Terrain" styleClass="tf_popup" text="Joueur A" GridPane.rowIndex="1" />
-            <TextField id="lieu" fx:id="tfJoueurB" prefHeight="36.0" prefWidth="177.0" promptText="Lieu" styleClass="tf_popup" text="Joueur B" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField id="nomTerrain" fx:id="tfJoueurA" prefHeight="36.0" prefWidth="185.0" promptText="Score Joueur A" styleClass="tf_popup" GridPane.rowIndex="1" />
+            <TextField id="lieu" fx:id="tfJoueurB" prefHeight="36.0" prefWidth="177.0" promptText="Score Joueur B" styleClass="tf_popup" GridPane.columnIndex="2" GridPane.rowIndex="1" />
         </GridPane>
         <GridPane prefHeight="122.0" prefWidth="550.0">
             <columnConstraints>

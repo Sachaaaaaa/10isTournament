@@ -168,20 +168,7 @@ public class ControleurArborescence extends AbstractControleur {
     }
 
     @FXML
-    public void initialize() {/*
-        for (int i=0; i<11; i++) {
-            Utils.generateRandomJoueur(getGenEvent());
-        }
-        /*
-        try {
-            while(true) {
-                Utils.fillEmptyMatchs(tournoi);
-                tournoi.generateMatchs();
-            }
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }*/
-
+    public void initialize() {
         afficheMatch();
     }
 
