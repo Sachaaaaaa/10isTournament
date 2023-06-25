@@ -40,7 +40,6 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
     }
 
     @FXML public void initialize() {
-
         dateTournoi.setValue(LocalDate.now());
         dateTournoi.setDayCellFactory(picker -> new DateCell() {
             public void updateItem(LocalDate date, boolean empty) {

@@ -21,7 +21,6 @@ public class Joueur implements Serializable {
     private String mail;
     private LocalDate dateInscription;
     private final Map<Integer, Match> matches;
-    private final Map<Integer, Tournoi> tournois;
 
     /**
      * Créer un Joueur avec les valeurs données
@@ -40,7 +39,6 @@ public class Joueur implements Serializable {
         setDateInscription();
 
         matches = new HashMap<>();
-        tournois = new HashMap<>();
     }
 
     //region Getters
