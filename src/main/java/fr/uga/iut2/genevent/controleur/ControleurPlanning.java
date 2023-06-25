@@ -40,6 +40,7 @@ public class ControleurPlanning extends AbstractControleur {
      */
     @FXML
     public void initialize(){
+
         Border border = new Border(new BorderStroke(Color.web("#e3e8ed"), BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT));
         int i=0;
 
