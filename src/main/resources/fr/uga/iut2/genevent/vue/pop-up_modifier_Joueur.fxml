@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="221.0" prefWidth="827.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="221.0" prefWidth="827.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <VBox layoutX="13.0" layoutY="6.0" prefHeight="230.0" prefWidth="797.0">
         <Label prefHeight="40.0" prefWidth="127.0" text="Modifier Joueur :" />
         <GridPane hgap="10.0" prefHeight="111.0" prefWidth="804.0" styleClass="gridPn_popup" vgap="10.0">
@@ -18,8 +27,8 @@
                 <RowConstraints />
             <RowConstraints maxHeight="100.0" minHeight="10.0" prefHeight="62.0" vgrow="SOMETIMES" />
             </rowConstraints>
-         <TextField id="nomTerrain" fx:id="tfPrenom" layoutX="31.0" layoutY="22.0" prefHeight="36.0" prefWidth="185.0" styleClass="tf_popup" text="Prénom " GridPane.rowIndex="1" />
-            <TextField id="lieu" fx:id="tfNom" prefHeight="36.0" prefWidth="177.0" styleClass="tf_popup" text="Nom" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         <TextField id="nomTerrain" fx:id="tfPrenom" layoutX="31.0" layoutY="22.0" prefHeight="36.0" prefWidth="185.0" promptText="Prénom " styleClass="tf_popup" GridPane.rowIndex="1" />
+            <TextField id="lieu" fx:id="tfNom" prefHeight="36.0" prefWidth="177.0" promptText="Nom" styleClass="tf_popup" GridPane.columnIndex="1" GridPane.rowIndex="1" />
          <VBox prefHeight="54.0" prefWidth="111.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
             <children>
                <RadioButton fx:id="rbHomme" mnemonicParsing="false" text="Homme">
@@ -30,7 +39,7 @@
                <RadioButton fx:id="rbAutre" mnemonicParsing="false" text="Autre" toggleGroup="$toggleGroup" />
             </children>
          </VBox>
-         <TextField id="nbPlaces" fx:id="tfMail" layoutX="465.0" layoutY="42.0" prefHeight="36.0" prefWidth="134.0" styleClass="tf_popup" text="mail" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+         <TextField id="nbPlaces" fx:id="tfMail" layoutX="465.0" layoutY="42.0" prefHeight="36.0" prefWidth="134.0" promptText="Mail" styleClass="tf_popup" GridPane.columnIndex="4" GridPane.rowIndex="1" />
          <DatePicker fx:id="dpDateInscription" GridPane.columnIndex="2" GridPane.rowIndex="1" />
         </GridPane>
         <GridPane prefHeight="96.0" prefWidth="651.0">
