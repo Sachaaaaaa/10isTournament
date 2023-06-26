@@ -38,7 +38,7 @@ public class ControleurPopupSetMatchScore extends AbstractControleur {
         this.match=match;
     }
     /**
-     * Gère le clique sur le bouton annuler
+     * Gère le clic sur le bouton annuler
      */
     @FXML
     private void btnAnnuler() throws IOException {
