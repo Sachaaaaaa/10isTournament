@@ -75,19 +75,7 @@ public class ControleurListeTournois extends AbstractControleur {
             Alert alert = PropsUtils.createAlertSupression();
             Optional<ButtonType> result = alert.showAndWait();
             if (result.get() == ButtonType.OK) {
-                for (Tournoi t : getGenEvent().getTournois()) {
-                    System.out.println(t +" "+ t.getIdTournoi());
-                }
-                //afficher le tournoi et son id dans le HashMap<Integer, Tournoi> tournois
-                System.out.println("tournoi: "+ tournoi +" id: "+tournoi.getIdTournoi());
-                System.out.println("tournoi "+getGenEvent().getTournois().contains(tournoi));
-                //récupérer l'index du tournoi dans la liste des tournois ArrayList<Tournoi>
-
-
-                //supprimer le tournoi de la liste des tournois
-
                 int i = getGenEvent().getTournois().indexOf(tournoi);
-                System.out.println("i: "+i);
                 getGenEvent().removeTounoi(i);
 
 

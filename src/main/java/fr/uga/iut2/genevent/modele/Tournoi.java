@@ -137,7 +137,6 @@ public class Tournoi implements Serializable {
      * Permet d'enlever tous les matchs du tournois
      */
     public void removeAllMatchs() {
-        System.out.println("removematchs");
         for (Match m:matchs) {
             m.getTerrain().removeMatch(m);
             m.getArbitre().removeMatch(m);
@@ -145,7 +144,6 @@ public class Tournoi implements Serializable {
             m.getJoueurB().removeMatch(m);
         }
         matchs.clear();
-        System.out.println(matchs);
     }
 
     /**

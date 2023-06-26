@@ -1,6 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.*;
+import fr.uga.iut2.genevent.util.PropsUtils;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -28,11 +30,7 @@ public class ControleurCreationTournoiEtape5 extends AbstractControleur {
             getGenEvent().creerTournoi(etape1.getInfoTournoi());
             getControleurMenuBar().loadContent(CHEMIN_LISTE_TOURNOI,new ControleurListeTournois());
         } else {
-            System.out.println("pas validay");
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("étapes non validées");
-            alert.setHeaderText("Vous devez valider chacune des \nétapes pour valider la création du tournoi");
-            alert.showAndWait();
+            PropsUtils.createAlert(Alert.AlertType.WARNING, "Attention","Étapes non validées",  "Vous devez valider chacune des étapes pour valider la création du tournoi").showAndWait();
         }
 
     }

@@ -67,10 +67,6 @@ public class JavaFXGUI extends IHM {
      * @see Application#start(Stage)
      */
     private void start(Stage primaryStage) throws IOException {
-        // TODO : Désactiver les warnings de JavaFX
-
-
-        System.out.println("JavaFX version: " + System.getProperties().get("javafx.version"));
 
         FXMLLoader mainViewLoader = new FXMLLoader(getClass().getResource(CHEMIN_MENU_BAR));
         ControleurMenuBar ctrl = new ControleurMenuBar();

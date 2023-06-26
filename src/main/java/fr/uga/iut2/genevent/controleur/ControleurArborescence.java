@@ -32,6 +32,9 @@ public class ControleurArborescence extends AbstractControleur {
 
     @FXML private HBox conteneur;
 
+    /**
+     * Actualise la vue
+     */
     private void actualise() {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(CHEMIN_LISTE_ARBORESCENCE));
         ControleurArborescence ctrl = new ControleurArborescence();
@@ -54,23 +57,34 @@ public class ControleurArborescence extends AbstractControleur {
         this.tournoi=tournoi;
     }
 
+    /**
+     * Supprime tous les matchs du tournoi
+     */
     @FXML
-    public void removeMatchs(ActionEvent event) throws IOException {
+    public void removeMatchs() {
             tournoi.removeAllMatchs();
             actualise();
     }
 
+    /**
+     * Génère les matchs du tournoi
+     */
     @FXML
-    public void generateMatchs(ActionEvent event) throws IOException {
+    public void generateMatchs() {
         try {
             tournoi.generateMatchs();
             actualise();
         } catch (Exception e) {
             PropsUtils.createAlert(Alert.AlertType.WARNING , "Attention", "Impossible",  e.getMessage()).showAndWait();
-            System.out.println(e.getMessage());
         }
     }
 
+    /**
+     * Génère le tour suivant
+     * @param matchs matchs du tour
+     * @param fill
+     * @param k
+     */
     public void generateRound(TreeSet<Match> matchs, boolean fill,  int k) {
         VBox mainVBox = new VBox(); // VBox principale
 
@@ -166,6 +180,9 @@ public class ControleurArborescence extends AbstractControleur {
         }
     }
 
+    /**
+     * Initialise la vue
+     */
     @FXML
     public void initialize() {
         afficheMatch();

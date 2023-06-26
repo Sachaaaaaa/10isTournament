@@ -95,7 +95,6 @@ public class ControleurCreationTournoiEtape1 extends AbstractControleur {
      */
     @FXML
     private void validerCreationTournoi(ActionEvent event) throws IOException {
-        System.out.println(dateTournoi.getValue().getClass());
         if (Utils.correctInputTournoi(nomTournoi, lieuTournoi, dateTournoi)) {
             //Créer une instance d'info tournoi à l'aide des informations données
             infosTournoi = new IHM.InfosTournoi(nomTournoi.getText(), lieuTournoi.getText(), dateTournoi.getValue());
