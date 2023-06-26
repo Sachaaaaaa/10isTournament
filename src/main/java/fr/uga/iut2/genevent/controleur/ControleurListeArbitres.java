@@ -2,8 +2,8 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Arbitre;
 import fr.uga.iut2.genevent.modele.Tournoi;
-import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -18,16 +18,25 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
 
+/**
+ * Contrôleur de la vue ListeArbitres
+ */
+
 public class ControleurListeArbitres extends AbstractControleur {
 
     //region Ajout Arbitres Composants
-    @FXML Button btnAddArbitre;
+    @FXML
+    Button btnAddArbitre;
 
     //region contenu
-    @FXML TextField tfMail;
-    @FXML TextField tfNom;
-    @FXML TextField tfPrenom;
-    @FXML Button btnAdd;
+    @FXML
+    TextField tfMail;
+    @FXML
+    TextField tfNom;
+    @FXML
+    TextField tfPrenom;
+    @FXML
+    Button btnAdd;
     //endregion
 
     @FXML
@@ -45,8 +54,9 @@ public class ControleurListeArbitres extends AbstractControleur {
 
     /**
      * Initialise le controleur
+     *
      * @param controleur le contrôleur principal
-     * @param tournoi le tournoi spécifique
+     * @param tournoi    le tournoi spécifique
      */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
@@ -57,7 +67,7 @@ public class ControleurListeArbitres extends AbstractControleur {
      * Fonction qui permet d'ajouter un arbitre à l'application
      */
     @FXML
-    private void onClickAjouter(){
+    private void onClickAjouter() {
         if (Utils.correctInputArbitre(tfNom, tfPrenom, tfMail)) {
             getGenEvent().creerArbitre(tfNom.getText(), tfPrenom.getText(), tfMail.getText());
             afficherArbitres();
@@ -82,7 +92,7 @@ public class ControleurListeArbitres extends AbstractControleur {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(a.getIdArbitre()));
 
-            VBox.setMargin(ligne, new Insets(10,0,0,10)); // ajout margin a gauche gridpane
+            VBox.setMargin(ligne, new Insets(10, 0, 0, 10)); // ajout margin a gauche gridpane
 
             Label prenom = new Label(a.getPrenom());
             Label nom = new Label(a.getNom());

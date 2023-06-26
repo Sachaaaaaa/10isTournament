@@ -27,13 +27,14 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Constructeur de la classe Match
+     *
      * @param joueurA joueur A du match
      * @param joueurB joueur A du match
-     * @param nom nom du tournoi ex: finale, demie-finale, etc...
-     * @param date date du tournoi ex: 10/11/2018
+     * @param nom     nom du tournoi ex: finale, demie-finale, etc...
+     * @param date    date du tournoi ex: 10/11/2018
      * @param arbitre arbitre du tournoi
      */
-    public Match(Joueur joueurA, Joueur joueurB, EnumEtape nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
+    public Match(Joueur joueurA, Joueur joueurB, EnumEtape nom, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch) {
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setEtape(nom);
@@ -50,16 +51,17 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Constructeur de la classe Match
+     *
      * @param joueurA joueur A du match
      * @param joueurB joueur A du match
-     * @param etape etape du tournoi ex: finale, demie-finale, etc...
-     * @param date date du tournoi ex: 10/11/2018
+     * @param etape   etape du tournoi ex: finale, demie-finale, etc...
+     * @param date    date du tournoi ex: 10/11/2018
      * @param arbitre arbitre du tournoi
      * @param terrain terrain du tournoi
      * @param tournoi tournoi du match
      * @param idMatch id du match
      */
-    public Match(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch){
+    public Match(Joueur joueurA, Joueur joueurB, int etape, LocalDate date, Arbitre arbitre, Terrain terrain, Tournoi tournoi, int idMatch) {
         setJoueurA(joueurA);
         setJoueurB(joueurB);
         setEtape(etape);
@@ -78,6 +80,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir l'id du Match
+     *
      * @return l'id du Match
      */
     public int getIdMatch() {
@@ -86,6 +89,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir le joueurA
+     *
      * @return le joueurA du Match
      */
     public Joueur getJoueurA() {
@@ -94,6 +98,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir le joueurB
+     *
      * @return le joueurB du Match
      */
     public Joueur getJoueurB() {
@@ -102,6 +107,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir l'étape du Match
+     *
      * @return l'étape du Match ex : finale, demie-finale, etc...
      */
     public EnumEtape getEtape() {
@@ -110,6 +116,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir l'entier correspondant à l'étape du Match
+     *
      * @return int correspondant a l'étape du Match ex : finale, demie-finale, etc...
      */
     public int getEtapeInt() {
@@ -118,6 +125,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir la date du Match
+     *
      * @return la date du Match
      */
     public LocalDate getDate() {
@@ -126,6 +134,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir l'arbitre du Match
+     *
      * @return l'arbitre du Match
      */
     public Arbitre getArbitre() {
@@ -134,6 +143,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir le terrain du Match
+     *
      * @return le terrain du Match
      */
     public Terrain getTerrain() {
@@ -142,6 +152,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir le tournoi du Match
+     *
      * @return le tournoi dans lequel a lieu le Match
      */
     public Tournoi getTournoi() {
@@ -149,9 +160,9 @@ public class Match implements Comparable<Match>, Serializable {
     }
 
 
-
     /**
      * Permet de retourner le gagnant du match
+     *
      * @return le gagnant du match, initialisé a null de base
      */
     public Joueur getGagnant() {
@@ -164,6 +175,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de retourner le perdant du match
+     *
      * @return le perdant du match, initialisé a null de base
      */
     public Joueur getPerdant() {
@@ -177,6 +189,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet d'obtenir le score du Match
+     *
      * @return le score du Match
      */
     public int[] getScore() {
@@ -186,8 +199,10 @@ public class Match implements Comparable<Match>, Serializable {
     //endregion
 
     //region Setters
+
     /**
      * Permet de modifier le joueurA
+     *
      * @param joueurA le joueurA du Match
      */
     public void setJoueurA(Joueur joueurA) {
@@ -196,6 +211,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier le joueurB
+     *
      * @param joueurB le joueurB du Match
      */
     public void setJoueurB(Joueur joueurB) {
@@ -204,6 +220,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier l'étape du Match
+     *
      * @param etape étape du Match ex : finale, demie-finale, etc...
      */
     public void setEtape(EnumEtape etape) {
@@ -212,6 +229,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier l'étape du Match
+     *
      * @param etape int correspondant a l'étape du Match ex : finale, demie-finale, etc...
      */
     public void setEtape(int etape) {
@@ -220,6 +238,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier la date du Match
+     *
      * @param date date du Match
      */
     public void setDate(LocalDate date) {
@@ -228,6 +247,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier l'arbitre du Match
+     *
      * @param arbitre arbitre du Match
      */
     public void setArbitre(Arbitre arbitre) {
@@ -236,6 +256,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier le terrain du Match
+     *
      * @param terrain terrain du Match
      */
     public void setTerrain(Terrain terrain) {
@@ -244,6 +265,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier le tournoi du Match
+     *
      * @param tournoi tournoi dans lequel a lieu le tournoi
      */
     public void setTournoi(Tournoi tournoi) {
@@ -252,6 +274,7 @@ public class Match implements Comparable<Match>, Serializable {
 
     /**
      * Permet de modifier le score du Match
+     *
      * @param scoreJoueurA score du joueurA
      * @param scoreJoueurB score du joueurB
      */
@@ -268,7 +291,6 @@ public class Match implements Comparable<Match>, Serializable {
     }
 
     //endregion
-
 
 
     @Override

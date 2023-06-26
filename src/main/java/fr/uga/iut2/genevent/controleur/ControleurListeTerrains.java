@@ -2,8 +2,8 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Terrain;
 import fr.uga.iut2.genevent.modele.Tournoi;
-import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -14,29 +14,38 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Optional;
+
+/**
+ * Contrôleur de la vue ListeTerrains
+ */
 
 public class ControleurListeTerrains extends AbstractControleur {
 
     @FXML
     TextField tfNom;
-    @FXML TextField tfAdresse;
-    @FXML TextField tfNbPlaces;
+    @FXML
+    TextField tfAdresse;
+    @FXML
+    TextField tfNbPlaces;
     @FXML
     VBox vbListeTerrains;
     private Tournoi tournoiSpecifique = null;
 
     /**
      * Initialise le controleur
+     *
      * @param controleur le contrôleur principal
-     * @param tournoi le tournoi spécifique
+     * @param tournoi    le tournoi spécifique
      */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         tournoiSpecifique = tournoi;
         super.init(controleur);
     }
+
     /**
      * permet de charger la scene de la liste des terrains
      */
@@ -55,7 +64,7 @@ public class ControleurListeTerrains extends AbstractControleur {
 
         for (Terrain t : terrains) {
             GridPane ligne = new GridPane();
-            VBox.setMargin(ligne, new Insets(10,0,0,10)); // ajout margin a gauche gridpane
+            VBox.setMargin(ligne, new Insets(10, 0, 0, 10)); // ajout margin a gauche gridpane
             ligne.setMaxWidth(510);
             ligne.setId(String.valueOf(t.getIdTerrain()));
 
@@ -71,7 +80,6 @@ public class ControleurListeTerrains extends AbstractControleur {
             ligne.getColumnConstraints().add(new ColumnConstraints(220));
             ligne.addColumn(2, places);
             ligne.getColumnConstraints().add(new ColumnConstraints(140));
-
 
 
             Button edit = PropsUtils.createEditBoutton();
@@ -95,8 +103,6 @@ public class ControleurListeTerrains extends AbstractControleur {
                     afficherTerrains();
                 });
             });
-
-
 
 
             Button remove = PropsUtils.createSupprimerBoutton();
@@ -123,8 +129,6 @@ public class ControleurListeTerrains extends AbstractControleur {
             GridPane.setMargin(remove, new Insets(0, 10, 0, 0));
 
 
-
-
             ligne.getStyleClass().add("ligne");
 
             vbListeTerrains.getChildren().add(ligne);
@@ -135,7 +139,7 @@ public class ControleurListeTerrains extends AbstractControleur {
      * Permet d'ajouter un terrain à l'application avec les vérifications
      */
     @FXML
-    private void onClickAjouter(){
+    private void onClickAjouter() {
         if (Utils.correctInputTerrain(tfNom, tfAdresse, tfNbPlaces)) {
             getGenEvent().creerTerrain(tfNom.getText(), tfAdresse.getText(), Integer.parseInt(tfNbPlaces.getText()));
             afficherTerrains();
@@ -150,6 +154,7 @@ public class ControleurListeTerrains extends AbstractControleur {
 
     /**
      * Permet de n'autoriser que les chiffres dans le champ nbPlaces
+     *
      * @param event
      */
     @FXML

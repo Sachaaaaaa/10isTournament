@@ -16,13 +16,17 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Optional;
 
+/**
+ * Contrôleur de la vue ListeTournois
+ */
+
 
 public class ControleurListeTournois extends AbstractControleur {
 
     @FXML
     private VBox listeTournoi;
 
-    private boolean ancien=false;
+    private boolean ancien = false;
 
     /**
      * Permet charger la vue
@@ -37,6 +41,7 @@ public class ControleurListeTournois extends AbstractControleur {
 
     /**
      * Permet de mettre à jour la vue par la création d'un élément de la liste
+     *
      * @param tournoi
      * @return
      */
@@ -44,8 +49,8 @@ public class ControleurListeTournois extends AbstractControleur {
         GridPane root = new GridPane();
         root.setHgap(30); // This sets the horizontal gap between grid cells
         root.setMinWidth(765);
-        final int numCols = 6 ;
-        final int numRows = 2 ;
+        final int numCols = 6;
+        final int numRows = 2;
         for (int i = 0; i < numCols; i++) {
             ColumnConstraints colConst = new ColumnConstraints();
             colConst.setMinWidth(20);
@@ -151,7 +156,7 @@ public class ControleurListeTournois extends AbstractControleur {
     private void updateView() {
         listeTournoi.getChildren().clear();
         for (Tournoi tournoi : getGenEvent().getTournois()) {
-            if (LocalDate.now().compareTo(tournoi.getDate())<=0){
+            if (LocalDate.now().compareTo(tournoi.getDate()) <= 0) {
                 GridPane pane = createTournoiElement(tournoi);
                 listeTournoi.getChildren().add(pane);
             }
@@ -160,12 +165,13 @@ public class ControleurListeTournois extends AbstractControleur {
 
     /**
      * permet d'afficher les tournois passés
+     *
      * @param event
      */
     @FXML
-    private void updateAncien(ActionEvent event){
-        if (!ancien){
-            ancien=true;
+    private void updateAncien(ActionEvent event) {
+        if (!ancien) {
+            ancien = true;
             for (Tournoi tournoi : getGenEvent().getTournois()) {
                 if (LocalDate.now().compareTo(tournoi.getDate()) > 0) {
                     GridPane pane = createTournoiElement(tournoi);
@@ -175,11 +181,11 @@ public class ControleurListeTournois extends AbstractControleur {
         }
 
 
-
     }
 
     /**
      * Permet de charger la scene de creation d'un tournoi
+     *
      * @param event
      * @throws IOException
      */
@@ -190,7 +196,8 @@ public class ControleurListeTournois extends AbstractControleur {
 
     /**
      * Permet de charger une scene des listes de joueurs, arbitres ou terrains du tournoi
-     * @param scene chemin de la scene
+     *
+     * @param scene      chemin de la scene
      * @param controleur controleur de la scene
      */
     private void OnButtonVoir(String scene, AbstractControleur controleur) {

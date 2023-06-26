@@ -1,7 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -10,16 +10,24 @@ import javafx.stage.Stage;
 
 import java.util.Optional;
 
+/**
+ * Contrôleur de la vue PopupModifierTerrain
+ */
 public class ControleurPopupModifierTerrain extends AbstractControleur {
 
     //region Composant modification terrain
-    @FXML private TextField tfNom;
-    @FXML private TextField tfLieu;
-    @FXML private TextField tfNbPlace;
+    @FXML
+    private TextField tfNom;
+    @FXML
+    private TextField tfLieu;
+    @FXML
+    private TextField tfNbPlace;
     //endregion
     //region Boutons
-    @FXML private Button btnAnnuler;
-    @FXML private Button btnValider;
+    @FXML
+    private Button btnAnnuler;
+    @FXML
+    private Button btnValider;
     //endregion
     /**
      * Id du terrain à modifier
@@ -28,8 +36,9 @@ public class ControleurPopupModifierTerrain extends AbstractControleur {
 
     /**
      * Initialise le contrôleur
+     *
      * @param controleurMenuBar Controleur de la barre de menu
-     * @param idTerrain Id du joueur à modifier
+     * @param idTerrain         Id du joueur à modifier
      */
     public void init(ControleurMenuBar controleurMenuBar, int idTerrain) {
         super.init(controleurMenuBar);
@@ -46,6 +55,7 @@ public class ControleurPopupModifierTerrain extends AbstractControleur {
         tfNom.setText(getGenEvent().getTerrain(idTerrain).getNom());
         tfNbPlace.setText(String.valueOf(getGenEvent().getTerrain(idTerrain).getNbSpectateur()));
     }
+
     /**
      * Gère le clique sur le bouton annuler
      */
@@ -54,6 +64,7 @@ public class ControleurPopupModifierTerrain extends AbstractControleur {
         Stage stage = (Stage) btnAnnuler.getScene().getWindow();
         stage.close();
     }
+
     /**
      * Gère le clique sur le bouton valider
      */

@@ -4,16 +4,12 @@ import fr.uga.iut2.genevent.util.Log;
 import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.vue.IHM;
 
-import java.io.FileInputStream;
-import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.ArrayList;
 import java.util.logging.Level;
-import java.util.logging.LogManager;
-import java.util.logging.Logger;
 
 /**
  * Cette classe contient les données de l'application.
@@ -32,7 +28,6 @@ public class GenEvent implements Serializable {
     private int counterIdTournoi = 0;
 
 
-
     public GenEvent() {
         this.terrains = new HashMap<>();
         this.joueurs = new HashMap<>();
@@ -41,11 +36,11 @@ public class GenEvent implements Serializable {
     }
 
 
-
     //region Getters
 
     /**
      * Permet d'avoir les terrains enregistrés dans l'application
+     *
      * @return liste de terrains
      */
     public ArrayList<Terrain> getTerrains() {
@@ -54,6 +49,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Permet d'avoir un terrain enregistré dans l'application à partir de son id
+     *
      * @param idTerrain id du terrain
      * @return terrain
      */
@@ -63,6 +59,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Permet d'avoir les joueurs enregistrés dans l'application
+     *
      * @return liste de joueurs
      */
     public ArrayList<Joueur> getJoueurs() {
@@ -71,6 +68,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Permet d'avoir un joueur enregistré dans l'application à partir de son id
+     *
      * @param idJoueur id du joueur
      * @return joueur
      */
@@ -80,6 +78,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Permet d'avoir les arbitres enregistrés dans l'application
+     *
      * @return liste d'arbitres
      */
     public ArrayList<Arbitre> getArbitres() {
@@ -88,6 +87,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Permet d'avoir un arbitre enregistré dans l'application à partir de son id
+     *
      * @param idArbitre id de l'arbitre
      * @return arbitre
      */
@@ -97,6 +97,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Permet d'avoir les tournois enregistrés dans l'application
+     *
      * @return liste de tournois
      */
     public ArrayList<Tournoi> getTournois() {
@@ -105,6 +106,7 @@ public class GenEvent implements Serializable {
 
     /**
      * Permet d'avoir un tournoi enregistré dans l'application à partir de son id
+     *
      * @param idTournoi id du tournoi
      * @return tournoi
      */
@@ -118,7 +120,8 @@ public class GenEvent implements Serializable {
 
     /**
      * Retourne une liste de joueurs dont le nom contient nomContient et le prénom contient prenomContient
-     * @param nomContient nom contient
+     *
+     * @param nomContient    nom contient
      * @param prenomContient prenom contient
      * @return liste de joueurs
      */
@@ -134,7 +137,8 @@ public class GenEvent implements Serializable {
 
     /**
      * Retourne une liste d'arbitres dont le nom contient nomContient et le prénom contient prenomContient
-     * @param nomContient nom contient
+     *
+     * @param nomContient    nom contient
      * @param prenomContient prenom contient
      * @return liste d'arbitres
      */
@@ -150,13 +154,14 @@ public class GenEvent implements Serializable {
 
     /**
      * Retourne une liste de terrains dont le nom contient nomContient
+     *
      * @param nomContient nom contient
      * @return liste de terrains
      */
     public ArrayList<Terrain> getTerrains(String nomContient, String lieuContient) {
         ArrayList<Terrain> terrains = new ArrayList<>();
         for (Terrain terrain : getTerrains()) {
-            if (Utils.containsIgnoreCase(terrain.getNom(), nomContient)&& Utils.containsIgnoreCase(terrain.getAdresse(), lieuContient)){
+            if (Utils.containsIgnoreCase(terrain.getNom(), nomContient) && Utils.containsIgnoreCase(terrain.getAdresse(), lieuContient)) {
                 terrains.add(terrain);
             }
         }
@@ -169,7 +174,8 @@ public class GenEvent implements Serializable {
 
     /**
      * Crée un tournoi et l'ajoute à la liste des tournois
-     * @param nom nom du tournoi
+     *
+     * @param nom  nom du tournoi
      * @param lieu lieu du tournoi
      * @param date date du tournoi
      * @return tournoi créé
@@ -183,7 +189,8 @@ public class GenEvent implements Serializable {
     }
 
     /**
-     *  Crée un tournoi et l'ajoute à la liste des tournois
+     * Crée un tournoi et l'ajoute à la liste des tournois
+     *
      * @param info infos du tournoi
      * @return tournoi créé
      */
@@ -196,11 +203,12 @@ public class GenEvent implements Serializable {
 
     /**
      * Crée un match et l'ajoute à la liste des matchs
+     *
      * @param tournoi tournoi du match
      * @param joueurA joueur A du match
      * @param joueurB joueur B du match
-     * @param etape étape du match
-     * @param date date du match
+     * @param etape   étape du match
+     * @param date    date du match
      * @param arbitre arbitre du match
      * @param terrain terrain du match
      * @return match créé
@@ -218,16 +226,17 @@ public class GenEvent implements Serializable {
         return match;
     }
 
-    public void removeAllMatchs(){
+    public void removeAllMatchs() {
 
     }
 
     /**
      * Crée un joueur et l'ajoute à la liste de joueurs
-     * @param nom nom du joueur
+     *
+     * @param nom    nom du joueur
      * @param prenom prenom du joueur
-     * @param sexe sexe du joueur
-     * @param mail mail du joueur
+     * @param sexe   sexe du joueur
+     * @param mail   mail du joueur
      * @return joueur créé
      */
     public Joueur creerJoueur(String nom, String prenom, int sexe, String mail) {
@@ -240,13 +249,14 @@ public class GenEvent implements Serializable {
 
     /**
      * Crée un joueur et l'ajoute à la liste de joueurs
-     * @param nom nom du joueur
-     * @param adresse adresse du joueur
+     *
+     * @param nom           nom du joueur
+     * @param adresse       adresse du joueur
      * @param nbSpectateurs nombre de spectateurs du terrain
      * @return terrain créé
      */
     public Terrain creerTerrain(String nom, String adresse, int nbSpectateurs) {
-        Terrain terrain = new Terrain(idTerrain, nom, adresse ,nbSpectateurs);
+        Terrain terrain = new Terrain(idTerrain, nom, adresse, nbSpectateurs);
         terrains.put(terrain.getIdTerrain(), terrain);
         idTerrain++;
         Log.log(Level.INFO, "Terrain créé : " + nom + " " + adresse + " " + nbSpectateurs);
@@ -255,9 +265,10 @@ public class GenEvent implements Serializable {
 
     /**
      * Crée un arbitre et l'ajoute à la liste des arbitres
-     * @param nom nom de l'arbitre
+     *
+     * @param nom    nom de l'arbitre
      * @param prenom prenom de l'arbitre
-     * @param mail mail de l'arbitre
+     * @param mail   mail de l'arbitre
      * @return arbitre créé
      */
     public Arbitre creerArbitre(String nom, String prenom, String mail) {
@@ -270,38 +281,43 @@ public class GenEvent implements Serializable {
     //endregion
 
     //region Supp
+
     /**
      * Supprime un arbitre de la liste des arbitres
+     *
      * @param idArbitre id de l'arbitre
      */
-    public void removeArbitre(int idArbitre){
+    public void removeArbitre(int idArbitre) {
         this.arbitres.remove(idArbitre);
         Log.log(Level.INFO, "Arbitre supprimé : " + idArbitre);
     }
 
     /**
      * Supprime un joueur de la liste des joueurs
+     *
      * @param idJoueur id du joueur
      */
-    public void removeJoueur(int idJoueur){
+    public void removeJoueur(int idJoueur) {
         this.joueurs.remove(idJoueur);
         Log.log(Level.INFO, "Joueur supprimé : " + idJoueur);
     }
 
     /**
      * Supprime un terrain de la liste des terrains
+     *
      * @param idTerrain id du terrain
      */
-    public void removeTerrain(int idTerrain){
+    public void removeTerrain(int idTerrain) {
         this.terrains.remove(idTerrain);
         Log.log(Level.INFO, "Terrain supprimé : " + idTerrain);
     }
 
     /**
      * Supprime un tournoi de la liste des tournois
+     *
      * @param idTournoi id du tournoi
      */
-    public void removeTounoi(int idTournoi){
+    public void removeTounoi(int idTournoi) {
         this.tournois.remove(idTournoi);
         Log.log(Level.INFO, "Tournoi supprimé : " + idTournoi);
     }

@@ -6,6 +6,7 @@ package fr.uga.iut2.genevent.exceptions;
 public class MauvaiseDateException extends Exception {
     /**
      * Constructeur par défaut.
+     *
      * @param message le message d'erreur
      */
     public MauvaiseDateException(String message) {

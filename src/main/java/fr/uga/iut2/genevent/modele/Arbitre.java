@@ -23,11 +23,11 @@ public class Arbitre implements Serializable {
      * Constructeur de la class Arbitre
      *
      * @param idArbitre de l'arbitre
-     * @param nom de l'arbitre
-     * @param prenom de l'arbitre
-     * @param mail de l'arbitre
+     * @param nom       de l'arbitre
+     * @param prenom    de l'arbitre
+     * @param mail      de l'arbitre
      */
-    public Arbitre(int idArbitre, String nom, String prenom, String mail){
+    public Arbitre(int idArbitre, String nom, String prenom, String mail) {
         setIdArbitre(idArbitre);
         setNom(nom);
         setPrenom(prenom);
@@ -39,6 +39,7 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet d'obtenir l'id de l'arbitre
+     *
      * @return id de l'arbitre
      */
     public int getIdArbitre() {
@@ -47,6 +48,7 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet d'obtenir le nom de l'arbitre
+     *
      * @return nom de l'arbitre
      */
     public String getNom() {
@@ -55,6 +57,7 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet d'obtenir le prenom de l'arbitre
+     *
      * @return prenom de l'arbitre
      */
     public String getPrenom() {
@@ -63,6 +66,7 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet d'obtenir le mail de l'arbitre
+     *
      * @return mail de l'arbitre
      */
     public String getMail() {
@@ -71,6 +75,7 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet d'obtenir les matchs de l'arbitre
+     *
      * @return matchs de l'arbitre
      */
     public ArrayList<Match> getMatchs() {
@@ -80,8 +85,10 @@ public class Arbitre implements Serializable {
     //endregion
 
     //region Setters
+
     /**
      * Permet de modifier le nom de l'arbitre
+     *
      * @param nom de l'arbitre
      */
     public void setNom(String nom) {
@@ -90,6 +97,7 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet de modifier le prenom de l'arbitre
+     *
      * @param prenom de l'arbitre
      */
     public void setPrenom(String prenom) {
@@ -98,6 +106,7 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet de modifier le mail de l'arbitre
+     *
      * @param mail de l'arbitre
      */
     public void setMail(String mail) {
@@ -106,40 +115,52 @@ public class Arbitre implements Serializable {
 
     /**
      * Permet de modifier l'id de l'arbitre
+     *
      * @param idArbitre id
      */
     public void setIdArbitre(int idArbitre) {
-        this.idArbitre=idArbitre;
+        this.idArbitre = idArbitre;
     }
     //endregion
 
     //region Add
+
     /**
      * Permet d'ajouter un match auquel l'arbitre participe
+     *
      * @param match match
      */
     public void addMatch(Match match) {
         matches.put(match.getIdMatch(), match);
     }
 
-    public void removeMatch(Match match) {
-        matches.remove(match.getIdMatch());
-    }
+
     //endregion
 
     //region Remove
+
     /**
      * Permet de supprimer un match auquel l'arbitre participe
+     *
      * @param idMatch id du match
      */
     public void removeMatch(int idMatch) {
         matches.remove(idMatch);
     }
+    /**
+     * Permet de retirer un match auquel l'arbitre participe
+     * @param match match
+     */
+    public void removeMatch(Match match) {
+        matches.remove(match.getIdMatch());
+    }
     //endregion
 
     //region Utils
+
     /**
      * Permet de savoir si l'arbitre est disponible à une date donnée
+     *
      * @param date date
      * @return true si l'arbitre est disponible, false sinon
      */

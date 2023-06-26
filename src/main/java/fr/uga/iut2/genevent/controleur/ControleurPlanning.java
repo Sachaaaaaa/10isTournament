@@ -1,29 +1,21 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.modele.Match;
 import fr.uga.iut2.genevent.modele.Terrain;
-import fr.uga.iut2.genevent.modele.Tournoi;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.time.LocalDate;
-import java.util.Date;
+
+/**
+ * Contrôleur de la vue Planning
+ */
 
 public class ControleurPlanning extends AbstractControleur {
 
@@ -39,13 +31,13 @@ public class ControleurPlanning extends AbstractControleur {
      * Permet de charger la scene et de créer un planning pour chaque terrain
      */
     @FXML
-    public void initialize(){
+    public void initialize() {
 
         Border border = new Border(new BorderStroke(Color.web("#e3e8ed"), BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT));
-        int i=0;
+        int i = 0;
 
 
-        for (Terrain t:getGenEvent().getTerrains()) {
+        for (Terrain t : getGenEvent().getTerrains()) {
             boxPlanning.getChildren().add(new HBox());
             HBox currentBoxa = (HBox) boxPlanning.getChildren().get(i);
             currentBoxa.setPrefHeight(40);
@@ -55,8 +47,8 @@ public class ControleurPlanning extends AbstractControleur {
             text.setMinWidth(100);
             currentBoxa.getChildren().add(text);
             currentBoxa.setBorder(border);
-            for (Match m :t.getMatchsOrdonnes()) {
-                if(!m.getDate().isBefore(LocalDate.now())) {
+            for (Match m : t.getMatchsOrdonnes()) {
+                if (!m.getDate().isBefore(LocalDate.now())) {
                     HBox currentBox = (HBox) boxPlanning.getChildren().get(i);
                     currentBox.setBorder(border);
 

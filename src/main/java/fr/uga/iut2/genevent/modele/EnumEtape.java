@@ -27,7 +27,9 @@ public enum EnumEtape {
 
     private final int nomIndex;
 
-    private EnumEtape(int nomIndex) { this.nomIndex = nomIndex; }
+    EnumEtape(int nomIndex) {
+        this.nomIndex = nomIndex;
+    }
 
     public static EnumEtape getNom(int nomIndex) {
         for (EnumEtape nom : EnumEtape.values()) {

@@ -3,10 +3,12 @@ package fr.uga.iut2.genevent.modele;
 import fr.uga.iut2.genevent.util.Utils;
 
 import java.io.Serializable;
-import java.text.DateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
 /**
  * Représente un Joueur
@@ -24,11 +26,12 @@ public class Joueur implements Serializable {
 
     /**
      * Créer un Joueur avec les valeurs données
+     *
      * @param idJoueur id joueur
-     * @param nom nom
-     * @param prenom prénom
-     * @param sexe sexe
-     * @param mail mail
+     * @param nom      nom
+     * @param prenom   prénom
+     * @param sexe     sexe
+     * @param mail     mail
      */
     public Joueur(int idJoueur, String nom, String prenom, int sexe, String mail) {
         setIdJoueur(idJoueur);
@@ -42,8 +45,10 @@ public class Joueur implements Serializable {
     }
 
     //region Getters
+
     /**
      * Permet d'obtenir l'id
+     *
      * @return id du joueur
      */
     public int getIdJoueur() {
@@ -52,6 +57,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet d'obtenir le nom
+     *
      * @return nom du joueur
      */
     public String getNom() {
@@ -60,6 +66,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet d'obtenir le prénom
+     *
      * @return prénom du joueur
      */
     public String getPrenom() {
@@ -68,6 +75,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet d'obtenir le sexe
+     *
      * @return sexe du joueur
      */
     public int getSexe() {
@@ -76,6 +84,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet d'obtenir le mail
+     *
      * @return mail du joueur
      */
     public String getMail() {
@@ -84,6 +93,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet d'obtenir la date d'inscription
+     *
      * @return date d'inscription du joueur
      */
     public LocalDate getDateInscription() {
@@ -92,6 +102,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet d'obtenir les matchs auxquels le joueur participe/a participé
+     *
      * @return matches du joueur
      */
     public ArrayList<Match> getMatchs() {
@@ -104,6 +115,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet de modifier le mail du joueur
+     *
      * @param mail mail
      */
     public void setMail(String mail) {
@@ -112,6 +124,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet de modifier le sexe du joueur
+     *
      * @param sexe sexe
      */
     public void setSexe(int sexe) {
@@ -120,6 +133,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet de modifier le prénom du joueur en respectant la condition "Majuscule"
+     *
      * @param prenom prénom
      */
     public void setPrenom(String prenom) {
@@ -129,6 +143,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet de modifier le nom du joueur en respectant la condition "Majuscule"
+     *
      * @param nom nom
      */
     public void setNom(String nom) {
@@ -137,6 +152,7 @@ public class Joueur implements Serializable {
 
     /**
      * Permet de modifier l'id du joueur
+     *
      * @param idJoueur id
      */
     public void setIdJoueur(int idJoueur) {
@@ -155,6 +171,7 @@ public class Joueur implements Serializable {
 
     /**
      * Met à jour la date d'inscription du joueur à la date donnée
+     *
      * @param date date
      */
     public void setDateInscription(String date) {
@@ -165,8 +182,10 @@ public class Joueur implements Serializable {
     //endregion
 
     //region Add
+
     /**
      * Ajoute un match auquel le joueur participe
+     *
      * @param match match
      */
     public void addMatch(Match match) {
@@ -174,12 +193,20 @@ public class Joueur implements Serializable {
     }
     //endregion
 
+    //region Remove
+    /**
+     * Supprime un match auquel le joueur participe
+     * @param match match
+     */
+
     public void removeMatch(Match match) {
         matches.remove(match.getIdMatch());
     }
+    //endregion
 
     /**
      * Permet de savoir si le joueur est disponible à la date donnée
+     *
      * @param date date
      * @return true si le joueur est disponible, false sinon
      */

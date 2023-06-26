@@ -10,7 +10,11 @@ import javafx.scene.control.TextField;
 import java.io.IOException;
 import java.time.LocalDate;
 
-public class ControleurModifierTournoiMain extends AbstractControleur{
+/**
+ * Contrôleur de la vue ModifierTournoiMain
+ */
+
+public class ControleurModifierTournoiMain extends AbstractControleur {
 
     private Tournoi tournoiSpecifique = null;
 
@@ -25,8 +29,9 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
 
     /**
      * Initialise le controleur
+     *
      * @param controleur controleur principal
-     * @param tournoi tournoi à modifier
+     * @param tournoi    tournoi à modifier
      */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
@@ -46,7 +51,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
             public void updateItem(LocalDate date, boolean empty) {
                 super.updateItem(date, empty);
                 LocalDate today = LocalDate.now();
-                setDisable(empty || date.compareTo(today) < 0 );
+                setDisable(empty || date.compareTo(today) < 0);
             }
         });
     }
@@ -79,6 +84,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
 
     /**
      * Permet de retourner à la liste des tournois
+     *
      * @throws IOException
      */
     @FXML
@@ -89,6 +95,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
 
     /**
      * Permet de charger la scene et le controleur pour modifier les joueurs
+     *
      * @throws IOException
      */
     @FXML
@@ -100,6 +107,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
 
     /**
      * Permet de charger la scene et le controleur pour modifier les terrains
+     *
      * @throws IOException
      */
     @FXML
@@ -111,6 +119,7 @@ public class ControleurModifierTournoiMain extends AbstractControleur{
 
     /**
      * Permet de charger la scene et le controleur pour modifier les arbitres
+     *
      * @throws IOException
      */
     @FXML

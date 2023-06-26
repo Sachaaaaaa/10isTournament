@@ -11,6 +11,7 @@ public class PropsUtils {
 
     /**
      * Permet de créer un bouton d'édition
+     *
      * @return le bouton d'édition
      */
     public static Button createEditBoutton() {
@@ -29,6 +30,7 @@ public class PropsUtils {
 
     /**
      * Permet de créer un bouton de suppression
+     *
      * @return le bouton de suppression
      */
     public static Button createSupprimerBoutton() {
@@ -47,6 +49,7 @@ public class PropsUtils {
 
     /**
      * Permet de créer une alerte d'information
+     *
      * @return l'alerte d'information
      */
     public static Alert createAlertInfo() {
@@ -55,6 +58,7 @@ public class PropsUtils {
 
     /**
      * Permet de créer une alerte d'erreur de formulaire
+     *
      * @return l'alerte d'erreur de formulaire
      */
     public static Alert createAlertErreurFormulaire() {
@@ -64,6 +68,7 @@ public class PropsUtils {
 
     /**
      * Permet de créer une alerte de demande de confirmation de modification
+     *
      * @return l'alerte de demande de confirmation de modification
      */
     public static Alert createAlertConfirmModif() {
@@ -72,6 +77,7 @@ public class PropsUtils {
 
     /**
      * Permet de créer une alerte de demande de confirmation de suppression
+     *
      * @return l'alerte de demande de confirmation de suppression
      */
     public static Alert createAlertSupression() {
@@ -80,9 +86,10 @@ public class PropsUtils {
 
     /**
      * Permet de créer une alerte
-     * @param type type de l'alerte
-     * @param title titre de l'alerte
-     * @param headerText texte de l'entête de l'alerte
+     *
+     * @param type        type de l'alerte
+     * @param title       titre de l'alerte
+     * @param headerText  texte de l'entête de l'alerte
      * @param contentText texte du contenu de l'alerte
      * @return
      */
@@ -94,6 +101,5 @@ public class PropsUtils {
         return alert;
     }
 
-    
 
 }

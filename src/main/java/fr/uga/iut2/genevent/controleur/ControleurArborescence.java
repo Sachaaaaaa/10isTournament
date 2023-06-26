@@ -3,9 +3,6 @@ package fr.uga.iut2.genevent.controleur;
 import fr.uga.iut2.genevent.modele.Match;
 import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.util.PropsUtils;
-import fr.uga.iut2.genevent.util.Utils;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -18,7 +15,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import javafx.stage.WindowEvent;
 
 import java.io.IOException;
 import java.util.*;
@@ -30,7 +26,8 @@ public class ControleurArborescence extends AbstractControleur {
 
     private Tournoi tournoi;
 
-    @FXML private HBox conteneur;
+    @FXML
+    private HBox conteneur;
 
     /**
      * Actualise la vue
@@ -49,12 +46,13 @@ public class ControleurArborescence extends AbstractControleur {
 
     /**
      * Initialise le contrôleur de la vue Arborescence
+     *
      * @param controleur contrôleur de la vue principale
-     * @param tournoi tournoi
+     * @param tournoi    tournoi
      */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
-        this.tournoi=tournoi;
+        this.tournoi = tournoi;
     }
 
     /**
@@ -62,8 +60,8 @@ public class ControleurArborescence extends AbstractControleur {
      */
     @FXML
     public void removeMatchs() {
-            tournoi.removeAllMatchs();
-            actualise();
+        tournoi.removeAllMatchs();
+        actualise();
     }
 
     /**
@@ -75,17 +73,18 @@ public class ControleurArborescence extends AbstractControleur {
             tournoi.generateMatchs();
             actualise();
         } catch (Exception e) {
-            PropsUtils.createAlert(Alert.AlertType.WARNING , "Attention", "Impossible",  e.getMessage()).showAndWait();
+            PropsUtils.createAlert(Alert.AlertType.WARNING, "Attention", "Impossible", e.getMessage()).showAndWait();
         }
     }
 
     /**
      * Génère le tour suivant
+     *
      * @param matchs matchs du tour
      * @param fill
      * @param k
      */
-    public void generateRound(TreeSet<Match> matchs, boolean fill,  int k) {
+    public void generateRound(TreeSet<Match> matchs, boolean fill, int k) {
         VBox mainVBox = new VBox(); // VBox principale
 
         mainVBox.setSpacing(10);
@@ -103,13 +102,13 @@ public class ControleurArborescence extends AbstractControleur {
 
             Label jA;
             Label jB;
-            if(m.getScore()[0]<0 && m.getScore()[1]<0){
+            if (m.getScore()[0] < 0 && m.getScore()[1] < 0) {
                 jA = new Label(m.getJoueurA().getNom());
                 jB = new Label(m.getJoueurB().getNom());
-            } else{
-                jA = new Label(m.getJoueurA().getNom()+" "+m.getScore()[0]);
-                jB = new Label(m.getJoueurB().getNom()+" "+m.getScore()[1]);
-                if(m.getScore()[0]<m.getScore()[1]){
+            } else {
+                jA = new Label(m.getJoueurA().getNom() + " " + m.getScore()[0]);
+                jB = new Label(m.getJoueurB().getNom() + " " + m.getScore()[1]);
+                if (m.getScore()[0] < m.getScore()[1]) {
                     rA.setFill(Color.web("#f6dade"));
                     rB.setFill(Color.web("#d1efec"));
                 } else {
@@ -151,12 +150,10 @@ public class ControleurArborescence extends AbstractControleur {
     }
 
 
-
-
     /**
      * Affiche l'arborescence du tournoi
      */
-    public void afficheMatch(){
+    public void afficheMatch() {
         conteneur.getChildren().clear();
 
         HashMap<Integer, TreeSet<Match>> matchsParEtape = tournoi.getMatchsParEtape();
@@ -172,11 +169,7 @@ public class ControleurArborescence extends AbstractControleur {
 
         for (Integer key : keysList) {
             TreeSet<Match> matchs = matchsParEtape.get(key);
-            if(key==keysList.get(0)) {
-                generateRound(matchs, false, key);
-            } else {
-                generateRound(matchs, true, key);
-            }
+            generateRound(matchs, key != keysList.get(0), key);
         }
     }
 

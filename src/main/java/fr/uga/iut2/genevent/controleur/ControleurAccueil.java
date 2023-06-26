@@ -6,6 +6,9 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 
+/**
+ * Controleur de la page d'accueil
+ */
 public class ControleurAccueil extends AbstractControleur {
 
     @FXML
@@ -17,6 +20,7 @@ public class ControleurAccueil extends AbstractControleur {
 
     /**
      * Initialise le controleur
+     *
      * @param controleur le contrôleur principal
      */
     public void init(ControleurMenuBar controleur) {
@@ -25,6 +29,7 @@ public class ControleurAccueil extends AbstractControleur {
 
     /**
      * Fonction qui permet de charger le contenu de la page de l'étape 1 de la création d'un tournoi
+     *
      * @param event
      * @throws IOException
      */

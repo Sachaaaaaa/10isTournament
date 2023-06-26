@@ -11,7 +11,11 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class ControleurModifierTournoiTerrrains extends AbstractControleur{
+/**
+ * Contrôleur de la vue ModifierTournoiTerrains
+ */
+
+public class ControleurModifierTournoiTerrrains extends AbstractControleur {
     private Tournoi tournoiSpecifique = null;
 
     @FXML
@@ -25,8 +29,9 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
 
     /**
      * Initialise le controleur
+     *
      * @param controleur controleur principal
-     * @param tournoi tournoi à modifier
+     * @param tournoi    tournoi à modifier
      */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
@@ -44,12 +49,14 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
 
     /**
      * Fonction s'executant lors du clic sur le bouton rechercher, elle récupère les en fonction des filtres du nom et de l'adresse
+     *
      * @param e
      */
     @FXML
     private void onClickRechercher(Event e) {
         lancerAffichageJoueurs();
     }
+
     /**
      * Fonction qui permet l'affichage des terrains
      */
@@ -59,6 +66,7 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
 
     /**
      * Permet de valider la modification du tournoi et de revenir à la page d'accueil de modification
+     *
      * @throws IOException
      */
     @FXML
@@ -70,6 +78,7 @@ public class ControleurModifierTournoiTerrrains extends AbstractControleur{
 
     /**
      * Permet d'afficher les terrains de l'application sous forme de checkbox non cochés et celles du tournoi cochés
+     *
      * @param terrains
      */
     private void afficherTerrains(ArrayList<Terrain> terrains) {

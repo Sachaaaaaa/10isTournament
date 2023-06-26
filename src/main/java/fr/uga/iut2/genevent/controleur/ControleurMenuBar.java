@@ -2,7 +2,6 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.GenEvent;
 import fr.uga.iut2.genevent.util.PropsUtils;
-import fr.uga.iut2.genevent.util.StopWatch;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -14,17 +13,27 @@ import java.io.IOException;
 
 import static fr.uga.iut2.genevent.controleur.AbstractControleur.*;
 
+/**
+ * Contrôleur de la vue MenuBar
+ */
+
 public class ControleurMenuBar {
     private FXMLLoader loader;
 
     //region Boutons de navigation
 
-    @FXML private Button accueil;
-    @FXML private Button tournois;
-    @FXML private Button joueurs;
-    @FXML private Button terrains;
-    @FXML private Button arbitres;
-    @FXML private Button planning;
+    @FXML
+    private Button accueil;
+    @FXML
+    private Button tournois;
+    @FXML
+    private Button joueurs;
+    @FXML
+    private Button terrains;
+    @FXML
+    private Button arbitres;
+    @FXML
+    private Button planning;
     //endregion
 
     private GenEvent genEvent;
@@ -34,11 +43,12 @@ public class ControleurMenuBar {
 
     /**
      * Initialise le controleur
-     * @param genEvent genEvent
+     *
+     * @param genEvent    genEvent
      * @param contenuPane pane qui contient le contenu
      */
-    public void init(GenEvent genEvent, Pane contenuPane){
-        this.genEvent=genEvent;
+    public void init(GenEvent genEvent, Pane contenuPane) {
+        this.genEvent = genEvent;
         this.contenuPane = contenuPane;
         loader = new FXMLLoader();
     }
@@ -47,6 +57,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de récupérer le genEvent
+     *
      * @return
      */
     public GenEvent getGenEvent() {
@@ -56,8 +67,10 @@ public class ControleurMenuBar {
     //endregion
 
     //region Setters
+
     /**
      * Permet de mettre une confirmation lors du changement de scène
+     *
      * @param confirmation
      */
     public void setConfirmation(boolean confirmation) {
@@ -77,16 +90,17 @@ public class ControleurMenuBar {
 
     /**
      * Charge une vue avec un contrôleur <b>non initialisé</b>
-     * @param chemin chemin vers la vue
+     *
+     * @param chemin     chemin vers la vue
      * @param controleur contrôleur
-     * @param bypass permet d'éviter la confirmation si true
+     * @param bypass     permet d'éviter la confirmation si true
      * @throws IOException exception
      */
     public void loadContent(String chemin, AbstractControleur controleur, boolean bypass) throws IOException {
         if (confirmation && !bypass) {
             Alert alert = PropsUtils.createAlert(Alert.AlertType.CONFIRMATION, "Confirmation", "Confirmation", "Voulez-vous vraiment changer de fenêtre ?");
             alert.showAndWait();
-            if (!alert.getResult().getText().equals("OK"))  {
+            if (!alert.getResult().getText().equals("OK")) {
                 return;
             }
         }
@@ -107,7 +121,8 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger une scène avec son controleur
-     * @param chemin chemin de la scène
+     *
+     * @param chemin     chemin de la scène
      * @param controleur controleur de la scène
      * @throws IOException exception
      */
@@ -117,6 +132,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de recharger le contenu de la contenuPane
+     *
      * @param pane pane à charger
      */
     public void setContent(Pane pane) {
@@ -126,7 +142,8 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger une scène sans confirmation avec un contrôleur préchargé (déjà initialisé)
-     * @param scene scene
+     *
+     * @param scene      scene
      * @param controleur contrôleur
      */
     public void loadContentAvecControleurPrecharge(String scene, AbstractControleur controleur) {
@@ -143,6 +160,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger la scène de la liste des tournois
+     *
      * @param event
      * @throws IOException
      */
@@ -155,6 +173,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger la scène de la liste des joueurs par le menu
+     *
      * @param event
      * @throws IOException
      */
@@ -167,6 +186,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger la scène du planning par le menu
+     *
      * @param event
      * @throws IOException
      */
@@ -179,6 +199,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger la scène de la liste des terrains par le menu
+     *
      * @param event
      * @throws IOException
      */
@@ -191,6 +212,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger la scène de la liste des arbitres par le menu
+     *
      * @param event
      * @throws IOException
      */
@@ -203,6 +225,7 @@ public class ControleurMenuBar {
 
     /**
      * Permet de charger la scène de l'accueil par le menu
+     *
      * @param event
      * @throws IOException
      */
@@ -216,7 +239,7 @@ public class ControleurMenuBar {
     /**
      * Permet de mettre à jour le style des boutons du menu en fonction de la page affichée
      */
-    private void resetStyleBoutonNavigation(){
+    private void resetStyleBoutonNavigation() {
         tournois.getStyleClass().remove("btn_menu_active");
         tournois.getStyleClass().add("btn-menu");
         accueil.getStyleClass().remove("btn_menu_active");

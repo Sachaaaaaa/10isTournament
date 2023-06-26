@@ -2,8 +2,8 @@ package fr.uga.iut2.genevent.controleur;
 
 import fr.uga.iut2.genevent.modele.Joueur;
 import fr.uga.iut2.genevent.modele.Tournoi;
-import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -15,21 +15,33 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Optional;
+
+/**
+ * Contrôleur de la vue ListeJoueurs
+ */
 
 public class ControleurListeJoueurs extends AbstractControleur {
     //region Ajout joueur Composants
-    @FXML Button btnAddJoueur;
-    @FXML ToggleGroup toggleGroup;
-    @FXML RadioButton rbHomme;
-    @FXML RadioButton rbFemme;
-    @FXML RadioButton rbAutre;
+    @FXML
+    Button btnAddJoueur;
+    @FXML
+    ToggleGroup toggleGroup;
+    @FXML
+    RadioButton rbHomme;
+    @FXML
+    RadioButton rbFemme;
+    @FXML
+    RadioButton rbAutre;
 
-    @FXML TextField tfMail;
-    @FXML TextField tfNomJoueur;
-    @FXML TextField tfPrenomJoueur;
+    @FXML
+    TextField tfMail;
+    @FXML
+    TextField tfNomJoueur;
+    @FXML
+    TextField tfPrenomJoueur;
     //endregion
     //region Liste joueur Composants
     @FXML
@@ -42,8 +54,9 @@ public class ControleurListeJoueurs extends AbstractControleur {
 
     /**
      * Initialise le controleur
+     *
      * @param controleur le controleur de la barre de menu
-     * @param tournoi le tournoi spécifique
+     * @param tournoi    le tournoi spécifique
      */
     public void init(ControleurMenuBar controleur, Tournoi tournoi) {
         super.init(controleur);
@@ -57,7 +70,6 @@ public class ControleurListeJoueurs extends AbstractControleur {
     private void initialize() {
         afficherJoueurs();
     }
-
 
 
     /**
@@ -101,7 +113,7 @@ public class ControleurListeJoueurs extends AbstractControleur {
             GridPane ligne = new GridPane();
             ligne.setId(String.valueOf(j.getIdJoueur()));
 
-            VBox.setMargin(ligne, new Insets(10,0,0,10)); // ajout margin a gauche gridpane
+            VBox.setMargin(ligne, new Insets(10, 0, 0, 10)); // ajout margin a gauche gridpane
 
             Label prenom = new Label(j.getPrenom());
             Label nom = new Label(j.getNom());
@@ -177,7 +189,6 @@ public class ControleurListeJoueurs extends AbstractControleur {
             // ajout style boutons edit et remove
             GridPane.setMargin(edit, new Insets(0, 5, 0, 0));
             GridPane.setMargin(remove, new Insets(0, 10, 0, 0));
-
 
 
             ligne.getStyleClass().add("ligne");

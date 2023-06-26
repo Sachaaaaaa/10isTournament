@@ -34,8 +34,10 @@ public abstract class AbstractControleur {
     private ControleurMenuBar controleurMenuBar;
 
     //region Getters
+
     /**
      * Retourne le contrôleur principal.
+     *
      * @return le contrôleur principal
      */
     public ControleurMenuBar getControleurMenuBar() {
@@ -44,6 +46,7 @@ public abstract class AbstractControleur {
 
     /**
      * Retourne l'instance de GenEvent.
+     *
      * @return l'instance de GenEvent
      */
     public GenEvent getGenEvent() {
@@ -53,6 +56,7 @@ public abstract class AbstractControleur {
 
     /**
      * Initialise le contrôleur.
+     *
      * @param controleur le contrôleur principal
      */
     public void init(ControleurMenuBar controleur) {

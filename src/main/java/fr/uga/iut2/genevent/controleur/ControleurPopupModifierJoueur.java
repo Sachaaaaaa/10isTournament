@@ -1,7 +1,7 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.util.Utils;
 import fr.uga.iut2.genevent.util.PropsUtils;
+import fr.uga.iut2.genevent.util.Utils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -9,20 +9,33 @@ import javafx.stage.Stage;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
+/**
+ * Contrôleur de la vue PopupModifierJoueur
+ */
 public class ControleurPopupModifierJoueur extends AbstractControleur {
     //region Composant modification joueur
-    @FXML private TextField tfPrenom;
-    @FXML private TextField tfNom;
-    @FXML private TextField tfMail;
-    @FXML private DatePicker dpDateInscription;
-    @FXML private ToggleGroup toggleGroup;
-    @FXML private RadioButton rbHomme;
-    @FXML private RadioButton rbFemme;
-    @FXML private RadioButton rbAutre;
+    @FXML
+    private TextField tfPrenom;
+    @FXML
+    private TextField tfNom;
+    @FXML
+    private TextField tfMail;
+    @FXML
+    private DatePicker dpDateInscription;
+    @FXML
+    private ToggleGroup toggleGroup;
+    @FXML
+    private RadioButton rbHomme;
+    @FXML
+    private RadioButton rbFemme;
+    @FXML
+    private RadioButton rbAutre;
     //endregion
     //region Composant boutons
-    @FXML private Button btnAnnuler;
-    @FXML private Button btnValider;
+    @FXML
+    private Button btnAnnuler;
+    @FXML
+    private Button btnValider;
     //endregion
     /**
      * Id du joueur à modifier
@@ -50,8 +63,9 @@ public class ControleurPopupModifierJoueur extends AbstractControleur {
 
     /**
      * Initialise le contrôleur
+     *
      * @param controleurMenuBar Controleur de la barre de menu
-     * @param idJoueur Id du joueur à modifier
+     * @param idJoueur          Id du joueur à modifier
      */
     public void init(ControleurMenuBar controleurMenuBar, int idJoueur) {
         super.init(controleurMenuBar);

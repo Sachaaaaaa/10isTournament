@@ -1,15 +1,8 @@
 package fr.uga.iut2.genevent.controleur;
 
-import fr.uga.iut2.genevent.exceptions.MatchPasFiniException;
-import fr.uga.iut2.genevent.exceptions.NombreArbitresException;
-import fr.uga.iut2.genevent.exceptions.NombreJoueursException;
-import fr.uga.iut2.genevent.exceptions.NombreTerrainsException;
 import fr.uga.iut2.genevent.modele.GenEvent;
-import fr.uga.iut2.genevent.modele.Tournoi;
 import fr.uga.iut2.genevent.vue.IHM;
 import fr.uga.iut2.genevent.vue.JavaFXGUI;
-
-import java.time.LocalDate;
 
 
 public class Controleur {
@@ -28,7 +21,7 @@ public class Controleur {
         this.ihm.demarrerInteraction();
     }
 
-    public GenEvent getGenevent(){
+    public GenEvent getGenevent() {
         return this.genevent;
     }
 }

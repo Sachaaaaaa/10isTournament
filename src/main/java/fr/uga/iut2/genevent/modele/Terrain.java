@@ -16,7 +16,7 @@ public class Terrain implements Serializable {
     private String adresse; // adresse du terrain
     private int nbSpectateur; // nombre de spectateurs pouvant être accueilli sur le terrain
 
-    private HashMap<Integer, Match> matchs; // Liste des Matchs qui se déroulent sur le terrain
+    private final HashMap<Integer, Match> matchs; // Liste des Matchs qui se déroulent sur le terrain
 
     /**
      * Constructeur de la classe Terrain
@@ -34,6 +34,7 @@ public class Terrain implements Serializable {
     }
 
     //region Getters
+
     /**
      * Permet d'obtenir l'id du terrain
      *
@@ -54,6 +55,7 @@ public class Terrain implements Serializable {
 
     /**
      * Retourne Permet d'obtenir l'adresse du terrain
+     *
      * @return L'adresse du terrain.
      */
     public String getAdresse() {
@@ -81,6 +83,7 @@ public class Terrain implements Serializable {
 
     /**
      * Permet d'obtenir la liste des matchs sur le terrain, triés par date et l'id.
+     *
      * @return La liste des matchs sur le terrain, triés par date et l'id.
      */
     public TreeSet<Match> getMatchsOrdonnes() {
@@ -89,6 +92,7 @@ public class Terrain implements Serializable {
     //endregion
 
     //region Setters
+
     /**
      * Permets de modifier l'id du terrain
      *
@@ -109,6 +113,7 @@ public class Terrain implements Serializable {
 
     /**
      * Permet de modifier l'adresse du terrain.
+     *
      * @param adresse L'adresse du terrain.
      */
     public void setAdresse(String adresse) {
@@ -133,15 +138,14 @@ public class Terrain implements Serializable {
         matchs.put(match.getIdMatch(), match);
     }
 
-    public void removeMatch(Match match) {
-        matchs.remove(match.getIdMatch());
-    }
+
     //endregion
 
     //region Utils
 
     /**
      * Permet de savoir si le terrain est disponible à une date donnée
+     *
      * @param date La date à laquelle on veut savoir si le terrain est disponible
      * @return true si le terrain est disponible à la date donnée, false sinon
      */
@@ -152,6 +156,13 @@ public class Terrain implements Serializable {
             }
         }
         return true;
+    }
+    /**
+     * Retire un match dans la liste de match
+     * @param match
+     */
+    public void removeMatch(Match match) {
+        matchs.remove(match.getIdMatch());
     }
     //endregion
 }

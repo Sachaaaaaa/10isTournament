@@ -6,6 +6,7 @@ package fr.uga.iut2.genevent.exceptions;
 public class NombreTerrainsException extends Exception {
     /**
      * Constructeur par défaut.
+     *
      * @param message le message d'erreur
      */
     public NombreTerrainsException(String message) {

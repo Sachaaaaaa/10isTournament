@@ -10,12 +10,19 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Contrôleur de la vue PopupSetMatchScore
+ */
 public class ControleurPopupSetMatchScore extends AbstractControleur {
 
-    @FXML private TextField tfJoueurA;
-    @FXML private TextField tfJoueurB;
-    @FXML private Button btnAnnuler;
-    @FXML private Button btnValider;
+    @FXML
+    private TextField tfJoueurA;
+    @FXML
+    private TextField tfJoueurB;
+    @FXML
+    private Button btnAnnuler;
+    @FXML
+    private Button btnValider;
     private Match match;
     private int idArbitre;
 
@@ -24,19 +31,21 @@ public class ControleurPopupSetMatchScore extends AbstractControleur {
      * initialise la fenêtre
      */
     @FXML
-    private void initialize(){
+    private void initialize() {
 
     }
 
     /**
      * Initialise le contrôleur
+     *
      * @param controleurMenuBar Controleur principal
-     * @param match Match à modifier
+     * @param match             Match à modifier
      */
-    public void init(ControleurMenuBar controleurMenuBar, Match match){
+    public void init(ControleurMenuBar controleurMenuBar, Match match) {
         super.init(controleurMenuBar);
-        this.match=match;
+        this.match = match;
     }
+
     /**
      * Gère le clic sur le bouton annuler
      */
@@ -48,6 +57,7 @@ public class ControleurPopupSetMatchScore extends AbstractControleur {
 
     /**
      * Gère le clique sur le bouton valider
+     *
      * @param event
      */
     @FXML
@@ -59,8 +69,6 @@ public class ControleurPopupSetMatchScore extends AbstractControleur {
         }
 
     }
-
-
 
 
 }

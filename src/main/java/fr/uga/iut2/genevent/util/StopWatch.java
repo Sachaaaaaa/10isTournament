@@ -48,6 +48,7 @@ public class StopWatch {
 
     /**
      * Permet d'obtenir le temps écoulé depuis le démarrage de la StopWatch
+     *
      * @return temps écoulé
      */
     public long getTime() {
@@ -60,6 +61,7 @@ public class StopWatch {
 
     /**
      * Permet de savoir si la StopWatch est en cours d'exécution
+     *
      * @return true si la StopWatch est en cours d'exécution, false sinon
      */
     public boolean isRunning() {
