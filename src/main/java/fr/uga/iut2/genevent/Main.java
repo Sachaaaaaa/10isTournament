@@ -25,8 +25,18 @@ public class Main {
             //System.exit(Main.EXIT_ERR_LOAD);
             genevent = new GenEvent();
         }
-
-
+        /*
+        genevent.creerJoueur("Durand", "Théo", 0, "mail@mail.com");
+        genevent.creerJoueur("Dubois", "Robert", 0, "mail@mail.com");
+        genevent.creerJoueur("Durand", "Amélia", 1, "mail@mail.com");
+        genevent.creerJoueur("Maillard", "Gaetan", 0, "mail@mail.com");
+        genevent.creerJoueur("Louis", "Léo", 0, "mail@mail.com");
+        genevent.creerJoueur("Dupont", "Sacha", 0, "mail@mail.com");
+        genevent.creerJoueur("Petit", "Sacha", 0, "mail@mail.com");
+        genevent.creerJoueur("Moraud", "Thomas", 0, "mail@mail.com");
+        genevent.creerJoueur("Lefevre", "Mathéo", 0, "mail@mail.com");
+        genevent.creerJoueur("Rouxq", "Mathis", 0, "mail@mail.com");
+        */
         Controleur controleur = new Controleur(genevent);
         // `Controleur.demarrer` garde le contrôle de l'exécution tant que
         // l'utilisa·teur/trice n'a pas saisi la commande QUITTER.
